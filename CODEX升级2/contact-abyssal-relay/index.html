@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#04121c">
+  <meta name="description" content="一处仍可响应的海底中继站。点云遗迹、失落终端与留在深海的回声。">
+  <link rel="icon" href="data:,">
+  <title>海底回声站 · Contact 遗迹原型</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="sonar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/><path d="M12 4v3m8 5h-3m-5 8v-3m-8-5h3M12 12l6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#terminal">跳转到联系终端</a>
+  <main>
+    <section class="hero" aria-labelledby="contact-title">
+      <div class="scene-wrap" id="scene-wrap">
+        <canvas id="ruins" aria-hidden="true"></canvas>
+        <div class="water-light" aria-hidden="true"></div>
+        <div class="scene-fade" aria-hidden="true"></div>
+      </div>
+      <header class="masthead">
+        <a class="brand" href="#contact-title" aria-label="CodeRains 海底回声站"><span class="brand-mark">CR</span><span>CODERAINS <i>/</i> ABYSSAL RELAY</span></a>
+        <nav aria-label="本页导航"><a href="#echo">回声记录</a><a href="./source/previous.html" target="_blank" rel="noopener">对照旧版 <svg><use href="#arrow"/></svg></a></nav>
+      </header>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-line"></span>06 / CONTACT <span class="copy-separator">—</span> 海底前文明遗迹</p>
+        <h1 id="contact-title">海很深，<br>信号<span>还在。</span></h1>
+        <p class="intro">把消息留在这里，<br>或循着仍然亮起的坐标找到我。</p>
+      </div>
+
+      <aside class="terminal" id="terminal" aria-labelledby="terminal-title">
+        <div class="terminal-heading"><p class="eyebrow">RELAY TERMINAL / 01</p><h2 id="terminal-title">仍可抵达的接口</h2><span class="terminal-status"><i></i><span id="signal-state">遗迹正在显影</span></span></div>
+        <a class="terminal-link" href="https://github.com/BlackCoder0" target="_blank" rel="noopener noreferrer"><span class="link-index">01</span><span><b>GitHub</b><small>BlackCoder0 / 代码与项目</small></span><svg><use href="#arrow"/></svg></a>
+        <a class="terminal-link" href="https://space.bilibili.com/335768850" target="_blank" rel="noopener noreferrer"><span class="link-index">02</span><span><b>Bilibili</b><small>影像与创作记录</small></span><svg><use href="#arrow"/></svg></a>
+        <button class="terminal-link" id="copy-email" type="button"><span class="link-index">03</span><span><b>E-mail</b><small id="email-address">2943984952@qq.com</small></span><span class="copy-word" id="copy-word">复制</span></button>
+        <button class="wall-button" id="open-friends" type="button"><span><span class="number" id="friend-count">05</span> 展开友链刻录墙</span><svg><use href="#arrow"/></svg></button>
+        <div class="instruments" aria-label="时间刻度">
+          <div class="instrument-caption"><span>时间仍在流动</span><span id="uptime">— 天</span></div>
+          <div class="meter"><label for="day-meter">今日</label><progress id="day-meter" max="100" value="0"></progress><output id="day-value" for="day-meter">—</output></div>
+          <div class="meter"><label for="week-meter">本周</label><progress id="week-meter" max="100" value="0"></progress><output id="week-value" for="week-meter">—</output></div>
+          <div class="meter"><label for="month-meter">本月</label><progress id="month-meter" max="100" value="0"></progress><output id="month-value" for="month-meter">—</output></div>
+          <div class="meter"><label for="year-meter">今年</label><progress id="year-meter" max="100" value="0"></progress><output id="year-value" for="year-meter">—</output></div>
+        </div>
+      </aside>
+
+      <div class="scene-actions">
+        <button class="scan-button" id="scan" type="button" disabled><svg><use href="#sonar"/></svg><span>发送一束声呐<small>唤醒沉睡的遗迹</small></span></button>
+        <button class="motion-button" id="motion" type="button" disabled aria-pressed="false">静止海流</button>
+        <p id="scene-hint">移动光标，拨动遗迹表面的点阵。</p>
+      </div>
+      <div class="depth-mark" aria-hidden="true"><span>01</span><i></i><span>4,920 M</span></div>
+      <footer class="hero-meta"><p><span class="status-light"></span>ABYSSAL SECTOR <span class="meta-slash">/</span> 失落中继站</p><p class="material-key"><span><i></i>风化石构</span><span><i></i>旧金属</span><span><i></i>裸露线缆</span></p><a href="#echo">继续向下，留下一点回声 <span>↓</span></a></footer>
+      <p class="live-status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="echo-section" id="echo" aria-labelledby="echo-title">
+      <div class="echo-heading"><div><p class="eyebrow">ECHO ARCHIVE / 02</p><h2 id="echo-title">总会有回声。</h2></div><span class="record-label">此设备留存 <b id="echo-count">00</b></span></div>
+      <div class="echo-layout">
+        <div class="echo-copy"><p>经过这里，<br>也留下一点你的声音。</p><span class="short-rule"></span><p class="echo-note">这份实验回声仅保存在当前设备，<br>保留最近 20 条记录。</p><p class="site-quote">“爱与奇迹的魔法是存在的。”</p></div>
+        <div class="echo-content">
+          <form id="echo-form">
+            <div class="form-top"><label for="echo-name">署名</label><span>可留空，作为一位途经者</span></div>
+            <input id="echo-name" name="name" maxlength="20" autocomplete="nickname" placeholder="你希望留下的名字">
+            <label for="echo-message">写下一枚回声</label>
+            <textarea id="echo-message" name="message" required maxlength="280" rows="4" placeholder="此刻想说的话……" aria-describedby="message-counter"></textarea>
+            <div class="form-bottom"><span id="message-counter">0 / 280</span><button class="primary-button" type="submit">投下回声 <span>↗</span></button></div>
+            <p id="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <ol id="echo-list" class="echo-list" aria-label="此设备的回声记录"></ol>
+          <p class="empty-echo" id="empty-echo">海床还没有收到这台设备的回声。</p>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>CODERAINS / 爱与奇迹，仍有回响。</span><a href="#contact-title">返回海床上方 ↑</a></footer>
+  </main>
+
+  <dialog id="friend-wall" aria-labelledby="wall-title">
+    <div class="dialog-heading"><div><p class="eyebrow">INSCRIPTION WALL / 05 COORDINATES</p><h2 id="wall-title">仍在发光的坐标</h2></div><button id="close-wall" class="icon-button" type="button" aria-label="关闭友链刻录墙"><svg><use href="#close"/></svg></button></div>
+    <p class="wall-intro">有些航路很远，但连接始终存在。</p>
+    <div class="friend-grid" id="friend-grid"></div>
+    <p class="wall-footnote">点击铭牌，前往他们的世界 <span>↗</span></p>
+  </dialog>
+  <noscript><p class="noscript">请启用 JavaScript 观看点云与使用本地回声记录；上方联系链接仍然可用。</p></noscript>
+</body>
+</html>

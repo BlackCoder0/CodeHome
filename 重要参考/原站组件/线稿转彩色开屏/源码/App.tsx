@@ -1,0 +1,3 @@
+import React,{useCallback,useState} from "react";import {createRoot} from "react-dom/client";import LoadingCanvas from "./LoadingCanvas";
+function App(){const [playing,setPlaying]=useState(true);const finish=useCallback(()=>setPlaying(false),[]);
+return <><img src="/assets/bg_big2.webp" alt="" style={{position:"fixed",inset:0,width:"100%",height:"100%",objectFit:"cover"}}/>{playing?<LoadingCanvas onFinish={finish}/>:<button onClick={()=>setPlaying(true)} style={{position:"fixed",right:20,bottom:20,padding:"10px 18px",background:"#fff",color:"#222",border:"1px solid #777"}}>重播原版开屏</button>}</>;}createRoot(document.getElementById("root")!).render(<App/>);

@@ -1,0 +1,31 @@
+[
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 1000,
+    "state": {
+      "selected": 0,
+      "outfits": 8,
+      "lamp": {
+        "ready": true,
+        "enabled": true,
+        "dragging": false,
+        "frames": 5,
+        "head": [
+          1.95,
+          2.7,
+          3.4
+        ],
+        "running": false,
+        "screenHead": {
+          "x": 518.6905717329546,
+          "y": 344.328125
+        }
+      },
+      "ruins": true,
+      "orbitPaused": false,
+      "orbitFrames": 3
+    },
+    "checks": "passed"
+  }
+]

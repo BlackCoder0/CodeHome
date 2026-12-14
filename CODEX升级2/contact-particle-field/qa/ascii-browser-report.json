@@ -1,0 +1,76 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cols": 197,
+    "rows": 74,
+    "glyphs": 95,
+    "occupied": 6668,
+    "distinct": 82,
+    "objects": 242,
+    "checks": "passed"
+  },
+  {
+    "name": "laptop",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cols": 197,
+    "rows": 74,
+    "glyphs": 95,
+    "occupied": 6668,
+    "distinct": 82,
+    "objects": 242,
+    "checks": "passed"
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "cols": 71,
+    "rows": 93,
+    "glyphs": 95,
+    "occupied": 1508,
+    "distinct": 69,
+    "objects": 242,
+    "checks": "passed"
+  },
+  {
+    "name": "small",
+    "viewport": {
+      "width": 320,
+      "height": 700
+    },
+    "cols": 59,
+    "rows": 77,
+    "glyphs": 95,
+    "occupied": 1012,
+    "distinct": 60,
+    "objects": 242,
+    "checks": "passed"
+  },
+  {
+    "name": "landscape",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "cols": 141,
+    "rows": 39,
+    "glyphs": 95,
+    "occupied": 2345,
+    "distinct": 71,
+    "objects": 242,
+    "checks": "passed"
+  },
+  {
+    "name": "reduced-motion",
+    "checks": "passed"
+  }
+]

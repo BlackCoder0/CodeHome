@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">
+  <title>船行 · 水开 — 航迹开屏</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script defer src="./wake-geometry.js"></script>
+  <script defer src="./ocean-renderer.js"></script>
+  <script defer src="./wake.js"></script>
+</head>
+<body>
+  <main class="destination" id="destination">
+    <div class="destination-content">
+      <span class="eyebrow">BEYOND THE WAKE</span>
+      <h1>船行，水开。</h1>
+      <p>这里放置开屏后要呈现的页面。</p>
+      <button id="replay" type="button">重新启航 <span aria-hidden="true">↗</span></button>
+    </div>
+  </main>
+
+  <!-- 两侧水面由同一次绘制合成；沿用 JIEJOE 的遮罩开屏原理。 -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <canvas id="ocean"></canvas>
+    <img id="boat" src="./assets/boat-sail-a.png" width="297" height="512" alt="" draggable="false">
+    <div class="intro-caption"><span>ACROSS THE NIGHT</span><span>一道航迹，打开夜色</span></div>
+  </div>
+
+  <fieldset class="boat-picker" id="boat-picker" disabled>
+    <legend>选择船型 · 按船长比例</legend>
+    <label title="场景船长 3.6 米"><input type="radio" name="boat" value="rowboat"><img src="./assets/boat-row-small.png" alt="" style="--boat-metres:3.6"><span>小划艇</span></label>
+    <label title="场景船长 6 米"><input type="radio" name="boat" value="speedboat"><img src="./assets/boat-speed-a.png" alt="" style="--boat-metres:6"><span>快艇</span></label>
+    <label title="场景船长 8.8 米"><input type="radio" name="boat" value="sailboat" checked><img src="./assets/boat-sail-a.png" alt="" style="--boat-metres:8.8"><span>帆船</span></label>
+    <label title="场景船长 10.6 米"><input type="radio" name="boat" value="fishing"><img src="./assets/boat-fishing-small.png" alt="" style="--boat-metres:10.6"><span>渔船</span></label>
+    <label title="场景船长 14 米"><input type="radio" name="boat" value="tug"><img src="./assets/boat-tug-a.png" alt="" style="--boat-metres:14"><span>拖船</span></label>
+  </fieldset>
+
+  <div class="controls">
+    <span id="status" role="status">正在准备水面</span>
+    <button id="pause" type="button">暂停</button>
+    <button id="skip" type="button">跳过 <span aria-hidden="true">↗</span></button>
+  </div>
+  <noscript><style>.intro,.controls,.boat-picker{display:none}</style>请启用 JavaScript 以播放航迹开屏。</noscript>
+</body>
+</html>

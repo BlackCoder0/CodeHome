@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf9f4">
+  <title>阵雨，及她的世界 · ABOUT</title>
+  <style>    :root{color-scheme:light;--paper:#fbf9f4;--other-paper:#f3efe6;--ink:#231f20;--muted:#6e6a66;--hair:#dadada;--rule:#b9b4ad;--red:#db3334;--lamp:#efd9a6;--sans:Arial,"Microsoft YaHei",sans-serif;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.75 var(--serif)}
+    a,button{font:inherit;color:inherit}a{text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    .page{max-width:1240px;margin:auto;padding:0 42px}.topbar{height:45px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hair);color:var(--muted)}
+    .brand,.top-note,.eyebrow,.micro{font:10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}.brand{color:var(--ink)}.top-note{letter-spacing:.1em}
+    .intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;padding:26px 0 18px}.intro-title{text-align:center;grid-column:1/-1}.intro h1{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:.14em;line-height:1.2;margin:8px 0 12px}.intro .eyebrow{color:var(--muted)}.issue-line{display:flex;justify-content:space-between;gap:16px;padding:7px 2px;border-top:3px double var(--rule);border-bottom:1px solid var(--rule);font-size:11px;color:var(--muted)}.intro p{grid-column:1/-1;max-width:740px;margin:13px auto 0;text-align:center;font-size:14px;line-height:1.9}
+    .scene{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(360px,.96fr);gap:38px;padding:22px 0 27px;border-bottom:1px solid var(--rule);isolation:isolate}.scene:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 0 54%,#f3efe64a 54% 100%);pointer-events:none}
+    .oc-room,.orbit-room{position:relative;min-width:0}.room-heading{display:flex;align-items:baseline;gap:12px;margin:0 0 11px;padding-bottom:8px;border-bottom:1px solid var(--ink)}.room-heading h2,.orbit-heading h2{font-size:17px;font-weight:600;letter-spacing:.12em;margin:0}.room-heading span{color:var(--muted);font:10px var(--sans);letter-spacing:.1em}.archive-card{position:relative;display:grid;grid-template-columns:minmax(210px,.83fr) minmax(220px,1fr);gap:22px;min-height:492px;padding:10px 0 0;transition:background-color .4s}
+    .portrait-frame{position:relative;display:grid;place-items:center;min-height:446px;overflow:hidden}.portrait-frame:before{content:"";position:absolute;z-index:-1;left:1%;right:1%;bottom:2%;height:45%;background:radial-gradient(ellipse at 50% 62%,#f0e5d3 0,transparent 72%);transition:opacity .4s}.portrait-frame img{display:block;width:100%;height:438px;object-fit:contain;object-position:center bottom;filter:saturate(.84);transition:filter .4s,transform .4s}.portrait-label{position:absolute;left:3px;right:3px;bottom:4px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:9px var(--sans);letter-spacing:.1em}
+    .record{display:flex;flex-direction:column;min-width:0;padding:4px 2px 0 0}.record-top{display:flex;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--hair);color:var(--muted);font:9px var(--sans);letter-spacing:.13em}.record h3{font-size:28px;font-weight:600;letter-spacing:.08em;margin:16px 0 1px}.record .designation{font-size:13px;color:var(--muted);margin:0 0 12px}.quote{font-size:13px;line-height:1.9;white-space:normal;overflow:visible}.quote p{margin:0 0 9px;text-indent:2em}.quote p:first-child::first-letter{float:left;margin:.06em .1em 0 0;font-size:3.2em;line-height:.85;font-weight:600}.quote a{border-bottom:1px solid var(--rule)}.outfit-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;margin-top:auto;padding-top:10px;border-top:1px solid var(--hair)}.outfit{min-height:34px;padding:4px 1px;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--muted);text-align:left;font-size:11px;transition:color .2s,border-color .2s}.outfit:hover,.outfit[aria-pressed="true"]{border-bottom-color:var(--red);color:var(--ink)}.outfit::before{content:attr(data-index);margin-right:5px;color:var(--muted);font:italic 11px Georgia,serif}.archive-foot{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--muted);font:9px var(--sans);letter-spacing:.06em}
+    .lamp-control{position:absolute;z-index:4;top:40px;left:35%;width:125px;height:158px;display:grid;justify-items:center;align-content:start;pointer-events:none}.lamp-control:after{content:"";position:absolute;z-index:-1;top:91px;left:-85px;width:300px;height:333px;clip-path:polygon(44% 0,59% 0,100% 100%,0 100%);background:linear-gradient(180deg,#eacb83a1,#eacb8330 58%,transparent);opacity:.42;transition:opacity .4s}.lamp-svg{width:112px;height:126px;overflow:visible;filter:drop-shadow(0 2px 2px #231f2020);pointer-events:auto;cursor:grab;touch-action:none;transform-origin:78px 28px;transition:transform .15s}.lamp-svg:active{cursor:grabbing}.lamp-svg .bulb{fill:#9c927f;transition:fill .3s,filter .3s}.lamp-svg .beam{opacity:0;transition:opacity .3s}[data-lamp="on"] .lamp-svg .bulb{fill:#fff0bd;filter:drop-shadow(0 0 5px #d4a84e)}[data-lamp="on"] .lamp-svg .beam{opacity:.88}[data-lamp="off"] .lamp-control:after{opacity:.06}[data-lamp="off"] .portrait-frame img{filter:saturate(.72)}
+    .lamp-toggle{pointer-events:auto;position:relative;z-index:2;margin-top:-2px;padding:3px 2px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--muted);font:9px var(--sans);letter-spacing:.12em}.lamp-toggle:hover{color:var(--ink);border-color:var(--ink)}.lamp-caption{position:absolute;top:137px;color:var(--muted);font:8px var(--sans);letter-spacing:.1em;white-space:nowrap}
+    .orbit-room{min-height:520px;display:flex;flex-direction:column;align-items:center;overflow:hidden}.orbit-heading{align-self:stretch;position:relative;z-index:3;padding-bottom:8px;border-bottom:1px solid var(--ink)}.orbit-heading .eyebrow{color:var(--muted);margin-bottom:4px}.orbit-heading p{margin:3px 0 0;color:var(--muted);font-size:11px}.planet-system{position:relative;width:min(100%,470px);aspect-ratio:1;margin:3px auto 0;transition:filter .45s}[data-lamp="on"] .planet-system{filter:brightness(.79)}[data-lamp="off"] .planet-system{filter:brightness(1.08)}.orbit-ring{position:absolute;left:50%;top:50%;border:1px solid #aaa49b;border-radius:50%;animation:orbit 52s linear infinite}.orbit-ring:nth-child(2){animation-duration:72s;border-color:#c3beb7}.orbit-ring:nth-child(3){animation-duration:96s;border-color:#d4d0c9}.orbit-node{position:absolute;left:50%;top:50%;display:block;width:44px;height:44px;transform:rotate(var(--phase)) translateX(var(--radius)) translate(-50%,-50%)}.node-face{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:var(--paper);transition:background .2s,border-color .2s;animation:counter-orbit var(--duration) linear infinite}.orbit-node:hover .node-face,.orbit-node:focus-visible .node-face{border-color:var(--ink);background:var(--other-paper)}.node-face img{max-width:22px;max-height:22px;filter:grayscale(1) brightness(.5)}.node-text{font:10px var(--serif);color:var(--ink)}.node-label{position:absolute;top:50%;left:calc(100% + 7px);transform:translateY(-50%);white-space:nowrap;color:var(--ink);font:9px var(--sans);opacity:0;transition:opacity .2s}.orbit-node:hover .node-label,.orbit-node:focus-visible .node-label{opacity:1}
+    .orbit-sun{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:78px;height:78px;transform:translate(-50%,-50%);border:1px solid var(--rule);border-radius:50%;background:radial-gradient(circle,#f4ead3 0,#fbf9f4 70%);text-align:center}.orbit-sun span{font:9px var(--sans);letter-spacing:.1em;color:var(--ink)}.orbit-core{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#8b7b63;transition:opacity .4s,transform .4s}[data-lamp="on"] .orbit-core{opacity:.42;transform:scale(.7)}[data-lamp="off"] .orbit-core{opacity:1;transform:scale(1.25)}
+    .orbit-key{display:flex;gap:14px;align-self:flex-start;color:var(--muted);font:9px var(--sans)}.orbit-key span{display:flex;align-items:center;gap:5px}.key-dot{width:5px;height:5px;border-radius:50%;background:#8b7b63}
+    .contact-index{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;width:100%;margin-top:12px;border-top:1px solid var(--hair)}.contact-link{display:flex;justify-content:space-between;gap:8px;min-height:35px;align-items:center;border-bottom:1px solid var(--hair);font-size:11px}.contact-link small{color:var(--muted);font:9px var(--sans)}.contact-link:hover span{text-decoration:underline;text-underline-offset:3px}
+    .friends{display:grid;grid-template-columns:155px 1fr;gap:10px 22px;padding:16px 0 18px;border-bottom:3px double var(--rule)}.friends strong{font:10px/1.6 var(--sans);letter-spacing:.13em}.friend-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.friend-link{font-size:11px}.friend-link:hover{text-decoration:underline;text-underline-offset:3px}.friend-link small{display:block;margin-top:2px;color:var(--muted);font-size:9px;line-height:1.5}
+    .footer{display:flex;justify-content:space-between;gap:12px;padding:12px 0 22px;color:var(--muted);font:9px var(--sans);letter-spacing:.07em}.footer span:nth-child(2){text-align:center}
+    @keyframes orbit{to{transform:rotate(360deg)}}@keyframes counter-orbit{to{transform:rotate(-360deg)}}
+    @media(max-width:980px){.page{padding:0 28px}.scene{grid-template-columns:minmax(0,1fr) minmax(315px,.88fr);gap:24px}.archive-card{grid-template-columns:minmax(170px,.8fr) minmax(190px,1fr);gap:14px}.portrait-frame,.portrait-frame img{height:410px;min-height:410px}.lamp-control{left:32%}.planet-system{width:min(100%,420px)}.friend-list{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:760px){.page{padding:0 19px}.topbar{height:40px}.top-note{font-size:8px}.intro{padding:22px 0 15px;gap:0}.intro h1{font-size:38px}.intro p{font-size:13px}.scene{display:flex;flex-direction:column;gap:20px;padding:16px 0 20px}.scene:before{inset:0 -19px;background:linear-gradient(180deg,transparent 0 53%,#f3efe64a 53% 100%)}.oc-room{padding-bottom:18px;border-bottom:1px solid var(--hair)}.archive-card{grid-template-columns:1fr;gap:5px;min-height:0;padding-top:8px}.portrait-frame,.portrait-frame img{height:390px;min-height:390px}.record h3{font-size:25px;margin-top:12px}.quote{font-size:12px}.outfit-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 7px}.outfit{font-size:10px}.lamp-control{top:40px;left:auto;right:1px;transform:scale(.68);transform-origin:top right}.lamp-caption{display:none}.orbit-room{min-height:0;padding-top:3px}.orbit-heading h2{font-size:17px}.planet-system{width:min(100%,440px);margin-top:0}.orbit-key{margin-top:-2px}.contact-index{margin-top:8px}.friends{grid-template-columns:1fr;gap:8px}.friend-list{grid-template-columns:repeat(2,1fr);gap:10px}.footer{font-size:8px}}
+    @media(max-width:520px){.page{padding:0 15px}.brand{font-size:9px}.intro h1{font-size:34px;letter-spacing:.1em}.intro p{font-size:12px;line-height:1.8}.issue-line{font-size:9px;gap:8px}.scene:before{left:-15px;right:-15px}.room-heading{margin-bottom:8px}.room-heading h2{font-size:15px}.room-heading span{font-size:8px}.archive-card{grid-template-columns:1fr;gap:5px}.portrait-frame,.portrait-frame img{height:365px;min-height:365px}.portrait-frame{max-width:340px;width:100%;margin:auto}.portrait-frame:before{height:38%}.record{padding:1px 1px 0}.record-top{font-size:8px}.record h3{font-size:24px;margin:7px 0 0}.record .designation{font-size:12px;margin-bottom:7px}.quote{font-size:12px;line-height:1.8}.quote p{margin-bottom:6px}.outfit-list{padding-top:6px}.archive-foot{font-size:8px;margin-top:6px}.lamp-control{top:-5px;left:auto;right:1px;transform:scale(.64);transform-origin:top right}.lamp-control:after{width:240px;height:250px;left:-55px;top:85px}.orbit-room{margin-top:0}.orbit-heading{padding-bottom:6px}.orbit-heading h2{font-size:16px}.planet-system{width:min(100%,365px);margin-top:3px}.orbit-ring,.node-face{animation:none}.orbit-node,.node-face{width:39px;height:39px}.node-face img{max-width:20px;max-height:20px}.orbit-sun{width:68px;height:68px}.orbit-key{font-size:8px}.node-label{display:none}.contact-index{grid-template-columns:1fr 1fr;gap:0 10px}.contact-link{font-size:10px;min-height:34px}.contact-link small{font-size:8px}.friend-list{gap:8px 14px}.friend-link{font-size:10px}.friend-link small{font-size:8px}.footer{flex-wrap:wrap;justify-content:space-between}.footer span:nth-child(2){order:3;text-align:left;width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}</style>
+</head>
+<body data-lamp="on">
+  <div class="page" id="top">
+    <header class="topbar"><a class="brand" href="#top">CODERAINS / ABOUT</a><span class="top-note">阵雨 · 网络轨道 · 服设档案</span></header>
+    <main id="about">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-title"><div class="eyebrow">CODE RAINS · PERSONAL ARCHIVE</div><h1 id="page-title">阵雨，及她的世界</h1><div class="issue-line"><span>自设档案 · 08 套服设</span><span>社交轨道 · 07 个入口</span><span>友链 · 05 位朋友</span></div></div>
+        <p>白发、蓝瞳，和一点恰到好处的浅浅微笑。这里收录了阵雨的八套服设、我的互联网生活，以及沿轨道相遇的朋友。台灯亮起时，星体会暂时收敛；灯光熄灭，整座星系重新显影。</p>
+      </section>
+
+      <section class="scene" aria-label="个人轨道与角色档案">
+        <section class="oc-room" aria-labelledby="oc-title">
+          <div class="room-heading"><h2 id="oc-title">阵雨 · 服设档案</h2><span>OC / 08 LOOKS</span></div>
+          <div class="lamp-control" aria-label="可拖动的台灯">
+            <svg class="lamp-svg" id="lamp" viewBox="0 0 150 160" role="img" aria-label="台灯，可拖动">
+              <path d="M76 4V24" stroke="#c9d4cc" stroke-width="3" stroke-linecap="round"/>
+              <path d="M76 24L101 54L82 77" fill="none" stroke="#c9d4cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="76" cy="25" r="5" fill="#d2d7ca"/><circle cx="82" cy="76" r="4" fill="#d2d7ca"/>
+              <path class="beam" d="M67 77L111 77L139 147L36 147Z" fill="url(#lampBeam)"/>
+              <path d="M67 75L105 58L125 91L84 111Z" fill="#c4cbc1" stroke="#eef0df" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M86 102L119 89" stroke="#98a49d" stroke-width="2"/>
+              <ellipse class="bulb" cx="98" cy="94" rx="8" ry="3.5"/>
+              <path d="M45 151C54 142 85 139 105 149L113 154H37Z" fill="#bac5bd" stroke="#edf0e5" stroke-width="2"/>
+              <path d="M12 3H140" stroke="#d6dfd5" stroke-opacity=".15" stroke-dasharray="2 5"/>
+              <defs><linearGradient id="lampBeam" x1="87" x2="87" y1="75" y2="147" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd58a" stop-opacity=".48"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></linearGradient></defs>
+            </svg>
+            <button class="lamp-toggle" id="lamp-toggle" type="button" aria-pressed="true">灯光 ON</button>
+            <span class="lamp-caption">拖动灯罩 · 点击开关</span>
+          </div>
+          <article class="archive-card" aria-live="polite">
+            <div class="portrait-frame"><img id="oc-image" src="assets/oc/oc1.png" alt="阵雨的初始之服" fetchpriority="high"><div class="portrait-label"><span>PERSONAL CHARACTER</span><span id="portrait-index">01 / 08</span></div></div>
+            <div class="record">
+              <div class="record-top"><span>CHARACTER NOTES</span><span>阵雨 / SHOWER</span></div>
+              <h3 id="oc-name">初始之服</h3><p class="designation" id="oc-designation">阵雨的第一件衣服</p>
+              <div class="quote" id="oc-quote"></div>
+              <div class="outfit-list" id="outfit-list" role="group" aria-label="选择阵雨的服装"></div>
+              <div class="archive-foot"><span>白发 · 蓝瞳 · 阵雨</span><span>点击服设切换档案</span></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="orbit-room" aria-labelledby="orbit-title">
+          <div class="orbit-heading"><div class="eyebrow">SOCIAL / LINK SYSTEM</div><h2 id="orbit-title">互联网生活的恒星系</h2><p>每颗星体通往原站的一处入口。</p></div>
+          <div class="planet-system" id="planet-system" aria-label="恒星系联系方式">
+            <div class="orbit-ring" data-ring="0"></div><div class="orbit-ring" data-ring="1"></div><div class="orbit-ring" data-ring="2"></div>
+            <div class="orbit-sun"><span>MY<br>ORBIT</span><i class="orbit-core"></i></div>
+          </div>
+          <div class="orbit-key"><span><i class="key-dot"></i>社交与作品</span><span>灯开星隐 · 灯灭星明</span></div>
+          <nav class="contact-index" id="contact-index" aria-label="社交与联系方式"></nav>
+        </section>
+      </section>
+
+      <section class="friends" id="friends" aria-label="原站友链"><strong>FRIEND STARS / 原站友链</strong>
+        <div class="friend-list">
+          <a class="friend-link" href="https://space.bilibili.com/24271342" target="_blank" rel="noopener noreferrer">墨间黑沢<small>“阵雨”的作者</small></a>
+          <a class="friend-link" href="https://shiyin.cafe/" target="_blank" rel="noopener noreferrer">时隐重工<small>兴趣使然的未来主义建造者</small></a>
+          <a class="friend-link" href="https://miraii.cn/" target="_blank" rel="noopener noreferrer">MuXiaoChen🍊<small>柴米油盐酱醋茶，般般都在别人家</small></a>
+          <a class="friend-link" href="https://www.rainmorime.com" target="_blank" rel="noopener noreferrer">RainMorime<small>你我命运与此刻纠缠不休</small></a>
+          <a class="friend-link" href="https://blog.roxymagic.top/" target="_blank" rel="noopener noreferrer">Roxy_Magicの咖啡馆<small>昨日之书已合，今日之页当以“真本事”为墨</small></a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><span>ABOUT · CODE RAINS</span><span>恒星系 × 阵雨服设 × 灯下档案</span><span>实验页 · 未接入主站</span></footer>
+  </div>
+  <script>
+    const outfits = [
+      {name:"初始之服", designation:"阵雨的第一件衣服", quote:"时间已经过去太久，已经记不清当时的心情了\n当时有一个比较朦胧的想法，在朋友的介绍下认识了[墨间黑沢](https://space.bilibili.com/24271342/dynamic)老师，很快便有了这第一件衣服\n看着脑子里面的想法从模糊到清晰，再到具体，是一种很奇妙的体验。我加入了很多我自己的喜好：白发、蓝瞳、和一点恰到好处的浅浅微笑\n幻象中诞生的少女从纸上走来，很惭愧，我至今没用为她想好一个合适的名字，既然是二次元的“我”，那就以本名“阵雨”暂且称呼吧"},
+      {name:"旗袍", designation:"青花瓷", quote:"旗袍的形象很经典，虽其历史不过区区百年，但其展现的温婉曲线美是近乎无可替代的\n由于其发色瞳色，衣服的形象便也非常自然的确定为蓝白色了，青花瓷一般的少女也应运而生，微微扎起的头发及垂落的鬓尾更将其含蓄而内敛展现地淋漓尽致\n天青色等烟雨，而我在等你"},
+      {name:"泳装", designation:"正常人谁大夏天去沙滩啊", quote:"其实原本是有死库水的打算，但实在不符合年龄，最后墨间老师画了这种偏水手服风格的泳装\n说真的，我这辈子除游泳课外穿泳装的次数简直屈指可数（大夏天宅空调房不香吗真的是），南方的大火炉实在是太可怕了\n不过阵雨是美少女，美少女是不会被晒黑的（确信）\n相对保守的服饰很好遮住了上身，但空隙间展现的娇小可爱很完美地补足了少女感\n※设定上很怕水，刚开始学游泳时很艰难才克服溺水感"},
+      {name:"黑客服", designation:"喂喂，验证码发我一下", quote:"出于对影视作品里黑客的印象，加上对编程的喜好，便约了这套黑客服设\n高考完后也上了跟计算机相关的专业，虽然学得杂而不精，但看着想法用逻辑变成现实还是很有成就感\n阵雨这套衣服参考了我喜欢的一些黑客形象：宽松而厚的外套、较为凌乱的头发、以及不健康作息带来的黑眼圈\n……还有大腿绑带，大腿绑带是极好的！\n黑客是不愿意受管教和约束的存在，一个关着的门对于黑客来说是一种挑衅，一个锁着的门对黑客来说是一种侮辱。\n这么飒气的女孩子，谁会想到她的算法课是被老师捞过的呢(*^_^*)"},
+      {name:"赛车服", designation:"昨晚我输给一辆AE86……", quote:"赛车手是比较远离日常生活的形象，这套服设参考了[赛车服远坂凛](https://www.hpoi.net/hobby/36512)形象，经典的皮克外套及充满速度感的花纹，护目镜、手环等配饰也增添了赛车手的气质，少见的高马尾也是我很喜欢的一点。\n在网站开始页面是墨间老师为其绘制的一幅赠图，超！帅！的！"},
+      {name:"校服", designation:"贵安", quote:"看起来很像贵族女子学校的校服（不过实际是什么学校我也还没想过）\n深色而典雅的长裙在运动时并不太方便，所以体育课时会换成更方便的款式\n面料舒适，保暖且透气，适合四季穿用\n但是不便清洗，经常不小心弄脏阵雨，只能买多套衣服以备用\n※除了校服外，学校对袜子、鞋子及发型也有相应要求，意外严苛"},
+      {name:"礼服", designation:"用于出席重要场合的衣服", quote:"与初始之服相似，但更精炼大方，不对称的设计使其在人群中很容易脱颖而出\n初始服胸口的山荷叶挂饰被挂到腰间，走路时会随之轻轻摇摆。发型和绑带也换成更干练的，颇显成熟\n阵雨并不太习惯这身衣服，但出乎意料的是收到了众多好评，一改往日傻傻憨态的她以性格里另一面出场，着实吓到了不少人"},
+      {name:"实验服", designation:"为什么结果重复不出来啊/(ㄒoㄒ)/~~", quote:"长下摆、对襟而长袖的白大褂，既用来保护实验服下的身体，也表示角色的知性美。\n话是这么说，可后半句在阵雨身上似乎不适用。\n请千万注意不要在实验室外（至少不要在实验楼外）穿着实验服，以避免将沾染的有毒有害物质带出造成污染\n虽不太符合实验规范，但高跟鞋子的不适让她始终提醒自己保持专注。当然，护目镜和扎起头发这两点仍然不能马虎"}
+    ];
+    const contacts = [
+      {name:"GitHub",href:"https://github.com/BlackCoder0",logo:"github.svg",ring:0,angle:0},
+      {name:"Gitee",href:"https://gitee.com/code-liang",logo:"gitee.svg",ring:0,angle:180},
+      {name:"Bilibili",href:"https://space.bilibili.com/335768850",logo:"bilibili.svg",ring:1,angle:270},
+      {name:"邮箱 · 2943984952@qq.com",href:"mailto:2943984952@qq.com",text:"@",ring:1,angle:30},
+      {name:"Lofter",href:"https://xinjinjumin4775442.lofter.com",logo:"lofter.svg",ring:1,angle:150},
+      {name:"原站友链",href:"#friends",text:"↗",ring:2,angle:200},
+      {name:"Steam",href:"https://steamcommunity.com/profiles/76561199350235965/",text:"S",ring:2,angle:340}
+    ];
+    const list=document.querySelector("#outfit-list"),quote=document.querySelector("#oc-quote");
+    function renderQuote(text){
+      quote.replaceChildren();
+      text.split("\n").filter(Boolean).forEach(line=>{
+        const p=document.createElement("p"),match=line.match(/^(.*)\[(.+?)\]\((https?:\/\/[^)]+)\)(.*)$/);
+        if(match){p.append(document.createTextNode(match[1]));const a=document.createElement("a");a.textContent=match[2];a.href=match[3];a.target="_blank";a.rel="noopener noreferrer";p.append(a,document.createTextNode(match[4]));}
+        else p.textContent=line;
+        quote.append(p);
+      });
+    }
+    function selectOutfit(index){
+      const item=outfits[index];
+      document.querySelector("#oc-image").src=`assets/oc/oc${index+1}.png`;
+      document.querySelector("#oc-image").alt=`阵雨的${item.name}`;
+      document.querySelector("#portrait-index").textContent=`${String(index+1).padStart(2,"0")} / 08`;
+      document.querySelector("#oc-name").textContent=item.name;
+      document.querySelector("#oc-designation").textContent=item.designation;
+      renderQuote(item.quote);
+      list.querySelectorAll("button").forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
+    }
+    outfits.forEach((item,index)=>{const button=document.createElement("button");button.className="outfit";button.type="button";button.dataset.index=String(index+1).padStart(2,"0");button.textContent=item.name;button.setAttribute("aria-pressed","false");button.addEventListener("click",()=>selectOutfit(index));list.append(button);});
+    selectOutfit(0);
+    const system=document.querySelector("#planet-system"),rings=[...system.querySelectorAll(".orbit-ring")],baseRadii=[91,151,211],durations=["52s","72s","96s"];
+    function sizeSystem(){
+      const scale=Math.min(1,Math.max(.3,(system.clientWidth/2-24)/baseRadii[2]));
+      const radii=baseRadii.map(radius=>radius*scale);
+      rings.forEach((ring,index)=>{const diameter=radii[index]*2;Object.assign(ring.style,{width:`${diameter}px`,height:`${diameter}px`,marginLeft:`-${radii[index]}px`,marginTop:`-${radii[index]}px`});});
+      system.querySelectorAll(".orbit-node").forEach(node=>node.style.setProperty("--radius",`${radii[Number(node.dataset.ring)]}px`));
+    }
+    contacts.forEach(item=>{
+      const anchor=document.createElement("a");anchor.className="orbit-node";anchor.dataset.ring=item.ring;anchor.href=item.href;anchor.setAttribute("aria-label",item.name);anchor.style.setProperty("--phase",`${item.angle}deg`);anchor.style.setProperty("--duration",durations[item.ring]);
+      if(item.href.startsWith("http")){anchor.target="_blank";anchor.rel="noopener noreferrer";}
+      const face=document.createElement("span");face.className="node-face";
+      if(item.logo){const img=document.createElement("img");img.src=`assets/logos/${item.logo}`;img.alt="";face.append(img);}else{const label=document.createElement("span");label.className="node-text";label.textContent=item.text;face.append(label);}
+      const name=document.createElement("span");name.className="node-label";name.textContent=item.name;face.append(name);anchor.append(face);rings[item.ring].append(anchor);const entry=document.createElement("a");entry.className="contact-link";entry.href=item.href;entry.target=anchor.target;entry.rel=anchor.rel||"";const label=document.createElement("span");label.textContent=item.name;const hint=document.createElement("small");hint.textContent=item.href.startsWith("mailto:")?"写信":"访问 ↗";entry.append(label,hint);document.querySelector("#contact-index").append(entry);
+    });
+    sizeSystem();window.addEventListener("resize",sizeSystem);
+    const toggle=document.querySelector("#lamp-toggle");
+    toggle.addEventListener("click",()=>{const on=document.body.dataset.lamp!=="on";document.body.dataset.lamp=on?"on":"off";toggle.textContent=on?"灯光 ON":"灯光 OFF";toggle.setAttribute("aria-pressed",String(on));});
+    const lamp=document.querySelector("#lamp");let drag=null;
+    lamp.addEventListener("pointerdown",event=>{drag={x:event.clientX,angle:0};lamp.setPointerCapture(event.pointerId);});
+    lamp.addEventListener("pointermove",event=>{if(!drag)return;drag.angle=Math.max(-13,Math.min(13,(event.clientX-drag.x)*.12));lamp.style.transform=`rotate(${drag.angle}deg)`;});
+    const release=()=>{if(!drag)return;drag=null;lamp.style.transform="rotate(0deg)";};
+    lamp.addEventListener("pointerup",release);lamp.addEventListener("pointercancel",release);
+  </script>
+</body>
+</html>

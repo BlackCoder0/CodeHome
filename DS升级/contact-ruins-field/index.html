@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · 海底遗迹信号场</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="stage">
+    <canvas id="ruins" aria-label="海底遗迹点阵场，移动指针可扫描，点击可发出回声"></canvas>
+
+    <header class="hud-top">
+      <p class="label"><span class="pip"></span>CONTACT / 07 — 海底遗迹信号场</p>
+      <div class="actions">
+        <button type="button" id="btn-pause" aria-pressed="false">暂停</button>
+        <a href="reference/previous.html" target="_blank" rel="noopener">对照原版</a>
+      </div>
+    </header>
+
+    <footer class="hud-bottom">
+      <p class="hint"><b>移动</b>扫描 · <b>点击</b>发出回声 · <b>Esc</b> 重聚</p>
+      <ul class="legend" aria-label="点阵材质图例">
+        <li><i style="--c:rgb(152,170,166)"></i>石质</li>
+        <li><i style="--c:rgb(100,124,112)"></i>金属</li>
+        <li><i style="--c:rgb(150,102,66)"></i>裸线</li>
+        <li><i style="--c:rgb(126,238,216)"></i>信号</li>
+      </ul>
+    </footer>
+
+    <div class="status" id="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // 便于无头检查：脚本出错时把错误写进页面属性
+    window.addEventListener('error', (e) => {
+      document.documentElement.dataset.error = e.message || 'error';
+      document.title = 'ERR ' + (e.message || 'error');
+    });
+  </script>
+  <script src="./field.js"></script>
+</body>
+</html>

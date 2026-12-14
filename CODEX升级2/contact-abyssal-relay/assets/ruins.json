@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "stride": 8,
+  "count": 34621,
+  "materials": [
+    "stone",
+    "old metal",
+    "exposed cable",
+    "signal contact",
+    "sediment"
+  ],
+  "parts": [
+    {
+      "name": "sediment basin",
+      "material": 4,
+      "points": 2164
+    },
+    {
+      "name": "buried foundation",
+      "material": 0,
+      "points": 4001
+    },
+    {
+      "name": "fractured raised slab",
+      "material": 0,
+      "points": 3646
+    },
+    {
+      "name": "front stair I",
+      "material": 0,
+      "points": 715
+    },
+    {
+      "name": "front stair II",
+      "material": 0,
+      "points": 514
+    },
+    {
+      "name": "west fractured monolith",
+      "material": 0,
+      "points": 1847
+    },
+    {
+      "name": "west fractured monolith footing",
+      "material": 0,
+      "points": 487
+    },
+    {
+      "name": "west fractured monolith corroded collar",
+      "material": 1,
+      "points": 514
+    },
+    {
+      "name": "west fractured monolith corroded collar",
+      "material": 1,
+      "points": 514
+    },
+    {
+      "name": "east broken monolith",
+      "material": 0,
+      "points": 1350
+    },
+    {
+      "name": "east broken monolith footing",
+      "material": 0,
+      "points": 492
+    },
+    {
+      "name": "east broken monolith corroded collar",
+      "material": 1,
+      "points": 520
+    },
+    {
+      "name": "east broken monolith corroded collar",
+      "material": 1,
+      "points": 520
+    },
+    {
+      "name": "remaining cantilever",
+      "material": 0,
+      "points": 854
+    },
+    {
+      "name": "split lintel leaning inward",
+      "material": 0,
+      "points": 576
+    },
+    {
+      "name": "fallen lintel fragment",
+      "material": 0,
+      "points": 527
+    },
+    {
+      "name": "rear support remnant",
+      "material": 0,
+      "points": 647
+    },
+    {
+      "name": "rear support remnant footing",
+      "material": 0,
+      "points": 340
+    },
+    {
+      "name": "rear support remnant corroded collar",
+      "material": 1,
+      "points": 292
+    },
+    {
+      "name": "rear scarred wall",
+      "material": 0,
+      "points": 465
+    },
+    {
+      "name": "rear rib 0",
+      "material": 1,
+      "points": 239
+    },
+    {
+      "name": "rear rib 1",
+      "material": 1,
+      "points": 239
+    },
+    {
+      "name": "rear rib 2",
+      "material": 1,
+      "points": 239
+    },
+    {
+      "name": "rear rib 3",
+      "material": 1,
+      "points": 239
+    },
+    {
+      "name": "rear crosspiece",
+      "material": 1,
+      "points": 426
+    },
+    {
+      "name": "broken diagonal strut",
+      "material": 1,
+      "points": 249
+    },
+    {
+      "name": "interrupted metal receiver",
+      "material": 1,
+      "points": 1278
+    },
+    {
+      "name": "receiver brace 0",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "receiver brace 1",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "receiver brace 2",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "receiver brace 3",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "receiver brace 4",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "receiver brace 5",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "receiver brace 6",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "receiver brace 7",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "receiver lower pedestal",
+      "material": 1,
+      "points": 923
+    },
+    {
+      "name": "terminal face",
+      "material": 1,
+      "points": 273
+    },
+    {
+      "name": "surviving signal contact 0",
+      "material": 3,
+      "points": 45
+    },
+    {
+      "name": "surviving signal contact 1",
+      "material": 3,
+      "points": 45
+    },
+    {
+      "name": "surviving signal contact 2",
+      "material": 3,
+      "points": 45
+    },
+    {
+      "name": "surviving signal contact 3",
+      "material": 3,
+      "points": 45
+    },
+    {
+      "name": "surviving signal contact 4",
+      "material": 3,
+      "points": 45
+    },
+    {
+      "name": "surviving signal contact 5",
+      "material": 3,
+      "points": 45
+    },
+    {
+      "name": "relay mast plinth",
+      "material": 0,
+      "points": 418
+    },
+    {
+      "name": "tilted mast",
+      "material": 1,
+      "points": 477
+    },
+    {
+      "name": "antenna boom",
+      "material": 1,
+      "points": 106
+    },
+    {
+      "name": "antenna fractured upper arm",
+      "material": 1,
+      "points": 45
+    },
+    {
+      "name": "mast support",
+      "material": 1,
+      "points": 132
+    },
+    {
+      "name": "hanging copper cable",
+      "material": 2,
+      "points": 509
+    },
+    {
+      "name": "slack cable on seabed",
+      "material": 2,
+      "points": 1020
+    },
+    {
+      "name": "torn conduit",
+      "material": 1,
+      "points": 473
+    },
+    {
+      "name": "loose wire",
+      "material": 2,
+      "points": 236
+    },
+    {
+      "name": "fallen stone column",
+      "material": 0,
+      "points": 770
+    },
+    {
+      "name": "fallen column block",
+      "material": 0,
+      "points": 322
+    },
+    {
+      "name": "loose masonry 0",
+      "material": 0,
+      "points": 91
+    },
+    {
+      "name": "loose masonry 1",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 2",
+      "material": 0,
+      "points": 58
+    },
+    {
+      "name": "loose masonry 3",
+      "material": 0,
+      "points": 135
+    },
+    {
+      "name": "loose masonry 4",
+      "material": 0,
+      "points": 131
+    },
+    {
+      "name": "loose masonry 5",
+      "material": 0,
+      "points": 84
+    },
+    {
+      "name": "loose masonry 6",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 7",
+      "material": 0,
+      "points": 69
+    },
+    {
+      "name": "loose masonry 8",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 9",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 10",
+      "material": 0,
+      "points": 132
+    },
+    {
+      "name": "loose masonry 11",
+      "material": 0,
+      "points": 79
+    },
+    {
+      "name": "loose masonry 12",
+      "material": 0,
+      "points": 101
+    },
+    {
+      "name": "loose masonry 13",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 14",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 15",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 16",
+      "material": 0,
+      "points": 139
+    },
+    {
+      "name": "loose masonry 17",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 18",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 19",
+      "material": 0,
+      "points": 93
+    },
+    {
+      "name": "loose masonry 20",
+      "material": 0,
+      "points": 54
+    },
+    {
+      "name": "loose masonry 21",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 22",
+      "material": 0,
+      "points": 122
+    },
+    {
+      "name": "loose masonry 23",
+      "material": 0,
+      "points": 56
+    },
+    {
+      "name": "loose masonry 24",
+      "material": 0,
+      "points": 59
+    },
+    {
+      "name": "loose masonry 25",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "loose masonry 26",
+      "material": 0,
+      "points": 49
+    },
+    {
+      "name": "loose masonry 27",
+      "material": 0,
+      "points": 49
+    },
+    {
+      "name": "loose masonry 28",
+      "material": 0,
+      "points": 87
+    },
+    {
+      "name": "loose masonry 29",
+      "material": 0,
+      "points": 95
+    },
+    {
+      "name": "loose masonry 30",
+      "material": 0,
+      "points": 109
+    },
+    {
+      "name": "loose masonry 31",
+      "material": 0,
+      "points": 62
+    },
+    {
+      "name": "loose masonry 32",
+      "material": 0,
+      "points": 98
+    },
+    {
+      "name": "loose masonry 33",
+      "material": 0,
+      "points": 45
+    },
+    {
+      "name": "distant collapsed pier",
+      "material": 0,
+      "points": 731
+    },
+    {
+      "name": "distant collapsed pier footing",
+      "material": 0,
+      "points": 339
+    },
+    {
+      "name": "distant collapsed pier corroded collar",
+      "material": 1,
+      "points": 292
+    },
+    {
+      "name": "distant collapsed pier corroded collar",
+      "material": 1,
+      "points": 292
+    },
+    {
+      "name": "distant broken beam",
+      "material": 0,
+      "points": 247
+    }
+  ]
+}

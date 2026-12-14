@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edebdc">
+  <title>船行 · 墨浪 — 漫画线稿副本</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script defer src="./wake-geometry.js"></script>
+  <script defer src="./ocean-renderer.js"></script>
+  <script defer src="./wake.js"></script>
+</head>
+<body>
+  <main class="destination" id="destination">
+    <div class="destination-content">
+      <span class="eyebrow">BEYOND THE WAKE</span>
+      <h1>船行，水开。</h1>
+      <p>这里放置开屏后要呈现的页面。</p>
+      <button id="replay" type="button">重新启航 <span aria-hidden="true">↗</span></button>
+    </div>
+  </main>
+
+  <!-- 两侧纸面排线与墨线浪花由同一画布合成；沿用 JIEJOE 的遮罩开屏原理。 -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <canvas id="ocean"></canvas>
+    <img id="boat" src="./assets/boat-tug-a.png" width="281" height="512" alt="" draggable="false">
+    <div class="intro-caption"><span>INK &amp; TIDE · STUDY 02</span><span>墨线之间，海面展开</span></div>
+  </div>
+
+
+  <div class="controls">
+    <span id="status" role="status">正在准备水面</span>
+    <button id="pause" type="button">暂停</button>
+    <button id="skip" type="button">跳过 <span aria-hidden="true">↗</span></button>
+  </div>
+  <noscript><style>.intro,.controls{display:none}</style>请启用 JavaScript 以播放航迹开屏。</noscript>
+</body>
+</html>

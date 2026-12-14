@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "新锐个人网站",
+      "http": 200,
+      "bytes": 8539
+    },
+    {
+      "name": "安比桌面网站",
+      "http": 200,
+      "bytes": 42379
+    },
+    {
+      "name": "线稿转彩色开屏",
+      "http": 200,
+      "bytes": 307
+    },
+    {
+      "name": "恒星系联系方式",
+      "http": 200,
+      "bytes": 307
+    },
+    {
+      "name": "点阵交互",
+      "http": 200,
+      "bytes": 298
+    },
+    {
+      "name": "服装卡片库",
+      "http": 200,
+      "bytes": 301
+    },
+    {
+      "name": "武士刀斩切开屏",
+      "http": 200,
+      "bytes": 3670
+    },
+    {
+      "name": "二维小船开屏",
+      "http": 200,
+      "bytes": 1671
+    },
+    {
+      "name": "雨滴水波",
+      "http": 200,
+      "bytes": 1508
+    },
+    {
+      "name": "网页光照台灯",
+      "http": 200,
+      "bytes": 315
+    },
+    {
+      "name": "动态字符渲染",
+      "http": 200,
+      "bytes": 797
+    },
+    {
+      "source": "019-slash-loading",
+      "matching_original_code_and_assets": 2
+    },
+    {
+      "source": "InternalBeyond",
+      "matching_original_code_and_assets": 64
+    },
+    {
+      "source": "HTML-Light-Demo",
+      "matching_original_code_and_assets": 14
+    }
+  ],
+  "scope": "HTTP启动、原始副本与原算法/服设原文一致性、复制项目源码与素材校验、UTF-8无BOM、快照图片白名单"
+}

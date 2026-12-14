@@ -1,0 +1,27 @@
+{
+  "sourcePixels": [
+    1386,
+    966
+  ],
+  "cropBounds": [
+    [
+      30,
+      390,
+      635,
+      928
+    ],
+    [
+      740,
+      390,
+      1348,
+      928
+    ]
+  ],
+  "outputPixels": [
+    1532,
+    663
+  ],
+  "inkCoverage": 0.1522856782801492,
+  "horizontalEdgeError": 0.08632774376719013,
+  "verticalEdgeError": 0.1399426611375621
+}

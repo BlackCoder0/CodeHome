@@ -1,0 +1,4 @@
+Original stylesheet: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Noto+Sans+SC:wght@300..500&family=Noto+Serif+SC:wght@400;500;600&family=Pinyon+Script&family=Raleway:wght@200;300&family=Spectral:ital,wght@1,300&display=swap
+Font files: https://fonts.gstatic.com/
+Licenses: https://github.com/google/fonts/tree/main/ofl
+Fonts and their unicode ranges are unchanged; only URLs are local.

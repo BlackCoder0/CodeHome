@@ -1,0 +1,18 @@
+{
+  "title": "Hamonshu / 波紋集",
+  "artist": "Mori Yuzan / 森雄山",
+  "year": 1903,
+  "sourcePage": "https://publicdomainreview.org/collection/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903/",
+  "institutionPage": "https://library.si.edu/digital-library/book/hamonshuyv3mori",
+  "rights": "Public Domain Worldwide; digital copy: No Additional Rights (The Public Domain Review source statement)",
+  "files": {
+    "v3-0005-watersurface.jpg": "https://pdr-assets.b-cdn.net/collections/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903/43803031265_c5c79f217e_o.jpg",
+    "v1-0028-wave-pattern.jpg": "https://pdr-assets.b-cdn.net/collections/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903/30841404218_a93139bd5d_o.jpg",
+    "v1-0003-wave-pattern.jpg": "https://pdr-assets.b-cdn.net/collections/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903/29775127757_522c854d25_o.jpg"
+  },
+  "sha256": {
+    "v3-0005-watersurface.jpg": "1c0ded7c05707b9140c4f881b953840322774b29b915d7608d4d31f8fb4de1a0",
+    "v1-0028-wave-pattern.jpg": "f4507842fab8d30cd7da77d85ab546c8d0e3ca57a2409ecf3b14dc1f141ef2a5",
+    "v1-0003-wave-pattern.jpg": "6ff6c7c9379a2c3de1bd3f17ea72c5f8a01d227af3357ee1e2b12218ef65425a"
+  }
+}

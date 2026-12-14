@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c2229"><title>阵雨 · 深海观测舱 / ABOUT</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header wrap">
+  <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">雨</span><span>阵雨<small>ZHENYU / PERSONAL LOG</small></span></a>
+  <nav aria-label="页内导航"><a href="#cabin">观测舱</a><a href="#archive">自设档案</a><a href="#signals">恒星系</a></nav>
+  <span class="lab-label"><i></i> ABOUT · 独立试验</span>
+</header>
+<main id="main">
+  <section class="hero wrap" id="cabin" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span>01 — THE OBSERVATORY</span><span class="tiny-line"></span></p>
+      <h1 id="hero-title">航行之后，<br>在这里<span>停留。</span></h1>
+      <p class="intro">你好，我是阵雨。</p>
+      <p class="lede">喜欢把模糊的想法变成可以触碰的东西。<br>一些变成代码，一些成为画里的少女。<br>还有一些，留在这片安静的海里。</p>
+      <a class="text-link" href="#archive">到灯下坐一会儿 <span aria-hidden="true">↗</span></a>
+      <div class="hero-foot"><span>代码 / 角色 / 日常</span><span>往下，认识另一个我 ↓</span></div>
+    </div>
+    <figure class="window-assembly">
+      <div class="window-caption"><span>OBSERVATION WINDOW</span><span>海底遗址 / 01</span></div>
+      <div class="porthole"><div class="porthole-glass"><canvas id="ruins-window" aria-label="舷窗外，由 ASCII 字符构成的海底柱廊与拱门"></canvas><div class="window-reflection"></div></div><span class="compass n">N</span><span class="compass e">E</span><span class="compass s">S</span><span class="compass w">W</span></div>
+      <figcaption><span class="crosshair" aria-hidden="true">＋</span><span>海面之下，仍有光抵达。</span><a href="/journey/ruins/" aria-label="打开海底 ASCII 遗址独立实验">望向窗外 ↗</a></figcaption>
+    </figure>
+  </section>
+  <div class="route-strip wrap"><span>一段旅程，三种距离</span><a href="/journey/boat/">01 <b>海上启航</b> ↗</a><span class="route-line"></span><a href="/journey/ruins/">02 <b>海底发现</b> ↗</a><span class="route-line"></span><a href="#archive" aria-current="location">03 <b>灯下停留</b> ↓</a></div>
+
+  <section class="archive" id="archive" aria-labelledby="archive-heading">
+    <div class="wrap">
+      <header class="section-top"><div><p class="eyebrow">02 — UNDER THE LAMP</p><h2 id="archive-heading">灯下，另一个我。</h2></div><p>白发、蓝瞳，和一点浅浅的微笑。<br>她叫阵雨，是我想象里的另一种模样。</p></header>
+      <div class="archive-layout">
+        <div class="desk-column">
+          <div class="desk-scene" id="desk-scene">
+            <canvas id="lamp-canvas" aria-label="可拖动台灯，灯光照亮阵雨的服设档案" tabindex="0"></canvas>
+            <div class="folio" id="folio"><header><span>ZHENYU</span><span>CHARACTER ARCHIVE</span></header><img id="folio-image" src="./assets/oc/oc1.webp" alt="阵雨 · 初始之服"><div class="folio-bottom"><span><small>NO. <span id="folio-number">01</span> / 08</small><b id="folio-name">初始之服</b></span><button id="folio-next" type="button" aria-label="下一套服设">→</button></div></div>
+            <div class="desk-caption"><span id="lamp-status" role="status">正在点亮台灯…</span><span>拖动灯罩 · 方向键调灯</span></div>
+          </div>
+          <div class="lamp-toolbar"><span class="status-dot"></span><span>留一盏暖灯</span><button id="lamp-toggle" type="button" aria-pressed="true">关灯</button><button id="lamp-reset" type="button">归位</button><button id="original-image" type="button">查看原稿 ↗</button></div>
+        </div>
+        <div class="archive-copy">
+          <div class="file-label"><span>WARDROBE / 阵雨的衣橱</span><span id="outfit-counter">01 — 08</span></div>
+          <div class="outfit-tabs" id="outfit-tabs" aria-label="选择服设"></div>
+          <article class="outfit-story" aria-live="polite"><p class="eyebrow" id="outfit-designation"></p><h3 id="outfit-title">初始之服</h3><div id="outfit-quote"></div></article>
+          <div class="archive-credit"><span>角色 / 阵雨</span><a href="https://space.bilibili.com/24271342/dynamic" target="_blank" rel="noopener noreferrer">画师 / 墨间黑沢 ↗</a></div>
+          <p class="archive-note">八套衣服，八个关于她的小故事。<br>翻动档案，光也会落在新的一页。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="signals wrap" id="signals" aria-labelledby="signals-heading">
+    <div class="signals-copy"><p class="eyebrow">03 — A SMALL SOLAR SYSTEM</p><h2 id="signals-heading">各自运行，<br>也彼此<span>相遇。</span></h2><p>我的互联网生活，散落在几条轨道上。<br>沿着一颗星，就能找到我。</p><button id="copy-email" class="text-link" type="button">留一封信 <span aria-hidden="true">↗</span></button><span class="email-address">2943984952@qq.com</span><div id="signal-detail" role="status">选择一颗行星，前往它的目的地。</div><button id="orbit-toggle" class="quiet-button" type="button" aria-pressed="false">暂停公转</button></div>
+    <div class="solar-system" id="solar-system" aria-label="恒星系联系方式"><div class="solar-grid" aria-hidden="true"></div><div class="sun" aria-hidden="true"><span>阵雨</span><small>YOU ARE HERE</small></div><div class="orbit-ring ring-1"></div><div class="orbit-ring ring-2"></div><div class="orbit-ring ring-3"></div><div id="planets"></div><span class="chart-label chart-top">CELESTIAL CONNECTIONS</span><span class="chart-label chart-bottom">每一条轨道，都通向某处日常。</span></div>
+  </section>
+  <footer class="site-footer wrap"><a class="brand" href="#main">阵雨<span class="footer-poem">海很深，灯还亮着。</span></a><div><a href="/journey/boat/">重新启航 ↗</a><a href="#main">回到舱口 ↑</a></div><small>ABOUT REIMAGINED · CODEX升级2</small></footer>
+</main>
+<dialog id="art-dialog" aria-labelledby="art-title"><div class="dialog-top"><h2 id="art-title">服设原稿</h2><button data-close type="button" aria-label="关闭原稿">关闭 ×</button></div><img id="full-art" alt=""><a id="full-art-link" target="_blank" rel="noopener">在新标签中查看原图 ↗</a></dialog>
+<dialog id="friends-dialog" aria-labelledby="friends-title"><div class="dialog-top"><div><p class="eyebrow">NEIGHBOURING STARS</p><h2 id="friends-title">邻近的星光</h2></div><button data-close type="button" aria-label="关闭友链">关闭 ×</button></div><p>在各自的世界里发光的朋友们。</p><div class="friend-list"><a href="https://space.bilibili.com/24271342" target="_blank" rel="noopener">墨间黑沢 <span>“阵雨”的作者 ↗</span></a><a href="https://shiyin.cafe/" target="_blank" rel="noopener">时隐重工 <span>兴趣使然的未来主义建造者 ↗</span></a><a href="https://miraii.cn/" target="_blank" rel="noopener">MuXiaoChen <span>柴米油盐酱醋茶 ↗</span></a><a href="https://www.rainmorime.com" target="_blank" rel="noopener">RainMorime <span>你我命运与此刻纠缠不休 ↗</span></a><a href="https://blog.roxymagic.top/" target="_blank" rel="noopener">Roxy_Magicの咖啡馆 <span>今日之页，当以真本事为墨 ↗</span></a></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="./app.js"></script>
+</body></html>

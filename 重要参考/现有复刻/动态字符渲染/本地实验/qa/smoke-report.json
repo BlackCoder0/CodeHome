@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "errors": [],
+  "external": [],
+  "checks": [
+    {
+      "name": "desktop-grass-ascii",
+      "state": {
+        "ready": true,
+        "sample": "grass",
+        "mode": "ascii",
+        "paused": true,
+        "frames": 1,
+        "phase": 0,
+        "amplitude": 1,
+        "rendering": false,
+        "width": 960,
+        "height": 653,
+        "strands": 52410,
+        "memory": {
+          "geometries": 3,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        70.27,
+        77.11,
+        40.88
+      ]
+    }
+  ]
+}

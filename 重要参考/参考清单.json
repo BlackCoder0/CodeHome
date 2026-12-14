@@ -1,0 +1,112 @@
+[
+  {
+    "category": "网站原版",
+    "name": "新锐个人网站",
+    "path": "网站原版/新锐个人网站",
+    "root": "网站原版/新锐个人网站/源码",
+    "port": 4351,
+    "entry": "index.html",
+    "source": "https://github.com/xinrui-z/xinrui-z.github.io",
+    "status": "上游原仓库，未改源码"
+  },
+  {
+    "category": "网站原版",
+    "name": "安比桌面网站",
+    "path": "网站原版/安比桌面网站",
+    "root": "网站原版/安比桌面网站/线上快照",
+    "port": 4352,
+    "entry": "index.html",
+    "source": "https://anyb.ougonkyou.art/",
+    "status": "原站发布快照；未找到公开源码仓库"
+  },
+  {
+    "category": "原站组件",
+    "name": "线稿转彩色开屏",
+    "path": "原站组件/线稿转彩色开屏",
+    "root": "原站组件/线稿转彩色开屏",
+    "port": 4353,
+    "entry": "index.html",
+    "source": "src/components/LoadingCanvas.tsx",
+    "status": "原组件与原图，增加重播外壳"
+  },
+  {
+    "category": "原站组件",
+    "name": "恒星系联系方式",
+    "path": "原站组件/恒星系联系方式",
+    "root": "原站组件/恒星系联系方式",
+    "port": 4354,
+    "entry": "index.html",
+    "source": "src/components/PlanetSystem.tsx",
+    "status": "原组件、中心灯光恒星、7 个入口及原友链"
+  },
+  {
+    "category": "原站组件",
+    "name": "点阵交互",
+    "path": "原站组件/点阵交互",
+    "root": "原站组件/点阵交互",
+    "port": 4355,
+    "entry": "index.html",
+    "source": "src/components/sections/Contact.tsx",
+    "status": "原粒子算法与原图；隔离画布状态"
+  },
+  {
+    "category": "原站组件",
+    "name": "服装卡片库",
+    "path": "原站组件/服装卡片库",
+    "root": "原站组件/服装卡片库",
+    "port": 4356,
+    "entry": "index.html",
+    "source": "src/components/ui/animated-testimonials.tsx",
+    "status": "原组件、8 套原图及完整原文"
+  },
+  {
+    "category": "现有复刻",
+    "name": "武士刀斩切开屏",
+    "path": "现有复刻/武士刀斩切开屏",
+    "root": "现有复刻/武士刀斩切开屏",
+    "port": 4361,
+    "entry": "slash loading.html",
+    "source": "https://github.com/JIEJOE-WEB-Tutorial/019-slash-loading",
+    "status": "已有本地复刻完整副本"
+  },
+  {
+    "category": "现有复刻",
+    "name": "二维小船开屏",
+    "path": "现有复刻/武士刀斩切开屏/二维小船开屏",
+    "root": "现有复刻/武士刀斩切开屏/二维小船开屏",
+    "port": 4365,
+    "entry": "index.html",
+    "source": "CODEX升级2/boat-wake-ink",
+    "status": "Canvas 2D 纸底墨浪、固定拖船；武士刀原理衍生"
+  },
+  {
+    "category": "现有复刻",
+    "name": "雨滴水波",
+    "path": "现有复刻/雨滴水波",
+    "root": "现有复刻/雨滴水波",
+    "port": 4362,
+    "entry": "InternalBeyond.html",
+    "source": "https://github.com/Sui-IB/InternalBeyond",
+    "status": "已有雨滴提取版；完整应用另见归档"
+  },
+  {
+    "category": "现有复刻",
+    "name": "网页光照台灯",
+    "path": "现有复刻/网页光照台灯",
+    "root": "现有复刻/网页光照台灯/本地预览",
+    "port": 4363,
+    "entry": "index.html",
+    "source": "https://github.com/jinruozai/HTML-Light-Demo",
+    "status": "原本地光照源码，增加静态预览外壳"
+  },
+  {
+    "category": "现有复刻",
+    "name": "动态字符渲染",
+    "path": "现有复刻/动态字符渲染",
+    "root": "现有复刻/动态字符渲染/原版预览",
+    "port": 4364,
+    "entry": "index.html",
+    "source": "https://github.com/yusen-dev/living-ascii",
+    "status": "固定提交原源码与原版草地预览；保留既有对照实验"
+  }
+]

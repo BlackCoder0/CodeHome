@@ -1,0 +1,211 @@
+[
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "checks": "passed",
+    "state": {
+      "selected": 0,
+      "outfits": 8,
+      "enabled": true,
+      "loading": false,
+      "scene": {
+        "ready": true,
+        "frames": 205,
+        "running": false,
+        "light": 1,
+        "lightTarget": 1,
+        "drag": [
+          -0.005242023181152961,
+          0.0013107858338002765
+        ],
+        "dragging": false,
+        "layout": {
+          "paperX": 705.6,
+          "paperY": 387.6,
+          "paperH": 456,
+          "baseX": 316.8,
+          "baseY": 608,
+          "elbowX": 244.8,
+          "elbowY": 372.4,
+          "headX": 460.8,
+          "headY": 258.40000000000003,
+          "lampScale": 1.125
+        },
+        "disposed": false,
+        "painted": 3
+      },
+      "orbitPaused": true,
+      "orbitFrames": 25,
+      "reducedMotion": false
+    }
+  },
+  {
+    "name": "laptop",
+    "width": 1280,
+    "height": 800,
+    "checks": "passed",
+    "state": {
+      "selected": 0,
+      "outfits": 8,
+      "enabled": true,
+      "loading": false,
+      "scene": {
+        "ready": true,
+        "frames": 144,
+        "running": false,
+        "light": 1,
+        "lightTarget": 1,
+        "drag": [
+          -0.0035873202830166914,
+          0
+        ],
+        "dragging": false,
+        "layout": {
+          "paperX": 627.2,
+          "paperY": 346.8,
+          "paperH": 408,
+          "baseX": 281.6,
+          "baseY": 544,
+          "elbowX": 217.60000000000002,
+          "elbowY": 333.2,
+          "headX": 409.6,
+          "headY": 231.20000000000002,
+          "lampScale": 1
+        },
+        "disposed": false,
+        "painted": 3
+      },
+      "orbitPaused": true,
+      "orbitFrames": 25,
+      "reducedMotion": false
+    }
+  },
+  {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "checks": "passed",
+    "state": {
+      "selected": 0,
+      "outfits": 8,
+      "enabled": true,
+      "loading": false,
+      "scene": {
+        "ready": true,
+        "frames": 177,
+        "running": false,
+        "light": 1,
+        "lightTarget": 1,
+        "drag": [
+          0.00502876694393748,
+          0
+        ],
+        "dragging": false,
+        "layout": {
+          "paperX": 237.9,
+          "paperY": 429.52,
+          "paperH": 291.2,
+          "baseX": 66.30000000000001,
+          "baseY": 553.28,
+          "elbowX": 46.8,
+          "elbowY": 356.71999999999997,
+          "headX": 120.9,
+          "headY": 262.08,
+          "lampScale": 0.68
+        },
+        "disposed": false,
+        "painted": 3
+      },
+      "orbitPaused": true,
+      "orbitFrames": 25,
+      "reducedMotion": false
+    }
+  },
+  {
+    "name": "small",
+    "width": 320,
+    "height": 740,
+    "checks": "passed",
+    "state": {
+      "selected": 0,
+      "outfits": 8,
+      "enabled": true,
+      "loading": false,
+      "scene": {
+        "ready": true,
+        "frames": 183,
+        "running": false,
+        "light": 1,
+        "lightTarget": 1,
+        "drag": [
+          0.004672411887134763,
+          0
+        ],
+        "dragging": false,
+        "layout": {
+          "paperX": 195.2,
+          "paperY": 424.79999999999995,
+          "paperH": 281.6,
+          "baseX": 54.400000000000006,
+          "baseY": 547.2,
+          "elbowX": 38.4,
+          "elbowY": 352.8,
+          "headX": 99.2,
+          "headY": 259.2,
+          "lampScale": 0.68
+        },
+        "disposed": false,
+        "painted": 3
+      },
+      "orbitPaused": true,
+      "orbitFrames": 26,
+      "reducedMotion": false
+    }
+  },
+  {
+    "name": "landscape",
+    "width": 844,
+    "height": 390,
+    "checks": "passed",
+    "state": {
+      "selected": 0,
+      "outfits": 8,
+      "enabled": true,
+      "loading": false,
+      "scene": {
+        "ready": true,
+        "frames": 156,
+        "running": false,
+        "light": 1,
+        "lightTarget": 1,
+        "drag": [
+          0.0009710895228796277,
+          0
+        ],
+        "dragging": false,
+        "layout": {
+          "paperX": 413.56,
+          "paperY": 346.8,
+          "paperH": 329.16,
+          "baseX": 185.68,
+          "baseY": 544,
+          "elbowX": 143.48000000000002,
+          "elbowY": 333.2,
+          "headX": 270.08,
+          "headY": 231.20000000000002,
+          "lampScale": 0.659375
+        },
+        "disposed": false,
+        "painted": 3
+      },
+      "orbitPaused": true,
+      "orbitFrames": 28,
+      "reducedMotion": false
+    }
+  },
+  {
+    "name": "reduced-motion",
+    "checks": "passed"
+  }
+]

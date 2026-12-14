@@ -1,0 +1,89 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const vm = require('node:vm');
+const { test, before, after } = require('node:test');
+const server = require('../serve-local.cjs');
+const root = path.resolve(__dirname, '..');
+let port;
+
+before(async () => {
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  port = server.address().port;
+});
+after(async () => {
+  await new Promise((resolve) => server.close(resolve));
+});
+
+function request(url, method = 'GET') {
+  return new Promise((resolve, reject) => {
+    const request = http.request({ hostname: '127.0.0.1', port, path: url, method }, (response) => {
+      const chunks = [];
+      response.on('data', (chunk) => chunks.push(chunk));
+      response.on('end', () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks) }));
+    });
+    request.on('error', reject);
+    request.end();
+  });
+}
+
+test('bundles the original font files completely', () => {
+  const html = fs.readFileSync(path.join(root, 'InternalBeyond.html'), 'utf8');
+  assert.match(html, /@import url\('\.\/vendor\/fonts\/fonts\.css'\)/);
+  const css = fs.readFileSync(path.join(root, 'vendor/fonts/fonts.css'), 'utf8');
+  assert.doesNotMatch(css, /https?:\/\//);
+  const urls = new Set([...css.matchAll(/url\(\.\/([^\)]+)\)/g)].map((match) => match[1]));
+  assert.ok(urls.size > 0);
+  for (const url of urls) {
+    const font = fs.readFileSync(path.join(root, 'vendor/fonts', url));
+    assert.equal(font.toString('ascii', 0, 4), 'wOF2', url);
+    assert.equal(font.readUInt32BE(8), font.length, url);
+  }
+});
+
+test('serves the original page, images, scripts, and fonts', async () => {
+  for (const [url, type] of [['/', 'text/html'], ['/bg-canvas.png', 'image/png'], ['/game/game_module.js', 'text/javascript'], ['/vendor/fonts/fonts.css', 'text/css']]) {
+    const response = await request(url);
+    assert.equal(response.status, 200, url);
+    assert.ok(response.headers['content-type'].startsWith(type), url);
+    assert.ok(response.body.length > 0, url);
+  }
+  const head = await request('/', 'HEAD');
+  assert.equal(head.status, 200);
+  assert.equal(head.body.length, 0);
+});
+
+test('rejects invalid requests and paths outside the project', async () => {
+  assert.equal((await request('/missing-file')).status, 404);
+  assert.equal((await request('/%invalid')).status, 400);
+  assert.equal((await request('/%00')).status, 400);
+  assert.equal((await request('/%2e%2e%2fREADME.md')).status, 403);
+  assert.equal((await request('/', 'POST')).status, 405);
+});
+
+test('does not report an empty new project as lost data', async () => {
+  const html = fs.readFileSync(path.join(root, 'InternalBeyond.html'), 'utf8');
+  const note = html.slice(html.indexOf('function _ibNoteContent('), html.indexOf('async function _ibRequestPersist('));
+  const check = html.slice(html.indexOf('async function _ibGuardCheck('), html.indexOf('function _ibShowGuardOverlay('));
+  const storage = new Map([['ib_lastActive', '1']]);
+  let total = 0, shown = 0;
+  const context = vm.createContext({
+    localStorage: { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) },
+    _ibVitals: async () => ({ total }),
+    _ibShowGuardOverlay: () => shown++,
+  });
+  vm.runInContext(note + check, context);
+  await context._ibGuardCheck();
+  assert.equal(shown, 0);
+  context._ibNoteContent('apiSettings');
+  assert.equal(storage.has('ib_hadContent'), false);
+  context._ibNoteContent('posts');
+  await context._ibGuardCheck();
+  assert.equal(shown, 1, 'previously saved content disappearing still warns');
+  storage.set('ib_guardMuted', '1');
+  total = 1;
+  await context._ibGuardCheck();
+  assert.equal(storage.has('ib_guardMuted'), false);
+  assert.equal(storage.get('ib_hadContent'), '1');
+});

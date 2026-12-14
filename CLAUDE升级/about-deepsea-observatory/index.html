@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深海观测室 · About</title>
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html, body {
+    height: 100%;
+    background: #01050a;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #e0f0f5;
+  }
+
+  .panorama {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+  }
+
+  .section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .section-ocean {
+    background: radial-gradient(ellipse at center, #0a2a4a 0%, #051626 40%, #020a14 100%);
+  }
+
+  .ocean-surface {
+    position: absolute;
+    inset: -20%;
+    height: 140%;
+    background: radial-gradient(circle at 20% 30%, rgba(100,200,255,0.08) 0, transparent 40%),
+                radial-gradient(circle at 80% 40%, rgba(80,180,255,0.06) 0, transparent 35%);
+    animation: surfaceDrift 60s linear infinite;
+  }
+
+  @keyframes surfaceDrift {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-20%) rotate(360deg); }
+  }
+
+  .surface-glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 60vh;
+    background: radial-gradient(ellipse at bottom, rgba(100,200,255,0.12) 0, transparent 70%);
+    filter: blur(40px);
+  }
+
+  .ocean-title {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    animation: fadeIn 2s ease-out 0.5s forwards;
+  }
+
+  .ocean-title h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 200;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(100,200,255,0.4);
+  }
+
+  .ocean-title p {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: rgba(200,240,255,0.6);
+    letter-spacing: 0.2em;
+  }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .section-dive {
+    background: #01050a;
+    position: relative;
+  }
+
+  .dive-light {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,200,150,0.3) 0, rgba(255,150,100,0.15) 30%, transparent 60%);
+    border-radius: 50%;
+    animation: lampBreath 4s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .dive-light:hover { transform: translate(-50%, -50%) scale(1.05); }
+  .dive-light.lamp-off { opacity: 0.15; filter: grayscale(0.8); animation: none; }
+
+  @keyframes lampBreath {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.35; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.55; }
+  }
+
+  .dive-info {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px;
+    max-width: 600px;
+  }
+
+  .dive-info h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 300;
+    margin-bottom: 24px;
+    letter-spacing: 0.2em;
+  }
+
+  .dive-info p {
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 1.8;
+    color: rgba(200,240,255,0.55);
+  }
+
+  .dive-controls {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .control-btn {
+    padding: 12px 32px;
+    border: 1px solid rgba(150,200,220,0.3);
+    background: rgba(5,15,25,0.6);
+    color: #c0e0f0;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(6px);
+  }
+
+  .control-btn:hover {
+    border-color: rgba(180,230,255,0.6);
+    background: rgba(10,25,35,0.8);
+    color: #e0f5ff;
+  }
+
+  .section-stars {
+    background: radial-gradient(ellipse at center, #020c16 0%, #01050a 60%, #000308 100%);
+    perspective: 1000px;
+  }
+
+  .star-field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .planet-system {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .central-star {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #ffd4a6, #ffaa66, #cc6633);
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(255,180,100,0.6), 0 0 120px rgba(255,150,80,0.3);
+    margin-bottom: 80px;
+    animation: centralBreath 5s ease-in-out infinite;
+  }
+
+  @keyframes centralBreath {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(255,180,100,0.6); }
+    50% { transform: scale(1.08); box-shadow: 0 0 90px rgba(255,180,100,0.8); }
+  }
+
+  .orbit {
+    position: absolute;
+    border: 1px solid rgba(100,180,200,0.15);
+    border-radius: 50%;
+    animation: orbit 12s linear infinite;
+  }
+
+  .orbit-2 { animation-duration: 8s; animation-delay: 2s; }
+  .orbit-3 { animation-duration: 6s; animation-delay: 4s; }
+  .orbit-4 { animation-duration: 16s; animation-delay: 1s; }
+
+  @keyframes orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .planet {
+    position: absolute;
+    border-radius: 50%;
+    top: 50%;
+    left: -50%;
+    transform: translateY(-50%);
+    box-shadow: inset -3px -3px 8px rgba(0,0,0,0.5);
+  }
+
+  .orbit-label {
+    position: absolute;
+    color: rgba(200,240,255,0.7);
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+
+  .orbit-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .section-observatory {
+    background: radial-gradient(ellipse at center, #03121e 0%, #010a12 40%, #00050a 100%);
+  }
+
+  .observatory-container {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    aspect-ratio: 16/9;
+    border-radius: 20px;
+    background: rgba(2,15,22,0.4);
+    border: 1px solid rgba(80,160,180,0.2);
+    box-shadow: 0 0 60px rgba(60,140,160,0.15), inset 0 0 80px rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+
+  .observatory-glass {
+    position: absolute;
+    inset: 10px;
+    border-radius: 16px;
+    border: 1px solid rgba(150,220,240,0.15);
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
+    pointer-events: none;
+  }
+
+  .observatory-content {
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .observatory-title {
+    font-size: 24px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(200,240,255,0.8);
+    margin-bottom: 30px;
+    position: relative;
+  }
+
+  .observatory-title::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(100,200,220,0.6), transparent);
+  }
+
+  .observatory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    flex: 1;
+  }
+
+  .data-point {
+    position: relative;
+    padding: 24px;
+    border: 1px solid rgba(60,140,160,0.15);
+    border-radius: 12px;
+    background: rgba(3,20,28,0.3);
+    transition: all 0.4s;
+    overflow: hidden;
+  }
+
+  .data-point:hover {
+    border-color: rgba(100,200,220,0.4);
+    background: rgba(5,30,40,0.5);
+    transform: translateY(-4px);
+  }
+
+  .data-point::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(80,160,180,0.1), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .data-point:hover::before { opacity: 1; }
+
+  .data-symbol {
+    font-size: 28px;
+    color: rgba(120,200,220,0.7);
+    margin-bottom: 12px;
+    font-family: monospace;
+  }
+
+  .data-label {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: rgba(180,220,230,0.5);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .data-value {
+    font-size: 24px;
+    color: #d0f0f8;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .data-valueSmall {
+    font-size: 14px;
+    color: rgba(180,220,230,0.4);
+    margin-top: 8px;
+  }
+
+  .controls-bar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .control-btn-icon {
+    pointer-events: auto;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(150,200,220,0.3);
+    background: rgba(5,15,25,0.7);
+    color: #c0e0f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .control-btn-icon:hover {
+    border-color: rgba(180,230,255,0.6);
+    background: rgba(10,25,35,0.9);
+    color: #e0f5ff;
+    transform: scale(1.05);
+  }
+
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .particle {
+    position: absolute;
+    background: rgba(100,200,220,0.3);
+    border-radius: 50%;
+    animation: float 20s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    20% { opacity: 0.4; }
+    80% { opacity: 0.4; }
+    100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .ocean-title h1 { font-size: 36px; }
+    .observatory-grid { grid-template-columns: 1fr; }
+    .planet-system { height: auto; }
+    .controls-bar { bottom: 12px; right: 12px; }
+    .control-btn-icon { width: 40px; height: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="panorama" id="panorama">
+  <section class="section section-ocean" id="section-ocean">
+    <div class="ocean-surface"></div>
+    <div class="surface-glow"></div>
+    <div class="ocean-title">
+      <h1>Deep Sea Observatory</h1>
+      <p>从海面下潜，探索深海中的私人观测室</p>
+    </div>
+  </section>
+
+  <section class="section section-dive" id="section-dive">
+    <div class="dive-light" id="diveLight" title="点击切换灯光"></div>
+    <div class="dive-info">
+      <h2>进入深海</h2>
+      <p>
+        随着光线逐渐消失，我们向下沉入蔚蓝深处。<br>
+        这里是属于我的观测室，在海底的寂静中，记录时光的涟漪。
+      </p>
+      <div class="dive-controls">
+        <button class="control-btn" id="continueBtn">继续下潜</button>
+        <button class="control-btn" id="toggleLightBtn">灯光: 开</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-stars" id="section-stars">
+    <div class="star-field" id="starField"></div>
+
+    <div class="planet-system">
+      <div class="central-star"></div>
+
+      <div class="orbit">
+        <a href="mailto:contact@example.com" class="orbit-link">
+          <div class="planet" style="width:12px; height:12px; background:#3b82f6;"></div>
+          <div class="orbit-label" style="left: 120px; top: -24px;">contact</div>
+        </a>
+      </div>
+
+      <div class="orbit orbit-2">
+        <a href="https://github.com/yourname" target="_blank" class="orbit-link">
+          <div class="planet" style="width:8px; height:8px; background:#9ca3af;"></div>
+          <div class="orbit-label" style="left: 80px; top: -20px;">github</div>
+        </a>
+      </div>
+
+      <div class="orbit orbit-3">
+        <a href="https://linkedin.com/in/yourname" target="_blank" class="orbit-link">
+          <div class="planet" style="width:10px; height:10px; background:#f59e0b;"></div>
+          <div class="orbit-label" style="left: 60px; top: -18px;">linkedin</div>
+        </a>
+      </div>
+
+      <div class="orbit orbit-4">
+        <a href="https://twitter.com/yourname" target="_blank" class="orbit-link">
+          <div class="planet" style="width:9px; height:9px; background:#ef4444;"></div>
+          <div class="orbit-label" style="left: 140px; top: -19px;">twitter</div>
+        </a>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center; opacity: 0.6;">
+      <p style="letter-spacing: 0.2em; font-size: 12px;">联系方式 · Contact</p>
+    </div>
+  </section>
+
+  <section class="section section-observatory" id="section-observatory">
+    <div class="observatory-container">
+      <div class="observatory-glass"></div>
+      <div class="observatory-content">
+        <h3 class="observatory-title">Observatory</h3>
+
+        <div class="observatory-grid">
+          <div class="data-point">
+            <div class="data-symbol">◈</div>
+            <div class="data-label">Current</div>
+            <div class="data-value">观测中</div>
+            <div class="data-valueSmall">Observing</div>
+          </div>
+
+          <div class="data-point">
+            <div class="data-symbol">♦</div>
+            <div class="data-label">Depth</div>
+            <div class="data-value">328m</div>
+            <div class="data-valueSmall">深海带</div>
+          </div>
+
+          <div class="data-point">
+            <div class="data-symbol">◎</div>
+            <div class="data-label">Temperature</div>
+            <div class="data-value">4.2°C</div>
+            <div class="data-valueSmall">恒定低温</div>
+          </div>
+
+          <div class="data-point">
+            <div class="data-symbol">○</div>
+            <div class="data-label">Pressure</div>
+            <div class="data-value">33.3 atm</div>
+            <div class="data-valueSmall">高压环境</div>
+          </div>
+
+          <div class="data-point">
+            <div class="data-symbol">☀</div>
+            <div class="data-label">Light</div>
+            <div class="data-value">Bioluminescent</div>
+            <div class="data-valueSmall">生物发光</div>
+          </div>
+
+          <div class="data-point">
+            <div class="data-symbol">∞</div>
+            <div class="data-label">Time</div>
+            <div class="data-value">Frozen</div>
+            <div class="data-valueSmall">时光静止</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center; opacity: 0.5; max-width: 600px;">
+      <p style="letter-spacing: 0.15em; font-size: 13px;">
+        在这片黑暗中，我建造了这座观测室。<br>
+        通过恒星系的微光联系外界，以深海的寂静安放内心。
+      </p>
+    </div>
+  </section>
+</div>
+
+<div class="particles" id="particles"></div>
+
+<div class="controls-bar">
+  <button class="control-btn-icon" id="toTop" title="回到顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+  <button class="control-btn-icon" id="toBottom" title="直达底部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </button>
+  <button class="control-btn-icon" id="lampToggle" title="切换台灯">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18h6M10 22h4M12 2v8M8 18a4 4 0 1 0 8 0"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+// 浮动粒子系统
+(function() {
+  const container = document.getElementById('particles');
+  const particleCount = 60;
+
+  for (let i = 0; i < particleCount; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (Math.random() * 15 + 15) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+})();
+
+// 恒星系统
+(function() {
+  const field = document.getElementById('starField');
+  const starCount = 120;
+
+  for (let i = 0; i < starCount; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+
+    if (Math.random() < 0.15) {
+      const colors = ['#bff5ff', '#fff5e6', '#e6f5ff', '#f0f5ff'];
+      s.style.background = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    field.appendChild(s);
+  }
+})();
+
+// 灯光切换
+(function() {
+  const light = document.getElementById('diveLight');
+  const btn = document.getElementById('toggleLightBtn');
+  const lampBtn = document.getElementById('lampToggle');
+  let lampOn = true;
+
+  function update() {
+    if (lampOn) {
+      light.classList.remove('lamp-off');
+      btn.textContent = '灯光: 开';
+      lampBtn.querySelector('svg').style.stroke = '#ffd4a6';
+    } else {
+      light.classList.add('lamp-off');
+      btn.textContent = '灯光: 关';
+      lampBtn.querySelector('svg').style.stroke = '#668899';
+    }
+  }
+
+  function toggle() {
+    lampOn = !lampOn;
+    update();
+  }
+
+  light.addEventListener('click', toggle);
+  btn.addEventListener('click', toggle);
+  lampBtn.addEventListener('click', toggle);
+  update();
+})();
+
+// 滚动控制
+(function() {
+  const panorama = document.getElementById('panorama');
+  const continueBtn = document.getElementById('continueBtn');
+  const toTop = document.getElementById('toTop');
+  const toBottom = document.getElementById('toBottom');
+
+  continueBtn.addEventListener('click', () => {
+    panorama.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+
+  toTop.addEventListener('click', () => {
+    panorama.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  toBottom.addEventListener('click', () => {
+    panorama.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+
+  window.addEventListener('scroll', () => {
+    const progress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (progress > 0.1) { toTop.style.opacity = '1'; }
+    else { toTop.style.opacity = '0.4'; }
+    if (progress < 0.9) { toBottom.style.opacity = '1'; }
+    else { toBottom.style.opacity = '0.4'; }
+  });
+
+  toTop.style.opacity = '0.4';
+})();
+</script>
+
+</body>
+</html>

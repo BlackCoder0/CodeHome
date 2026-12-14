@@ -1,0 +1,2 @@
+import React from "react";import {createRoot} from "react-dom/client";import {AnimatedTestimonials} from "./animated-testimonials";import {testimonials} from "./服设数据";
+createRoot(document.getElementById("root")!).render(<main style={{minHeight:"100vh",background:"#000",paddingTop:40}}><AnimatedTestimonials testimonials={testimonials}/></main>);

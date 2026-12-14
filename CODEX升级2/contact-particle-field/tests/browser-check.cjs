@@ -1,0 +1,1 @@
+require('./ascii-check.cjs');

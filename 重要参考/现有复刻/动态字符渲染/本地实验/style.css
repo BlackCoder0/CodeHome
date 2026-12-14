@@ -1,0 +1,67 @@
+:root { color-scheme: light; --paper:#eeeee7; --ink:#27362f; --muted:#6a746b; --line:#ced2c8; --accent:#386347; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+button,input { font:inherit; }
+button { cursor:pointer; color:inherit; }
+button:disabled { cursor:wait; opacity:.55; }
+button:focus-visible,input:focus-visible,a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+[hidden] { display:none!important; }
+.lab { max-width:1600px; margin:auto; padding:28px 40px 20px; }
+.masthead { display:flex; justify-content:space-between; gap:24px; align-items:flex-end; padding:0 0 27px; }
+.eyebrow { font:10px/1.5 Consolas,monospace; letter-spacing:.16em; margin:0 0 12px; color:var(--muted); }
+.mark { font-size:20px; color:var(--accent); vertical-align:-2px; margin-right:7px; }
+.divider { color:#a1aa9f; margin:0 9px; }
+h1 { font-size:30px; line-height:1.2; font-weight:500; letter-spacing:.08em; margin:0; }
+h1 span { font-size:14px; font-family:Georgia,serif; letter-spacing:0; font-style:italic; color:var(--muted); padding-left:18px; }
+.intro { margin:0; font-size:12px; color:var(--muted); line-height:1.9; }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:32px; align-items:start; }
+.viewer { min-width:0; background:#101e19; color:#c3cfc1; border:1px solid #27382e; }
+.viewer-bar,.viewer-bottom { min-height:41px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 17px; font:10px/1.5 Consolas,"Microsoft YaHei",monospace; letter-spacing:.04em; }
+.viewer-bar { border-bottom:1px solid #c2d1b217; }
+.live-indicator::before { content:""; display:inline-block; width:5px; height:5px; border-radius:50%; background:#a6bd76; margin:0 7px 1px 0; }
+.live-indicator.static::before { background:#7a877b; }
+.stage { position:relative; aspect-ratio:8/5; overflow:hidden; background:#081210; }
+.stage img,.stage canvas { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+.stage canvas { image-rendering:pixelated; }
+.loading { position:absolute; inset:0; display:grid; place-items:center; background:#0d1814c7; color:#edf2df; font-size:12px; letter-spacing:.08em; padding:30px; text-align:center; line-height:1.9; }
+.viewer-bottom { border-top:1px solid #c2d1b217; color:#8fa38f; min-height:36px; font-size:9px; }
+.muted { color:#71856f; }
+.control-section { padding:2px 0 22px; margin-bottom:20px; border-bottom:1px solid var(--line); }
+.section-heading { display:flex; justify-content:space-between; align-items:center; margin:0 0 14px; }
+.section-heading h2 { font-size:12px; font-weight:600; margin:0; letter-spacing:.05em; }
+.section-heading>span { font:10px Consolas,monospace; color:var(--muted); }
+.samples { display:grid; gap:7px; }
+.sample { width:100%; display:flex; align-items:center; text-align:left; gap:12px; background:transparent; border:1px solid transparent; padding:8px; min-height:66px; }
+.sample:hover { background:#e2e6dc; }
+.sample[aria-pressed="true"] { background:#dce4d3; border-color:#aeba9f; }
+.sample img { width:48px; height:48px; object-fit:cover; filter:saturate(.7); }
+.sample strong { display:block; font-size:12px; font-weight:500; margin:0 0 5px; }
+.sample small { font-size:10px; color:var(--muted); }
+.sample-arrow { margin-left:auto; color:#62805a; font-size:17px; opacity:0; }
+.sample[aria-pressed="true"] .sample-arrow { opacity:1; }
+.modes { display:grid; grid-template-columns:repeat(3,1fr); padding:3px; background:#dfe3d8; gap:3px; }
+.modes button { border:0; background:transparent; font:11px Consolas,"Microsoft YaHei",monospace; min-height:38px; }
+.modes button[aria-pressed="true"] { background:#344b38; color:#f0f4e8; }
+.slider-label { display:flex; align-items:center; justify-content:space-between; font-size:11px; margin:22px 0 8px; }
+output { font:11px Consolas,monospace; }
+input[type="range"] { display:block; width:100%; height:22px; margin:0; accent-color:var(--accent); cursor:pointer; }
+.small-note { color:var(--muted); font-size:10px; line-height:1.8; margin:8px 0 0; }
+.pause { width:100%; min-height:43px; display:flex; align-items:center; justify-content:space-between; margin-top:17px; padding:0 12px; border:1px solid #abb6a4; background:transparent; font-size:11px; }
+.pause:hover,.upload:hover { background:#dfe6d7; }
+.key { font:9px Consolas,monospace; color:var(--muted); letter-spacing:.05em; }
+.observation .eyebrow { font-size:9px; color:#60784f; }
+.observation p { font-size:11px; line-height:1.95; color:#65705f; margin:7px 0 20px; }
+.upload { border:0; border-bottom:1px solid #a9b59d; background:transparent; padding:6px 0 8px; font-size:11px; text-align:left; min-height:36px; }
+#upload-status { font-size:11px; color:#755239; line-height:1.7; }
+#upload-status:empty { display:none; }
+.footer { display:flex; align-items:center; justify-content:space-between; gap:15px; border-top:1px solid var(--line); margin:24px 0 0; padding-top:14px; color:var(--muted); font:10px/1.6 Consolas,"Microsoft YaHei",monospace; }
+.footer a { color:inherit; text-underline-offset:4px; text-decoration-color:#a8b39e; }
+@media(min-width:1200px) { .stage { aspect-ratio:auto; height:clamp(460px,calc(100vh - 235px),740px); } }
+@media(max-width:1000px) { .lab { padding:23px; }.workspace { gap:22px; grid-template-columns:minmax(0,1fr) 235px; }.stage { aspect-ratio:4/5; }.intro { display:none; } }
+@media(max-width:1000px) and (min-width:701px) and (orientation:landscape) { .workspace { grid-template-columns:minmax(0,1fr) 220px; gap:18px; }.stage { aspect-ratio:16/10; } }
+@media(max-width:700px) {
+  .lab { padding:20px 16px 16px; }.masthead { padding-bottom:21px; } h1 { font-size:25px; } h1 span { font-size:13px; padding-left:11px; }
+  .workspace { display:flex; flex-direction:column; gap:24px; }.viewer,.controls { width:100%; }.stage { aspect-ratio:4/5; }
+  .viewer-bar,.viewer-bottom { padding:0 11px; }.viewer-bottom { font-size:8px; }.controls { display:grid; grid-template-columns:1fr; }
+  .sample { min-height:60px; }.sample img { width:42px; height:42px; }.footer { font-size:9px; flex-wrap:wrap; }
+}

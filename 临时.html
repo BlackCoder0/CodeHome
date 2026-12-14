@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太空/潜艇舱室完全复刻</title>
+    <style>
+        :root {
+            --steel-light: #e2e8f0;
+            --steel-mid: #94a3b8;
+            --steel-dark: #475569;
+            --steel-shadow: #1e293b;
+            --panel-border: rgba(0, 0, 0, 0.25);
+            --rivet-color: rgba(255, 255, 255, 0.4);
+            --mattress-blue: #1e293b;
+            --mattress-shadow: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #090d16;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        /* 舱室主容器 (16:9 比例模拟画面) */
+        .cabin-viewport {
+            position: relative;
+            width: 90vw;
+            height: 50.625vw;
+            max-width: 1280px;
+            max-height: 720px;
+            background: radial-gradient(circle at 60% 40%, #cbd5e1 0%, #64748b 70%, #334155 100%);
+            border: 8px solid #334155;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* 背景金属墙面拼接缝与铆钉 */
+        .wall-background {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(90deg, var(--panel-border) 2px, transparent 2px),
+                linear-gradient(0deg, var(--panel-border) 2px, transparent 2px);
+            background-size: 20% 33.33%;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* 后方巨大的主拱形结构 */
+        .main-arch {
+            position: absolute;
+            left: 40%;
+            top: -10%;
+            width: 70%;
+            height: 120%;
+            border: 24px solid var(--steel-mid);
+            border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+            box-shadow: 
+                inset 0 0 40px rgba(0,0,0,0.5),
+                0 0 30px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+
+        /* 左侧区域：拱形顶棚、书桌与置物架 */
+        .left-zone {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 32%;
+            height: 100%;
+            background: linear-gradient(to right, #475569, #64748b);
+            border-right: 4px solid var(--steel-shadow);
+            box-shadow: inset -10px 0 20px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            z-index: 5;
+        }
+
+        /* 左侧上部弧形天花板包边 */
+        .left-zone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 140%;
+            height: 40%;
+            border-radius: 0 0 100% 0;
+            background: linear-gradient(135deg, #334155, #475569);
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* 嵌入式独立置物架 */
+        .shelf-unit {
+            position: absolute;
+            right: 15px;
+            bottom: 38%;
+            width: 65%;
+            height: 45%;
+            background: linear-gradient(135deg, #334155, #1e293b);
+            border: 4px solid var(--steel-mid);
+            border-radius: 40px 40px 10px 10px;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: inset 5px 5px 15px rgba(0,0,0,0.6);
+        }
+
+        .shelf-row {
+            height: 28%;
+            border-bottom: 3px solid var(--steel-mid);
+            position: relative;
+        }
+        .shelf-row:last-child { border-bottom: none; }
+
+        /* 置物架金属挡杆 */
+        .shelf-bar {
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to bottom, #cbd5e1, #64748b);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        /* 悬空悬挂式书桌 */
+        .desk-console {
+            width: 100%;
+            height: 25%;
+            background: linear-gradient(145deg, #94a3b8, #475569);
+            border: 3px solid #64748b;
+            border-radius: 4px;
+            box-shadow: 
+                inset 2px 2px 5px rgba(255,255,255,0.3),
+                0 15px 25px rgba(0,0,0,0.5);
+            position: relative;
+            transform: skewY(-1deg);
+        }
+
+        /* 书桌下属抽屉 */
+        .desk-drawer {
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            width: 60%;
+            height: 50%;
+            background: linear-gradient(145deg, #334155, #1e293b);
+            border: 2px solid var(--steel-mid);
+            border-radius: 3px;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        .desk-drawer::after {
+            content: '';
+            position: absolute;
+            left: 10%;
+            top: 40%;
+            width: 12px;
+            height: 12px;
+            background: #475569;
+            border-radius: 50%;
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        /* 中央区域：高耸的机械储物柜组 */
+        .locker-zone {
+            position: absolute;
+            left: 31.5%;
+            bottom: 0;
+            width: 12%;
+            height: 88%;
+            background: linear-gradient(to right, #475569, #334155);
+            border-right: 4px solid var(--steel-shadow);
+            border-top: 4px solid var(--steel-mid);
+            box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            padding: 8px;
+        }
+
+        /* 储物柜大门 */
+        .locker-door {
+            flex: 3;
+            background: linear-gradient(135deg, #64748b, #334155);
+            border: 2px solid #1e293b;
+            border-radius: 4px;
+            position: relative;
+            margin-bottom: 6px;
+            box-shadow: inset 2px 2px 5px rgba(255,255,255,0.1);
+        }
+
+        /* 长形金属拉手 */
+        .locker-handle {
+            position: absolute;
+            right: 8px;
+            top: 35%;
+            width: 6px;
+            height: 25%;
+            background: linear-gradient(to right, #e2e8f0, #64748b);
+            border-radius: 3px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+        }
+
+        /* 储物柜底部的百叶散热窗 */
+        .locker-vent {
+            position: absolute;
+            bottom: 12px;
+            left: 15%;
+            width: 70%;
+            height: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .locker-vent span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #1e293b;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* 储物柜底部的双层抽屉 */
+        .locker-bottom-drawer {
+            flex: 0.5;
+            background: linear-gradient(135deg, #475569, #1e293b);
+            border: 2px solid #1e293b;
+            border-radius: 4px;
+            margin-top: 4px;
+            position: relative;
+        }
+        .locker-bottom-drawer::after {
+            content: '';
+            position: absolute;
+            left: 35%;
+            top: 40%;
+            width: 30%;
+            height: 4px;
+            background-color: #1e293b;
+            border-radius: 2px;
+        }
+
+        /* 右侧区域：嵌入式深蓝色双层床铺 */
+        .bunk-zone {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 38%;
+            height: 80%;
+            z-index: 3;
+        }
+
+        /* 通用床座框架结构 */
+        .bunk-frame {
+            position: absolute;
+            width: 100%;
+            background: linear-gradient(145deg, #64748b, #334155);
+            border: 4px solid #475569;
+            box-shadow: -5px 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* 上铺 */
+        .top-bunk {
+            top: 0;
+            height: 22%;
+            border-radius: 8px 0 0 8px;
+            padding-top: 4px;
+        }
+
+        /* 下铺带底部大型储物抽屉 */
+        .bottom-bunk {
+            bottom: 0;
+            height: 42%;
+            border-radius: 12px 0 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-bottom: 10px;
+        }
+
+        /* 舒适的深蓝色软质床垫 */
+        .mattress {
+            width: 96%;
+            height: 70%;
+            margin-left: auto;
+            background: radial-gradient(ellipse at center, #2e4057 0%, #1d2a3a 80%, #111a24 100%);
+            border-radius: 10px 0 0 4px;
+            box-shadow: 
+                inset 0 5px 10px rgba(255,255,255,0.15),
+                inset 0 -10px 15px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 下铺独有的底座重型抽屉组件 */
+        .bed-drawers-group {
+            width: 94%;
+            height: 40%;
+            margin: 8px auto 0 auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .bed-drawer {
+            flex: 1;
+            background: linear-gradient(145deg, #475569, #1e293b);
+            border: 2px solid #334155;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: inset 1px 1px 4px rgba(0,0,0,0.6);
+        }
+
+        .bed-drawer::after {
+            content: '';
+            position: absolute;
+            left: 35%;
+            bottom: 20%;
+            width: 30%;
+            height: 5px;
+            background: #111827;
+            border-radius: 3px;
+        }
+
+        /* 牢固的金属登顶直梯 */
+        .bunk-ladder {
+            position: absolute;
+            right: 8%;
+            top: -10%;
+            width: 10%;
+            height: 110%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 6;
+        }
+
+        /* 梯子的立柱 */
+        .bunk-ladder::before, .bunk-ladder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to right, #cbd5e1, #475569);
+            box-shadow: 2px 0 5px rgba(0,0,0,0.4);
+        }
+        .bunk-ladder::before { left: 0; }
+        .bunk-ladder::after { right: 0; }
+
+        /* 梯子踏板 */
+        .ladder-rung {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to bottom, #e2e8f0, #64748b);
+            border-radius: 3px;
+            box-shadow: 0 3px 4px rgba(0,0,0,0.5);
+            margin: 12% 0;
+        }
+
+        /* 地板金属网格与阴影投射 */
+        .floor-zone {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 18%;
+            background: linear-gradient(to top, #334155, #1e293b);
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.6);
+            z-index: 1;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cabin-viewport">
+        <div class="wall-background"></div>
+        
+        <div class="main-arch"></div>
+
+        <div class="left-zone">
+            <div class="shelf-unit">
+                <div class="shelf-row"><div class="shelf-bar"></div></div>
+                <div class="shelf-row"><div class="shelf-bar"></div></div>
+                <div class="shelf-row"></div>
+            </div>
+            
+            <div class="desk-console">
+                <div class="desk-drawer"></div>
+            </div>
+        </div>
+
+        <div class="locker-zone">
+            <div class="locker-door">
+                <div class="locker-handle"></div>
+                <div class="locker-vent">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="locker-bottom-drawer"></div>
+            <div class="locker-bottom-drawer"></div>
+        </div>
+
+        <div class="bunk-zone">
+            <div class="bunk-frame top-bunk">
+                <div class="mattress"></div>
+            </div>
+
+            <div class="bunk-frame bottom-bunk">
+                <div class="mattress"></div>
+                <div class="bed-drawers-group">
+                    <div class="bed-drawer"></div>
+                    <div class="bed-drawer"></div>
+                </div>
+            </div>
+
+            <div class="bunk-ladder">
+                <div class="ladder-rung"></div>
+                <div class="ladder-rung"></div>
+                <div class="ladder-rung"></div>
+                <div class="ladder-rung"></div>
+                <div class="ladder-rung"></div>
+            </div>
+        </div>
+
+        <div class="floor-zone"></div>
+    </div>
+
+</body>
+</html>

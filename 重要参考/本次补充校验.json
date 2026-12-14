@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "catalogItems": 11,
+  "itemGuides": [
+    "网站原版\\新锐个人网站\\快速熟悉.md",
+    "网站原版\\安比桌面网站\\快速熟悉.md",
+    "原站组件\\线稿转彩色开屏\\快速熟悉.md",
+    "原站组件\\恒星系联系方式\\快速熟悉.md",
+    "原站组件\\点阵交互\\快速熟悉.md",
+    "原站组件\\服装卡片库\\快速熟悉.md",
+    "现有复刻\\武士刀斩切开屏\\快速熟悉.md",
+    "现有复刻\\武士刀斩切开屏\\二维小船开屏\\快速熟悉.md",
+    "现有复刻\\雨滴水波\\快速熟悉.md",
+    "现有复刻\\网页光照台灯\\快速熟悉.md",
+    "现有复刻\\动态字符渲染\\快速熟悉.md"
+  ],
+  "upstreamArchiveFilesVerified": 33,
+  "originalPreviewFilesVerified": [
+    "index.html",
+    "LICENSE",
+    "src/ascii.js",
+    "src/field.js",
+    "src/font5x7.js",
+    "src/main.js",
+    "src/maps.js",
+    "src/post.js",
+    "examples/grass.png"
+  ],
+  "boatRuntimeSha256": {
+    "index.html": "9a7b6a65d96e44ab64941a8e4e56858a3951f066c2a60661d3e641725bdea603",
+    "style.css": "a100a559e2fd0838cab8f95a264f6a831b04f17b2b995b78b26cb9e7d3362b66",
+    "wake.js": "ed8f585d02cb0208ec5d83d6ae417b330754efc84b67752c30f4285f26c36e39",
+    "wake-geometry.js": "4eec2a04fc0d7e16f5a139788347d823eab8e5f2e5613106f34d9dfceaa3d237",
+    "ocean-renderer.js": "4fdb3783ffb1e31768c67f5046a616882447c721615f1cac36d3503a091c859e",
+    "vendor/gsap.min.js": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087",
+    "assets/water.png": "febf8b211246e013340e1a1f35b45af3ae1d7ed305e017858d90147af008cdfc",
+    "assets/boat-tug-a.png": "0939b1bfa0bbccf27c0980b0e38f685252532b2a7f67a3ebab506aa52b087847"
+  },
+  "boatTests": {
+    "passed": 28,
+    "failed": 0,
+    "command": "node --test tests/geometry.test.cjs tests/lifecycle.test.cjs tests/renderer.test.cjs"
+  },
+  "httpAssetsVerified": 17,
+  "videoExport": "Not run; requires original server.mjs + ffmpeg-static",
+  "browser": {
+    "catalog": "Reloaded index shows 11 items with total and per-item guide links",
+    "livingAscii": "Original 1080x1772 / 160000-strand preview loaded; M changed ASCII to flow; no console errors observed",
+    "boat2d": "Original paper/ink 2D scene loaded; playback completed, replay and pause confirmed; no console errors observed"
+  }
+}

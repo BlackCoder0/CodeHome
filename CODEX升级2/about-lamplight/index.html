@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#111318"><title>阵雨 · 灯与星 / ABOUT 实验</title>
+ <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+ <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+ <header class="masthead"><a class="wordmark" href="#about">阵雨<span>ZHENYU</span></a><span class="page-label">ABOUT ME</span><button id="light-switch" type="button" aria-pressed="true"><span class="switch-track" aria-hidden="true"><i></i></span><span id="switch-label">灯亮着</span></button></header>
+ <main id="about" class="stage" aria-label="阵雨的画稿、台灯与恒星系">
+  <div class="atmosphere" aria-hidden="true"></div><div class="desk-line" aria-hidden="true"></div>
+  <div class="introduction"><p class="eyebrow">一点关于我的事</p><h1>你好，<br>我是阵雨<span>。</span></h1><p>把想法写进代码，<br>也把自己留在画里。</p></div>
+  <canvas id="scene-canvas" aria-label="台灯照亮三张叠放的 OC 画稿"></canvas>
+  <div id="paper-sources" aria-hidden="true">
+   <div class="art-sheet" id="sheet-0"><header><span>阵雨 / ZHENYU</span><span class="sheet-count">01 / 08</span></header><img src="./assets/oc/oc1.webp" alt=""><footer><span class="sheet-title">初始之服</span><small>ILLUSTRATION · 墨间黑沢</small></footer></div>
+   <div class="art-sheet" id="sheet-1"><header><span>阵雨 / ZHENYU</span><span class="sheet-count">02 / 08</span></header><img src="./assets/oc/oc2.webp" alt=""><footer><span class="sheet-title">旗袍</span><small>ILLUSTRATION · 墨间黑沢</small></footer></div>
+   <div class="art-sheet" id="sheet-2"><header><span>阵雨 / ZHENYU</span><span class="sheet-count">03 / 08</span></header><img src="./assets/oc/oc3.webp" alt=""><footer><span class="sheet-title">泳装</span><small>ILLUSTRATION · 墨间黑沢</small></footer></div>
+  </div>
+  <button class="lamp-handle" id="lamp-handle" aria-label="拖动灯罩，或用方向键移动台灯光照" title="拖动灯罩；方向键调节，Home 归位"></button>
+  <div class="lamp-note"><span id="light-note">留一盏暖灯</span><button id="lamp-reset" type="button">灯罩归位 ↗</button></div>
+  <button id="art-open" class="art-hit" type="button" aria-label="放大查看当前 OC 原稿"></button>
+  <div class="card-controls"><button id="prev" class="arrow" type="button" aria-label="上一套服设">←</button><div class="card-label" aria-live="polite"><span id="counter">01 / 08</span><h2 id="outfit-name">初始之服</h2></div><button id="next" class="arrow" type="button" aria-label="下一套服设">→</button><div class="card-dots" id="card-dots" aria-label="选择服设"></div></div>
+  <aside class="story-note"><p class="eyebrow">纸上的另一个我</p><p class="excerpt" id="excerpt">白发、蓝瞳，和一点恰到好处的浅浅微笑。</p><button id="story-open" class="text-button" type="button">读她的故事 <span>↗</span></button></aside>
+  <section class="stellar" id="stellar" aria-label="恒星系联系方式">
+   <div class="stellar-aura" aria-hidden="true"></div><div class="stellar-center" aria-hidden="true"><span></span></div>
+   <div class="ring ring-1" aria-hidden="true"></div><div class="ring ring-2" aria-hidden="true"></div><div class="ring ring-3" aria-hidden="true"></div>
+   <div id="contacts"></div>
+   <div class="stellar-caption"><span id="contact-hint" role="status">我的互联网轨道</span><button id="orbit-toggle" type="button" aria-pressed="false">暂停公转</button></div>
+  </section>
+  <div id="scene-status" class="scene-status" role="status">正在点亮画稿…</div>
+ </main>
+ <footer class="page-footer"><span>灯下是画，远处是星。</span><span>画师 <a href="https://space.bilibili.com/24271342/dynamic" target="_blank" rel="noopener noreferrer">墨间黑沢 ↗</a></span><span class="experiment-label">独立 HTML 实验 · 02</span></footer>
+ <dialog id="art-dialog" aria-labelledby="art-title"><div class="dialog-bar"><h2 id="art-title">初始之服</h2><button data-close type="button" aria-label="关闭原稿">关闭 ×</button></div><img id="full-art" alt="阵雨的服设原稿"><a id="original-link" target="_blank" rel="noopener noreferrer">打开原图 ↗</a></dialog>
+ <dialog id="story-dialog" aria-labelledby="story-title"><div class="dialog-bar"><div><p class="eyebrow">阵雨的服设故事</p><h2 id="story-title">初始之服</h2></div><button data-close type="button" aria-label="关闭故事">关闭 ×</button></div><div id="story-text"></div></dialog>
+ <dialog id="friends-dialog" aria-labelledby="friends-title"><div class="dialog-bar"><h2 id="friends-title">邻近的星光</h2><button data-close type="button" aria-label="关闭友链">关闭 ×</button></div><div class="friends"><a href="https://space.bilibili.com/24271342" target="_blank" rel="noopener noreferrer">墨间黑沢<span>“阵雨”的作者 ↗</span></a><a href="https://shiyin.cafe/" target="_blank" rel="noopener noreferrer">时隐重工<span>兴趣使然的未来主义建造者 ↗</span></a><a href="https://miraii.cn/" target="_blank" rel="noopener noreferrer">MuXiaoChen<span>柴米油盐酱醋茶 ↗</span></a><a href="https://www.rainmorime.com" target="_blank" rel="noopener noreferrer">RainMorime<span>你我命运与此刻纠缠不休 ↗</span></a><a href="https://blog.roxymagic.top/" target="_blank" rel="noopener noreferrer">Roxy_Magicの咖啡馆<span>今日之页，当以真本事为墨 ↗</span></a></div></dialog>
+ <div class="toast" id="toast" role="status" hidden></div>
+ <script type="module" src="./app.js"></script>
+</body></html>

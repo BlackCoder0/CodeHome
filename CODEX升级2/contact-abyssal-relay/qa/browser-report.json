@@ -1,0 +1,137 @@
+[
+  {
+    "name": "desktop",
+    "bounds": {
+      "scroll": 1440,
+      "width": 1440,
+      "touchAction": "pan-y",
+      "stats": {
+        "sourcePoints": 34621,
+        "visiblePoints": 13554,
+        "frames": 23,
+        "elapsed": 466.6,
+        "worstFrame": 66.69999999999999,
+        "fps": 49.292756108015425,
+        "rendering": true,
+        "reducedMotion": false
+      }
+    }
+  },
+  {
+    "name": "laptop",
+    "bounds": {
+      "scroll": 1280,
+      "width": 1280,
+      "touchAction": "pan-y",
+      "stats": {
+        "sourcePoints": 34621,
+        "visiblePoints": 13104,
+        "frames": 26,
+        "elapsed": 466.70000000000005,
+        "worstFrame": 50,
+        "fps": 55.710306406685234,
+        "rendering": true,
+        "reducedMotion": false
+      }
+    }
+  },
+  {
+    "name": "mobile",
+    "bounds": {
+      "scroll": 390,
+      "width": 390,
+      "touchAction": "pan-y",
+      "stats": {
+        "sourcePoints": 34621,
+        "visiblePoints": 3506,
+        "frames": 23,
+        "elapsed": 383.30000000000007,
+        "worstFrame": 16.80000000000001,
+        "fps": 60.00521784502999,
+        "rendering": true,
+        "reducedMotion": false
+      }
+    }
+  },
+  {
+    "name": "small",
+    "bounds": {
+      "scroll": 320,
+      "width": 320,
+      "touchAction": "pan-y",
+      "stats": {
+        "sourcePoints": 34621,
+        "visiblePoints": 3344,
+        "frames": 26,
+        "elapsed": 433.40000000000003,
+        "worstFrame": 16.80000000000001,
+        "fps": 59.99077065066912,
+        "rendering": true,
+        "reducedMotion": false
+      }
+    }
+  },
+  {
+    "name": "tablet",
+    "bounds": {
+      "scroll": 768,
+      "width": 768,
+      "touchAction": "pan-y",
+      "stats": {
+        "sourcePoints": 34621,
+        "visiblePoints": 11079,
+        "frames": 27,
+        "elapsed": 483.3,
+        "worstFrame": 33.400000000000006,
+        "fps": 55.865921787709496,
+        "rendering": true,
+        "reducedMotion": false
+      }
+    }
+  },
+  {
+    "name": "landscape",
+    "bounds": {
+      "scroll": 844,
+      "width": 844,
+      "touchAction": "pan-y",
+      "stats": {
+        "sourcePoints": 34621,
+        "visiblePoints": 11410,
+        "frames": 26,
+        "elapsed": 450,
+        "worstFrame": 33.400000000000006,
+        "fps": 57.77777777777778,
+        "rendering": true,
+        "reducedMotion": false
+      }
+    }
+  },
+  {
+    "name": "reduced-motion",
+    "stats": {
+      "sourcePoints": 34621,
+      "visiblePoints": 3506,
+      "frames": 1,
+      "elapsed": 33.29999999999998,
+      "worstFrame": 33.29999999999998,
+      "fps": 30.030030030030044,
+      "rendering": false,
+      "reducedMotion": true
+    }
+  },
+  {
+    "name": "live-playback",
+    "stats": {
+      "sourcePoints": 34621,
+      "visiblePoints": 13554,
+      "frames": 150,
+      "elapsed": 2849.9,
+      "worstFrame": 66.70000000000005,
+      "fps": 52.63342573423629,
+      "rendering": true,
+      "reducedMotion": false
+    },
+    "intervalFps": 53.60214408576343
+  }
+]

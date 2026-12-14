@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#020913">
+  <link rel="icon" href="data:,">
+  <title>深海遗址 · 点阵独立实验</title>
+  <style>
+    * { box-sizing:border-box; }
+    html,body { width:100%;height:100%;margin:0;overflow:hidden;background:#020913;color:#d7eaf0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    canvas { position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none; }
+    canvas:focus-visible { outline:1px solid #8ed8e4;outline-offset:-6px; }
+    .heading { position:fixed;left:28px;top:27px;pointer-events:none; }
+    .eyebrow { margin:0 0 13px;font:11px/1.5 Consolas,monospace;letter-spacing:.18em;color:#8aabbc; }
+    h1 { margin:0;font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:.09em; }
+    .subtitle { margin:12px 0 0;color:#91b4c2;font-size:12px;line-height:1.8; }
+    .actions { position:fixed;right:24px;top:23px;display:flex;align-items:center;gap:8px;z-index:3; }
+    button { min-height:44px;min-width:64px;padding:0 12px;border:1px solid #668b9b46;background:#071924bd;border-radius:3px;color:#accbd6;font:12px "Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer; }
+    button:hover,button[aria-pressed="true"] { color:#e1f5f5;border-color:#a0dce5a6;background:#12313ed9; }
+    button:focus-visible { outline:2px solid #9edfe5;outline-offset:3px; }
+    button:disabled { cursor:default;opacity:.6; }
+    .hint { position:fixed;bottom:21px;left:28px;right:28px;display:flex;justify-content:space-between;gap:16px;pointer-events:none;color:#a6c6cf;text-shadow:0 1px 4px #020913,0 0 7px #020913;font:10px/1.8 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.04em; }
+    .hint strong { color:#a6c6cf;font-weight:400; }
+    .experiment { color:#7ea6b4; }
+    iframe { position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2;background:#020913; }
+    [hidden] { display:none!important; }
+    body.comparing .heading,body.comparing .hint { visibility:hidden; }
+    @media(max-width:700px) {
+      .heading { left:18px;top:22px;right:18px; }
+      .eyebrow { font-size:9px;letter-spacing:.1em;margin-bottom:10px; }
+      h1 { font-size:25px; }
+      .subtitle { font-size:11px;max-width:260px; }
+      .actions { top:auto;right:16px;bottom:max(18px,env(safe-area-inset-bottom));gap:6px; }
+      button { padding:0 10px;min-width:56px;font-size:11px; }
+      .hint { left:18px;bottom:78px;right:18px;flex-direction:column;gap:2px;font-size:10px; }
+      .hint .experiment { display:none; }
+    }
+    @media(max-height:440px) and (min-width:701px) { .heading { top:17px; }.subtitle { display:none; }h1 { font-size:24px; }.eyebrow { margin-bottom:5px; }.actions { top:14px; }.hint { bottom:12px; } }
+    @media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <canvas id="fieldCanvas" tabindex="0" role="img" aria-label="可交互深海遗址点阵。移动拨开粒子，点击或按 Enter 发出回声，双击令粒子归位。"></canvas>
+  <header class="heading"><p class="eyebrow">CONTACT / ABYSSAL RELIC FIELD</p><h1>深海遗址 · 点阵实验</h1><p class="subtitle">遗址图像转为粒子场，少量石柱体块补出纵深。</p></header>
+  <nav class="actions" aria-label="实验对照"><button id="compare" type="button" aria-pressed="false">原版对照</button><button id="pause" type="button" aria-pressed="false">暂停</button></nav>
+  <footer class="hint"><span><strong>移动</strong> 拨开点阵　·　<strong>单击 / Enter</strong> 发送回声　·　<strong>双击</strong> 重聚</span><span class="experiment">CODEX升级2 · 独立实验</span></footer>
+  <iframe id="original" title="未修改的原版点阵对照" hidden></iframe>
+  <script src="./field.js"></script>
+</body>
+</html>

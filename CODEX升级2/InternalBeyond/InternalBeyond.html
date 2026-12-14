@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>InternalBeyond · 雨滴与交互水波</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./rain-water.css">
+  <script defer src="./rain-water.js"></script>
+</head>
+<body>
+  <div id="bg-internal-img" aria-hidden="true"></div>
+  <main id="splash" aria-label="雨滴与可交互水面，按下并拖动可以拨动水波">
+    <div class="splash-glow" aria-hidden="true"></div>
+    <canvas id="gw-ripple-bg" aria-label="蓝色雾面水波"></canvas>
+    <div id="gw-slot">
+      <div id="gw-pane">
+        <div class="gw-ly gw-img" id="gw-img" aria-hidden="true"></div>
+        <canvas id="gw-ripple" class="gw-ly" aria-label="图片折射水波"></canvas>
+        <div class="gw-ly gw-grade-c" aria-hidden="true"></div>
+        <div class="gw-ly gw-grade-s" aria-hidden="true"></div>
+        <div class="gw-ly gw-frost" aria-hidden="true"></div>
+        <div class="gw-ly gw-noise" aria-hidden="true"></div>
+        <div class="gw-ly gw-depth" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="water-modes" role="group" aria-label="水波背景模式">
+      <button type="button" data-water-mode="pane" aria-pressed="true">图片折射</button>
+      <button type="button" data-water-mode="bg" aria-pressed="false">蓝色雾面</button>
+    </div>
+    <div id="water-status" role="status"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "orbitCenterDeltaPx": {
+    "x": 0,
+    "y": 0
+  },
+  "lightPointerEvents": "none",
+  "originalOrbitalLinks": 7,
+  "emailCopy": "verified 已复制",
+  "consoleErrorsObserved": 0,
+  "originalPlanetSystemUnchanged": true,
+  "lightingSources": [
+    {
+      "source": "src/components/sections/About.tsx",
+      "sha256": "360b0ed87179662484f6acfb3955a081413f2816fc998af812e8c1152470a3be"
+    },
+    {
+      "source": "src/app/globals.css",
+      "sha256": "33c69f617064692c22bbb2b250dfdaaf5b224c31fc54452d55868d3b6b53fae5"
+    }
+  ],
+  "brightnessRevision": {
+    "previousWhiteAlpha": 0.25,
+    "previousWarmLayerOpacity": 0.2,
+    "originalDesktopGradientRadiusPx": 800,
+    "templateOuterGradientRadiusPx": 400,
+    "newCoreCenter": "#ffffff",
+    "coreLayerOpacity": 1,
+    "haloMinimumOpacity": 0.88,
+    "visualCheck": "White luminous core and warm falloff visible in local browser; no console errors observed",
+    "adaptation": "Enhanced independent template, not pixel-identical original lighting"
+  }
+}

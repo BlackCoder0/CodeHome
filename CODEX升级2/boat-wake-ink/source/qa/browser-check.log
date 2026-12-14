@@ -1,0 +1,619 @@
+[
+  {
+    "name": "desktop",
+    "sizes": [
+      {
+        "type": "boat-row-small.png",
+        "height": 38.4545,
+        "width": 42.7348,
+        "x": 612.466796875
+      },
+      {
+        "type": "boat-speed-a.png",
+        "height": 64.0909,
+        "width": 33.3534,
+        "x": 604.9006958007812
+      },
+      {
+        "type": "boat-sail-a.png",
+        "height": 94,
+        "width": 54.5365,
+        "x": 589.6430053710938
+      },
+      {
+        "type": "boat-fishing-small.png",
+        "height": 113.227,
+        "width": 56.6136,
+        "x": 580.0540161132812
+      },
+      {
+        "type": "boat-tug-a.png",
+        "height": 149.545,
+        "width": 81.9666,
+        "x": 559.1790771484375
+      }
+    ],
+    "coverage": [
+      {
+        "time": 0.41,
+        "renderer": "webgl",
+        "opaque": 1,
+        "clear": 0,
+        "white": 0,
+        "error": 0
+      },
+      {
+        "time": 2.8,
+        "renderer": "webgl",
+        "opaque": 0.868935546875,
+        "clear": 0.12196831597222223,
+        "white": 0.0064214409722222225,
+        "error": 0
+      },
+      {
+        "time": 5.2,
+        "renderer": "webgl",
+        "opaque": 0.2898046875,
+        "clear": 0.6936588541666666,
+        "white": 0.011185980902777778,
+        "error": 0
+      },
+      {
+        "time": 5.55,
+        "renderer": "webgl",
+        "opaque": 0.1807476128472222,
+        "clear": 0.8069216579861112,
+        "white": 0.008663194444444444,
+        "error": 0
+      },
+      {
+        "time": 5.9,
+        "renderer": "webgl",
+        "opaque": 0.08684353298611111,
+        "clear": 0.9077907986111111,
+        "white": 0.0031944444444444446,
+        "error": 0
+      },
+      {
+        "time": 6.3,
+        "renderer": "webgl",
+        "opaque": 0.029212239583333334,
+        "clear": 0.9676877170138889,
+        "white": 0.0019194878472222222,
+        "error": 0
+      },
+      {
+        "time": 6.65,
+        "renderer": "webgl",
+        "opaque": 0.003463541666666667,
+        "clear": 0.9955132378472222,
+        "white": 0.0007118055555555556,
+        "error": 0
+      },
+      {
+        "time": 6.98,
+        "renderer": "webgl",
+        "opaque": 0,
+        "clear": 1,
+        "white": 0,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "name": "mobile",
+    "sizes": [
+      {
+        "type": "boat-row-small.png",
+        "height": 25.3636,
+        "width": 28.1868,
+        "x": 176.52793884277344
+      },
+      {
+        "type": "boat-speed-a.png",
+        "height": 42.2727,
+        "width": 21.9991,
+        "x": 177.37635803222656
+      },
+      {
+        "type": "boat-sail-a.png",
+        "height": 62,
+        "width": 35.9708,
+        "x": 170.52471923828125
+      },
+      {
+        "type": "boat-fishing-small.png",
+        "height": 74.6818,
+        "width": 37.3409,
+        "x": 166.38868713378906
+      },
+      {
+        "type": "boat-tug-a.png",
+        "height": 98.6364,
+        "width": 54.0631,
+        "x": 155.1905517578125
+      }
+    ],
+    "coverage": [
+      {
+        "time": 0.41,
+        "renderer": "webgl",
+        "opaque": 1,
+        "clear": 0,
+        "white": 0,
+        "error": 0
+      },
+      {
+        "time": 2.8,
+        "renderer": "webgl",
+        "opaque": 0.8565135496415117,
+        "clear": 0.1277372706282659,
+        "white": 0.009448292623648075,
+        "error": 0
+      },
+      {
+        "time": 5.2,
+        "renderer": "webgl",
+        "opaque": 0.21953153481589502,
+        "clear": 0.7543109733868028,
+        "white": 0.015554745412565317,
+        "error": 0
+      },
+      {
+        "time": 5.55,
+        "renderer": "webgl",
+        "opaque": 0.1343693036820999,
+        "clear": 0.8531139871187264,
+        "white": 0.007361161745048001,
+        "error": 0
+      },
+      {
+        "time": 5.9,
+        "renderer": "webgl",
+        "opaque": 0.07612407339895491,
+        "clear": 0.9160134888807875,
+        "white": 0.005365171952849678,
+        "error": 0
+      },
+      {
+        "time": 6.3,
+        "renderer": "webgl",
+        "opaque": 0.02298882002673472,
+        "clear": 0.9727913476728642,
+        "white": 0.0027251184834123222,
+        "error": 0
+      },
+      {
+        "time": 6.65,
+        "renderer": "webgl",
+        "opaque": 0.0017316806416332483,
+        "clear": 0.9968131000121522,
+        "white": 0.0005863409891845911,
+        "error": 0
+      },
+      {
+        "time": 6.98,
+        "renderer": "webgl",
+        "opaque": 0,
+        "clear": 1,
+        "white": 0,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "name": "landscape",
+    "sizes": [
+      {
+        "type": "boat-row-small.png",
+        "height": 25.3636,
+        "width": 28.1868,
+        "x": 404.4117736816406
+      },
+      {
+        "type": "boat-speed-a.png",
+        "height": 42.2727,
+        "width": 21.9991,
+        "x": 398.768798828125
+      },
+      {
+        "type": "boat-sail-a.png",
+        "height": 62,
+        "width": 35.9708,
+        "x": 388.55816650390625
+      },
+      {
+        "type": "boat-fishing-small.png",
+        "height": 74.6818,
+        "width": 37.3409,
+        "x": 382.12347412109375
+      },
+      {
+        "type": "boat-tug-a.png",
+        "height": 98.6364,
+        "width": 54.0631,
+        "x": 368.3984375
+      }
+    ],
+    "coverage": [
+      {
+        "time": 0.41,
+        "renderer": "webgl",
+        "opaque": 1,
+        "clear": 0,
+        "white": 0,
+        "error": 0
+      },
+      {
+        "time": 2.8,
+        "renderer": "webgl",
+        "opaque": 0.8569571029286669,
+        "clear": 0.12773119455583912,
+        "white": 0.009651841049945315,
+        "error": 0
+      },
+      {
+        "time": 5.2,
+        "renderer": "webgl",
+        "opaque": 0.22029408190545632,
+        "clear": 0.7538218495564467,
+        "white": 0.016460080204156034,
+        "error": 0
+      },
+      {
+        "time": 5.55,
+        "renderer": "webgl",
+        "opaque": 0.1345151294203427,
+        "clear": 0.8525732166727428,
+        "white": 0.007482683193583668,
+        "error": 0
+      },
+      {
+        "time": 5.9,
+        "renderer": "webgl",
+        "opaque": 0.07615445376108883,
+        "clear": 0.9154727184348037,
+        "white": 0.005015797788309637,
+        "error": 0
+      },
+      {
+        "time": 6.3,
+        "renderer": "webgl",
+        "opaque": 0.02280653785393122,
+        "clear": 0.9724571636893912,
+        "white": 0.002737270628265889,
+        "error": 0
+      },
+      {
+        "time": 6.65,
+        "renderer": "webgl",
+        "opaque": 0.0015402843601895735,
+        "clear": 0.9971260177421315,
+        "white": 0.0005407704459837161,
+        "error": 0
+      },
+      {
+        "time": 6.98,
+        "renderer": "webgl",
+        "opaque": 0,
+        "clear": 1,
+        "white": 0,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "name": "wide",
+    "sizes": [
+      {
+        "type": "boat-row-small.png",
+        "height": 38.4545,
+        "width": 42.7348,
+        "x": 933.7986450195312
+      },
+      {
+        "type": "boat-speed-a.png",
+        "height": 64.0909,
+        "width": 33.3534,
+        "x": 924.7967529296875
+      },
+      {
+        "type": "boat-sail-a.png",
+        "height": 94,
+        "width": 54.5365,
+        "x": 909.2465209960938
+      },
+      {
+        "type": "boat-fishing-small.png",
+        "height": 113.227,
+        "width": 56.6136,
+        "x": 899.4241943359375
+      },
+      {
+        "type": "boat-tug-a.png",
+        "height": 149.545,
+        "width": 81.9666,
+        "x": 878.7024536132812
+      }
+    ],
+    "coverage": [
+      {
+        "time": 0.41,
+        "renderer": "webgl",
+        "opaque": 1,
+        "clear": 0,
+        "white": 0,
+        "error": 0
+      },
+      {
+        "time": 2.8,
+        "renderer": "webgl",
+        "opaque": 0.8399724260180216,
+        "clear": 0.15236625387759123,
+        "white": 0.005692519326407012,
+        "error": 0
+      },
+      {
+        "time": 5.2,
+        "renderer": "webgl",
+        "opaque": 0.212051153429514,
+        "clear": 0.7761368112659413,
+        "white": 0.007605925944162687,
+        "error": 0
+      },
+      {
+        "time": 5.55,
+        "renderer": "webgl",
+        "opaque": 0.14315697474026293,
+        "clear": 0.8519891119700626,
+        "white": 0.0033967391304347825,
+        "error": 0
+      },
+      {
+        "time": 5.9,
+        "renderer": "webgl",
+        "opaque": 0.08526161430892708,
+        "clear": 0.9109061869122064,
+        "white": 0.0028097149047220443,
+        "error": 0
+      },
+      {
+        "time": 6.3,
+        "renderer": "webgl",
+        "opaque": 0.029672035796937318,
+        "clear": 0.9679660187601556,
+        "white": 0.0015025665960904033,
+        "error": 0
+      },
+      {
+        "time": 6.65,
+        "renderer": "webgl",
+        "opaque": 0.004149945836821114,
+        "clear": 0.9949383586094834,
+        "white": 0.0004777746319365798,
+        "error": 0
+      },
+      {
+        "time": 6.98,
+        "renderer": "webgl",
+        "opaque": 0,
+        "clear": 1,
+        "white": 0,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "name": "fallback",
+    "sizes": [
+      {
+        "type": "boat-row-small.png",
+        "height": 38.4545,
+        "width": 42.7348,
+        "x": 612.466796875
+      },
+      {
+        "type": "boat-speed-a.png",
+        "height": 64.0909,
+        "width": 33.3534,
+        "x": 604.9006958007812
+      },
+      {
+        "type": "boat-sail-a.png",
+        "height": 94,
+        "width": 54.5365,
+        "x": 589.6430053710938
+      },
+      {
+        "type": "boat-fishing-small.png",
+        "height": 113.227,
+        "width": 56.6136,
+        "x": 580.0540161132812
+      },
+      {
+        "type": "boat-tug-a.png",
+        "height": 149.545,
+        "width": 81.9666,
+        "x": 559.1790771484375
+      }
+    ],
+    "coverage": [
+      {
+        "time": 0.41,
+        "renderer": "2d",
+        "opaque": 1,
+        "clear": 0,
+        "white": 0,
+        "error": 0
+      },
+      {
+        "time": 2.8,
+        "renderer": "2d",
+        "opaque": 0.868271484375,
+        "clear": 0.11982313368055555,
+        "white": 0.005907118055555555,
+        "error": 0
+      },
+      {
+        "time": 5.2,
+        "renderer": "2d",
+        "opaque": 0.2884212239583333,
+        "clear": 0.6898361545138889,
+        "white": 0.01075954861111111,
+        "error": 0
+      },
+      {
+        "time": 5.55,
+        "renderer": "2d",
+        "opaque": 0.179794921875,
+        "clear": 0.8039789496527778,
+        "white": 0.007683376736111111,
+        "error": 0
+      },
+      {
+        "time": 5.9,
+        "renderer": "2d",
+        "opaque": 0.08657443576388889,
+        "clear": 0.9066764322916666,
+        "white": 0.003232421875,
+        "error": 0
+      },
+      {
+        "time": 6.3,
+        "renderer": "2d",
+        "opaque": 0.02903103298611111,
+        "clear": 0.9669596354166666,
+        "white": 0.0018793402777777777,
+        "error": 0
+      },
+      {
+        "time": 6.65,
+        "renderer": "2d",
+        "opaque": 0.0033550347222222224,
+        "clear": 0.995166015625,
+        "white": 0.0006380208333333333,
+        "error": 0
+      },
+      {
+        "time": 6.98,
+        "renderer": "2d",
+        "opaque": 0,
+        "clear": 1,
+        "white": 0,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "name": "auto",
+    "sizes": [
+      {
+        "type": "boat-row-small.png",
+        "height": 38.4545,
+        "width": 42.7348,
+        "x": 612.466796875
+      },
+      {
+        "type": "boat-speed-a.png",
+        "height": 64.0909,
+        "width": 33.3534,
+        "x": 604.9006958007812
+      },
+      {
+        "type": "boat-sail-a.png",
+        "height": 94,
+        "width": 54.5365,
+        "x": 589.6430053710938
+      },
+      {
+        "type": "boat-fishing-small.png",
+        "height": 113.227,
+        "width": 56.6136,
+        "x": 580.0540161132812
+      },
+      {
+        "type": "boat-tug-a.png",
+        "height": 149.545,
+        "width": 81.9666,
+        "x": 559.1790771484375
+      }
+    ],
+    "coverage": [
+      {
+        "time": 0.41,
+        "renderer": "2d",
+        "opaque": 1,
+        "clear": 0,
+        "white": 0,
+        "error": 0
+      },
+      {
+        "time": 2.8,
+        "renderer": "2d",
+        "opaque": 0.868271484375,
+        "clear": 0.11982313368055555,
+        "white": 0.005907118055555555,
+        "error": 0
+      },
+      {
+        "time": 5.2,
+        "renderer": "2d",
+        "opaque": 0.2884212239583333,
+        "clear": 0.6898361545138889,
+        "white": 0.01075954861111111,
+        "error": 0
+      },
+      {
+        "time": 5.55,
+        "renderer": "2d",
+        "opaque": 0.179794921875,
+        "clear": 0.8039789496527778,
+        "white": 0.007683376736111111,
+        "error": 0
+      },
+      {
+        "time": 5.9,
+        "renderer": "2d",
+        "opaque": 0.08657443576388889,
+        "clear": 0.9066764322916666,
+        "white": 0.003232421875,
+        "error": 0
+      },
+      {
+        "time": 6.3,
+        "renderer": "2d",
+        "opaque": 0.02903103298611111,
+        "clear": 0.9669596354166666,
+        "white": 0.0018793402777777777,
+        "error": 0
+      },
+      {
+        "time": 6.65,
+        "renderer": "2d",
+        "opaque": 0.0033550347222222224,
+        "clear": 0.995166015625,
+        "white": 0.0006380208333333333,
+        "error": 0
+      },
+      {
+        "time": 6.98,
+        "renderer": "2d",
+        "opaque": 0,
+        "clear": 1,
+        "white": 0,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "name": "live-playback",
+    "stats": {
+      "frames": 380,
+      "elapsed": 7003.89999999851,
+      "worstFrame": 31.800000000745058,
+      "slowFrames": 0,
+      "fps": 54.25548622911247,
+      "renderer": "canvas2d"
+    }
+  }
+]

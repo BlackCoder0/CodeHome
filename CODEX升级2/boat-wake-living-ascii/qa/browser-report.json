@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "initial": {
+    "ready": true,
+    "finished": false,
+    "asciiMode": true,
+    "paused": false,
+    "surface": {
+      "tickCount": 5,
+      "phase": 0.19999999999999998,
+      "paused": false,
+      "field": 4315,
+      "width": 384,
+      "height": 384
+    }
+  },
+  "errors": [],
+  "outside": []
+}

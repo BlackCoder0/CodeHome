@@ -1,0 +1,66 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "particles": 7384,
+    "imageDots": 5755,
+    "modelDots": 523,
+    "waterDots": 1106,
+    "checks": "passed"
+  },
+  {
+    "name": "laptop",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "particles": 7454,
+    "imageDots": 5809,
+    "modelDots": 526,
+    "waterDots": 1119,
+    "checks": "passed"
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "particles": 2861,
+    "imageDots": 2326,
+    "modelDots": 285,
+    "waterDots": 250,
+    "checks": "passed"
+  },
+  {
+    "name": "small",
+    "viewport": {
+      "width": 320,
+      "height": 700
+    },
+    "particles": 2010,
+    "imageDots": 1631,
+    "modelDots": 209,
+    "waterDots": 170,
+    "checks": "passed"
+  },
+  {
+    "name": "landscape",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "particles": 3276,
+    "imageDots": 2511,
+    "modelDots": 195,
+    "waterDots": 570,
+    "checks": "passed"
+  },
+  {
+    "name": "reduced-motion",
+    "checks": "passed"
+  }
+]

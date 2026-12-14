@@ -1,0 +1,32 @@
+{
+  "boat-row-small": {
+    "ratio": 1.111307,
+    "anchorX": 0.485667,
+    "width": 629,
+    "height": 566
+  },
+  "boat-speed-a": {
+    "ratio": 0.520408,
+    "anchorX": 0.561095,
+    "width": 357,
+    "height": 686
+  },
+  "boat-sail-a": {
+    "ratio": 0.580175,
+    "anchorX": 0.648658,
+    "width": 398,
+    "height": 686
+  },
+  "boat-fishing-small": {
+    "ratio": 0.5,
+    "anchorX": 0.617826,
+    "width": 343,
+    "height": 686
+  },
+  "boat-tug-a": {
+    "ratio": 0.548105,
+    "anchorX": 0.610312,
+    "width": 376,
+    "height": 686
+  }
+}

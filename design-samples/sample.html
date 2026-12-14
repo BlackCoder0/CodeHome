@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>晓雨 · 网站设计样板</title>
+  <link rel="icon" href="../public/favicon/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="samples.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#app">跳到正文</a>
+  <main id="app" tabindex="-1"></main>
+  <footer class="review-bar"></footer>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <header><div><h2 id="reader-title"></h2><time></time></div><form method="dialog"><button aria-label="关闭文章" autofocus>×</button></form></header>
+    <div class="reader-body" tabindex="0" aria-label="文章正文" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

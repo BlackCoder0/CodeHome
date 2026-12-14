@@ -1,0 +1,15 @@
+{
+  "source": "src/components/PlanetSystem.tsx",
+  "sha256": "c7a2a882cc945ae1928e2b8ad58d5cfd33256ee4bf4abaec03c2f6dcdab02333",
+  "lightingSources": [
+    {
+      "source": "src/components/sections/About.tsx",
+      "sha256": "360b0ed87179662484f6acfb3955a081413f2816fc998af812e8c1152470a3be"
+    },
+    {
+      "source": "src/app/globals.css",
+      "sha256": "33c69f617064692c22bbb2b250dfdaaf5b224c31fc54452d55868d3b6b53fae5"
+    }
+  ],
+  "lightingAdaptation": "参考原站 ABOUT 灯光色调并重新居中；增强独立模板的白亮光核与近场泛光。原站桌面渐变半径为800px，模板外围渐变半径为400px；不是原页面灯光逐像素复制。PlanetSystem 原文件不变。"
+}

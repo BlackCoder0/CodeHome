@@ -1,0 +1,3 @@
+# Design direction
+
+The local 全面升级.md is the visual authority: deep blue-black, stone cyan, old metal green, restrained copper; broken stone + industrial ribs + exposed cable. Preserve a large scene at left and readable real HTML terminals at right. Mobile presents the ruin first and stacks the terminal below. One Canvas only. Do not rasterize text into the point cloud. Scan, friend-wall, and local echo actions have keyboard/touch equivalents. Respect reduced motion, pause offscreen, and keep a 44px minimum action target. Do not display invented online-user counts or claim local messages are public.

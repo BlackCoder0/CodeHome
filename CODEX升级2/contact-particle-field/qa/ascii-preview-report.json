@@ -1,0 +1,16 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cols": 197,
+    "rows": 74,
+    "glyphs": 95,
+    "occupied": 6668,
+    "distinct": 82,
+    "objects": 242,
+    "checks": "passed"
+  }
+]

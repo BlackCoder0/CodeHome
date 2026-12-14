@@ -1,0 +1,207 @@
+{
+  "passed": true,
+  "errors": [],
+  "external": [],
+  "checks": [
+    {
+      "name": "desktop-grass-ascii",
+      "state": {
+        "ready": true,
+        "sample": "grass",
+        "mode": "ascii",
+        "paused": true,
+        "frames": 1,
+        "phase": 0,
+        "amplitude": 1,
+        "rendering": false,
+        "width": 960,
+        "height": 653,
+        "strands": 52410,
+        "memory": {
+          "geometries": 3,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        70.27,
+        77.11,
+        40.88
+      ]
+    },
+    {
+      "name": "desktop-grass-flow",
+      "state": {
+        "ready": true,
+        "sample": "grass",
+        "mode": "flow",
+        "paused": true,
+        "frames": 2,
+        "phase": 0,
+        "amplitude": 1,
+        "rendering": false,
+        "width": 960,
+        "height": 653,
+        "strands": 52410,
+        "memory": {
+          "geometries": 4,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        58.12,
+        64.16,
+        28.75
+      ]
+    },
+    {
+      "name": "desktop-water-ascii",
+      "state": {
+        "ready": true,
+        "sample": "water",
+        "mode": "ascii",
+        "paused": true,
+        "frames": 20,
+        "phase": 0,
+        "amplitude": 0.45,
+        "rendering": false,
+        "width": 960,
+        "height": 653,
+        "strands": 52410,
+        "memory": {
+          "geometries": 3,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        24.7,
+        38.77,
+        43.5
+      ]
+    },
+    {
+      "name": "desktop-ruins-ascii",
+      "state": {
+        "ready": true,
+        "sample": "ruins",
+        "mode": "ascii",
+        "paused": true,
+        "frames": 21,
+        "phase": 0,
+        "amplitude": 0.2,
+        "rendering": false,
+        "width": 960,
+        "height": 653,
+        "strands": 52410,
+        "memory": {
+          "geometries": 3,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        53.91,
+        76.83,
+        74.23
+      ]
+    },
+    {
+      "name": "desktop-grass-ascii",
+      "state": {
+        "ready": true,
+        "sample": "grass",
+        "mode": "ascii",
+        "paused": true,
+        "frames": 22,
+        "phase": 0,
+        "amplitude": 1,
+        "rendering": false,
+        "width": 960,
+        "height": 653,
+        "strands": 52410,
+        "memory": {
+          "geometries": 3,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        70.27,
+        77.11,
+        40.88
+      ]
+    },
+    {
+      "name": "viewport-390x844",
+      "state": {
+        "ready": true,
+        "sample": "custom",
+        "mode": "ascii",
+        "paused": true,
+        "frames": 32,
+        "phase": 0,
+        "amplitude": 0.6,
+        "rendering": false,
+        "width": 356,
+        "height": 445,
+        "strands": 13245,
+        "memory": {
+          "geometries": 3,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        19.21,
+        31.36,
+        35.7
+      ]
+    },
+    {
+      "name": "viewport-320x700",
+      "state": {
+        "ready": true,
+        "sample": "custom",
+        "mode": "ascii",
+        "paused": true,
+        "frames": 33,
+        "phase": 0,
+        "amplitude": 0.6,
+        "rendering": false,
+        "width": 286,
+        "height": 358,
+        "strands": 8560,
+        "memory": {
+          "geometries": 3,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        15.92,
+        25.93,
+        29.6
+      ]
+    },
+    {
+      "name": "viewport-844x390",
+      "state": {
+        "ready": true,
+        "sample": "custom",
+        "mode": "ascii",
+        "paused": true,
+        "frames": 34,
+        "phase": 0,
+        "amplitude": 0.6,
+        "rendering": false,
+        "width": 558,
+        "height": 349,
+        "strands": 16281,
+        "memory": {
+          "geometries": 3,
+          "textures": 6
+        }
+      },
+      "channelDeviation": [
+        20.63,
+        34.27,
+        39.14
+      ]
+    }
+  ]
+}

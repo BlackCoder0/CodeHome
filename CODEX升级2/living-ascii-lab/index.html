@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeee7">
+  <link rel="icon" href="data:,">
+  <title>流动的字符 · Living ASCII 实验</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+  <main class="lab">
+    <header class="masthead">
+      <div><p class="eyebrow"><span class="mark" aria-hidden="true">≋</span> MATERIAL STUDIES <span class="divider">/</span> 04</p><h1>流动的字符<span>Living ASCII</span></h1></div>
+      <p class="intro">一张静止的图，一阵经过的风。<br>观察纹理如何变成会转向的字符。</p>
+    </header>
+
+    <div class="workspace">
+      <section class="viewer" aria-label="效果预览">
+        <div class="viewer-bar"><span id="scene-label">01 / 原版草地</span><span class="live-indicator" id="play-state">准备中</span></div>
+        <div class="stage" id="stage" aria-busy="true">
+          <img id="original" src="./assets/grass.png" alt="当前素材原图" draggable="false">
+          <canvas id="canvas" role="img" aria-label="随局部纹理方向摆动的 ASCII 字符画" hidden></canvas>
+          <div class="loading" id="loading" role="status">正在读取纹理…</div>
+        </div>
+        <div class="viewer-bottom"><span id="render-info">本地素材 · 实时渲染</span><span>5 × 7 <span class="muted">GLYPH</span></span></div>
+      </section>
+
+      <aside class="controls" aria-label="实验控制">
+        <section class="control-section">
+          <div class="section-heading"><h2>观察素材</h2><span>01 — 03</span></div>
+          <div class="samples" role="group" aria-label="选择素材">
+            <button class="sample" type="button" data-sample="grass" aria-pressed="true"><img src="./assets/grass.png" alt=""><span><strong>原版草地</strong><small>官方样例 / 校准效果</small></span><span class="sample-arrow" aria-hidden="true">↗</span></button>
+            <button class="sample" type="button" data-sample="water" aria-pressed="false"><img src="./assets/water.png" alt=""><span><strong>夜海水面</strong><small>小船开屏 / 纹理试验</small></span><span class="sample-arrow" aria-hidden="true">↗</span></button>
+            <button class="sample" type="button" data-sample="ruins" aria-pressed="false"><img src="./assets/ruins.png" alt=""><span><strong>海底遗址</strong><small>参考图片 / 轮廓对照</small></span><span class="sample-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading"><h2>显示方式</h2><span>M</span></div>
+          <div class="modes" role="group" aria-label="显示方式">
+            <button type="button" data-mode="image" aria-pressed="false">原图</button>
+            <button type="button" data-mode="flow" aria-pressed="false">线条</button>
+            <button type="button" data-mode="ascii" aria-pressed="true">ASCII</button>
+          </div>
+          <div class="slider-label"><label for="amplitude">摆动幅度</label><output for="amplitude" id="amplitude-value">1.00</output></div>
+          <input id="amplitude" type="range" min="0" max="1.5" step="0.05" value="1" aria-describedby="amplitude-note">
+          <p class="small-note" id="amplitude-note">幅度控制弯曲，暂停可冻结光照与运动。</p>
+          <button class="pause" id="pause" type="button" aria-pressed="false" disabled><span id="pause-label">暂停画面</span><span class="key">SPACE</span></button>
+        </section>
+
+        <section class="observation" aria-label="素材观察建议"><span class="eyebrow">FIELD NOTE</span><p id="sample-note">草叶的方向与字符一致。先观察这一组，确认原项目的摆动和光照表现。</p></section>
+        <div class="upload-wrap"><button class="upload" id="upload" type="button">＋ 试试自己的图片</button><input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden><p class="small-note">PNG / JPG / WebP · 仅在本机浏览器处理</p><p id="upload-status" role="status"></p></div>
+      </aside>
+    </div>
+
+    <footer class="footer"><span>CODEX升级2 <span class="divider">/</span> 独立材质实验</span><a href="https://github.com/yusen-dev/living-ascii" target="_blank" rel="noopener noreferrer">yusen-dev / living-ascii <span aria-hidden="true">↗</span></a></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
