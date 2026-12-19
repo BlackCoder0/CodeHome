@@ -12,8 +12,9 @@
       setTimeout(() => document.documentElement.classList.remove('opening-pending'), 3200);
     }
   </script>
-  <link rel="stylesheet" href="continuous.css">
+  <link rel="stylesheet" href="continuous.css?v=2">
   <link rel="stylesheet" href="stroll.css">
+  <link rel="stylesheet" href="redesign-composite.css">
   <script type="importmap">{"imports":{"three":"../pixel-assets/three/three.module.min.js"}}</script>
   <script src="../pixel-assets/content.js" defer></script>
   <script src="data.js" defer></script>
@@ -23,8 +24,8 @@
   <script src="references/wake-geometry.js" defer></script>
   <script src="references/ocean-renderer.js" defer></script>
   <script src="references/gsap.min.js" defer></script>
-  <script src="continuous.js" defer></script>
-  <script src="stroll.js" type="module"></script>
+  <script src="continuous.js?v=3" defer></script>
+  <script src="stroll.js?v=2" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">跳到正文</a>
@@ -73,147 +74,11 @@
         <figure class="signature"><figcaption>CodeRains <span aria-hidden="true">▪</span></figcaption><div class="signature-pad"><img src="../../public/assets/logo/白画透明.png" alt="晓雨的手绘标记"><canvas id="signature-ink" aria-hidden="true"></canvas></div></figure>
       </div>
     </section>
-    <section class="project-room" id="projects" aria-labelledby="projects-title">
-      <div class="wrap project-room-heading"><header class="chapter-head"><h2 id="projects-title">做过的项目</h2></header></div>
-      <div class="computer-scene">
-        <div class="computer-wall" aria-hidden="true"></div>
-        <div class="studio-details" aria-hidden="true">
-          <span class="wall-note wall-note-one"></span><span class="wall-note wall-note-two"></span>
-          <span class="desk-plant"></span><span class="desk-stack"></span><span class="desk-cup"></span>
-        </div>
-        <div class="computer-machine">
-          <div class="computer-display">
-            <div class="crt-screen" aria-label="项目桌面">
-              <div class="desktop-workspace" id="desktop-workspace">
-                <div class="desktop-wallpaper" aria-hidden="true"></div>
-                <nav class="desktop-shortcuts" id="projects-list" aria-label="桌面快捷方式"></nav>
-                <section class="project-window" id="project-window" data-desktop-window="projects" aria-label="项目详情" aria-live="polite">
-                  <header class="project-window-titlebar" data-window-titlebar>
-                    <span class="window-app-mark" aria-hidden="true">▤</span><strong id="desktop-title">项目</strong>
-                    <div class="project-window-controls">
-                      <button type="button" data-window-minimize="projects" aria-label="最小化项目窗口">_</button>
-                      <button type="button" data-window-maximize="projects" aria-label="最大化项目窗口" aria-pressed="false">□</button>
-                      <button type="button" data-window-close="projects" aria-label="关闭项目窗口">×</button>
-                    </div>
-                  </header>
-                  <div class="explorer-toolbar" aria-label="文件资源管理器">
-                    <button type="button" aria-label="返回" disabled>‹</button>
-                    <button type="button" aria-label="前进" disabled>›</button>
-                    <button type="button" aria-label="向上一级" disabled>↑</button>
-                    <div class="explorer-address"><span>此电脑</span><b aria-hidden="true">›</b><span>项目</span><b aria-hidden="true">›</b><span id="explorer-current-folder">项目</span></div>
-                    <label class="explorer-search"><span class="sr-only">搜索项目</span><input type="search" placeholder="搜索项目"></label>
-                  </div>
-                  <div class="project-window-content">
-                    <nav class="explorer-sidebar" aria-label="资源管理器导航">
-                      <span>主页</span><span>快速访问</span><span>桌面</span><span>文档</span><span>图片</span>
-                      <span>此电脑</span><span class="explorer-current">项目</span>
-                    </nav>
-                    <div class="project-explorer-main">
-                      <nav class="project-file-list" id="project-file-list" aria-label="项目文件夹" role="list"></nav>
-                      <section class="project-preview-pane" aria-label="项目预览">
-                        <div class="project-preview-heading"><span>预览</span><span id="project-preview-file">README.md</span></div>
-                        <div class="project-window-body" id="project-detail"></div>
-                      </section>
-                    </div>
-                  </div>
-                  <footer class="project-window-footer" aria-label="项目浏览">
-                    <span class="project-position" aria-live="polite"></span>
-                    <span>选择文件夹查看项目说明</span>
-                  </footer>
-                </section>
-                <section class="project-window terminal-window" id="terminal-window" data-desktop-window="terminal" aria-label="雨天工作室终端" hidden>
-                  <header class="project-window-titlebar" data-window-titlebar>
-                    <span class="window-app-mark terminal-app-mark" aria-hidden="true">&gt;_</span><strong>终端</strong>
-                    <div class="project-window-controls">
-                      <button type="button" data-window-minimize="terminal" aria-label="最小化终端窗口">_</button>
-                      <button type="button" data-window-maximize="terminal" aria-label="最大化终端窗口" aria-pressed="false">□</button>
-                      <button type="button" data-window-close="terminal" aria-label="关闭终端窗口">×</button>
-                    </div>
-                  </header>
-                  <div class="project-window-body terminal-body">
-                    <pre id="terminal-output" role="status">输入 help 查看项目目录的快捷命令。</pre>
-                    <form id="terminal-form" class="terminal-form">
-                      <label for="terminal-command">晓雨 ~ $</label>
-                      <input id="terminal-command" name="command" autocomplete="off" spellcheck="false" aria-label="终端命令">
-                      <button type="submit">运行</button>
-                    </form>
-                  </div>
-                </section>
-              </div>
-              <div class="desktop-taskbar">
-                <div class="taskbar-start-apps">
-                  <button type="button" class="taskbar-start" aria-label="开始" aria-expanded="false" aria-controls="start-menu">⊞</button>
-                  <button type="button" class="taskbar-search" aria-controls="project-window">搜索</button>
-                  <button type="button" class="taskbar-app" data-window-restore="projects" aria-controls="project-window" aria-pressed="true">项目</button>
-                  <button type="button" class="taskbar-app" data-window-restore="terminal" aria-controls="terminal-window" aria-pressed="false">终端</button>
-                </div>
-                <span class="desktop-status"><b aria-hidden="true"></b><span class="monitor-live" aria-live="polite"></span><time class="desktop-clock" aria-label="本地时间"></time></span>
-              </div>
-              <section class="start-menu" id="start-menu" aria-label="开始菜单" hidden>
-                <header><strong>已固定</strong><span>全部应用　›</span></header>
-                <div class="start-menu-apps">
-                  <button type="button" data-start-window="projects"><span aria-hidden="true">▣</span>项目</button>
-                  <button type="button" data-start-window="terminal"><span aria-hidden="true">&gt;_</span>终端</button>
-                </div>
-                <footer><span>晓雨</span><span>个人电脑</span></footer>
-              </section>
-            </div>
-          </div>
-          <div class="computer-stand" aria-hidden="true"></div>
-          <div class="computer-caption"><span>项目桌面</span><span>7 个作品</span></div>
-        </div>
-        <p class="computer-note">在桌面打开项目文件夹，使用资源管理器浏览说明与作品。</p>
-      </div>
+    <section class="redesign-composite" id="projects" aria-label="电脑桌面和文章书房">
+      <span class="redesign-article-anchor" id="articles" aria-hidden="true"></span>
+      <iframe class="redesign-frame" id="redesign-frame" title="改版实验页面的电脑与文章区" src="../decision-sample/index.html?embed=1&amp;v=8" loading="eager"></iframe>
     </section>
     <div class="notebook">
-      <section class="chapter reading" id="articles" aria-labelledby="articles-title">
-        <header class="chapter-head"><h2 id="articles-title">文章</h2></header>
-        <div class="reading-room" id="reading-room" data-book="closed">
-          <canvas class="reading-light-spill" id="reading-light-spill" aria-hidden="true"></canvas>
-          <div class="reading-lamp" id="reading-lamp" aria-label="阅读台灯">
-            <div id="reading-lamp-scene"></div>
-            <div class="lamp-fallback"><strong>阅读灯</strong><p>台灯正在启动。选择一本文章，灯光会落到书页上。</p></div>
-            <p class="page-light-note">拖动灯罩调整光线，点按灯体切换；光域覆盖整片阅读区。</p>
-          </div>
-          <aside class="bookcase" aria-label="文章书柜">
-            <div class="bookcase-heading"><span>书柜</span><span id="book-count"></span></div>
-            <div id="articles-list" class="bookcase-shelves" role="list"></div>
-            <p class="bookcase-note">选一本，抽出来读。</p>
-          </aside>
-          <div class="reading-table">
-            <div class="book-cover" id="book-cover" aria-hidden="true">
-              <span class="cover-rule"></span><span class="cover-author">CODERAINS · 文集</span>
-              <strong id="book-cover-title">从书柜里选一本</strong><span class="cover-date" id="book-cover-date">文章会在灯下展开</span>
-              <span class="cover-imprint">晓雨的个人书架</span>
-            </div>
-            <div class="book-spread" id="book-spread" aria-label="打开的文章">
-              <aside class="book-page book-page-notes" aria-label="阅读札记">
-                <div class="page-running-head"><span>读到这里</span><span>雨天手记</span></div>
-                <section class="article-note">
-                  <p class="note-kicker">本篇摘记</p>
-                  <p class="article-current-excerpt" id="article-current-excerpt">抽出一本文章后，这里会显示简介和预计阅读时间。</p>
-                </section>
-                <div class="reading-progress-heading"><span>阅读进度</span><span id="article-progress-text">0%</span></div>
-                <label class="reading-progress-track"><span class="sr-only">阅读进度</span><progress id="article-progress" max="100" value="0">0%</progress></label>
-                <dl class="article-reading-stats"><div><dt>正文</dt><dd id="article-word-count">—</dd></div><div><dt>预计阅读</dt><dd id="article-reading-time">—</dd></div></dl>
-                <span class="lamp-live-copy sr-only"></span>
-              </aside>
-              <article class="book-page book-page-text" aria-label="文章正文">
-                <header class="page-running-head"><time id="book-publish-date"></time><button type="button" class="book-close" data-close-book>合上</button></header>
-                <h3 id="book-title">选一本文章</h3>
-                <div class="book-page-body" id="article-reader-content" tabindex="0" aria-live="polite" aria-label="文章当前页">
-                  <p class="book-empty">书页将在抽出后展开。</p>
-                </div>
-                <nav class="book-page-turner" aria-label="文章翻页">
-                  <button type="button" id="article-page-previous" disabled>← 上一页</button>
-                  <output id="article-page-count" aria-live="polite">抽出文章后显示页码</output>
-                  <button type="button" id="article-page-next" disabled>下一页 →</button>
-                </nav>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
       <section class="wrap chapter watching" id="anime" aria-labelledby="anime-title">
         <header class="chapter-head"><h2 id="anime-title">追番记录</h2></header>
         <div id="anime-list"></div>
@@ -247,5 +112,88 @@
     </div>
   </main>
   <noscript><p class="wrap">请启用 JavaScript 查看项目、文章及立绘。<a href="https://www.coderains.cn/">访问现站</a></p></noscript>
+  <script>
+    // One shared scroll area. The original nav uses #articles for both routing and progress.
+    const scene = document.getElementById('redesign-frame');
+    const articleAnchor = document.getElementById('articles');
+    const mast = document.querySelector('.masthead');
+    function syncLayout() {
+      const doc = scene.contentDocument;
+      const main = doc.querySelector('main');
+      if (!main) return;
+      const routeTarget = location.hash === '#articles'
+        ? articleAnchor
+        : location.hash.startsWith('#article-') ? doc.getElementById('article-zone') : null;
+      const routeTargetTop = routeTarget === articleAnchor
+        ? articleAnchor.getBoundingClientRect().top
+        : routeTarget ? scene.getBoundingClientRect().top + routeTarget.getBoundingClientRect().top : null;
+      const nextHeight = Math.ceil(main.getBoundingClientRect().height);
+      const delta = nextHeight - Math.ceil(scene.getBoundingClientRect().height);
+      const frameBottom = scene.getBoundingClientRect().bottom;
+      if (Math.abs(delta) >= 2) {
+        scene.style.height = nextHeight + 'px';
+        if (!routeTarget && frameBottom <= mast.offsetHeight) window.scrollBy({ top: delta, behavior: 'instant' });
+      }
+      articleAnchor.style.top = doc.getElementById('article-zone').offsetTop + 'px';
+      if (routeTarget && routeTargetTop !== null) {
+        const nextTargetTop = routeTarget === articleAnchor
+          ? articleAnchor.getBoundingClientRect().top
+          : scene.getBoundingClientRect().top + routeTarget.getBoundingClientRect().top;
+        const targetShift = nextTargetTop - routeTargetTop;
+        if (Math.abs(targetShift) >= 2) window.scrollBy({ top: targetShift, behavior: 'instant' });
+      }
+    }
+    function scrollSceneTo(target, instant = false) {
+      const top = scrollY + scene.getBoundingClientRect().top + target.getBoundingClientRect().top
+        - mast.offsetHeight - 12;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top, behavior: instant || reduced ? 'instant' : 'smooth' });
+    }
+    let articleRouteAttempt = 0;
+    function openLinkedArticle(restart = true) {
+      if (!location.hash.startsWith('#article-')) return;
+      if (restart) articleRouteAttempt = 0;
+      const child = scene.contentWindow;
+      if (child.location.hash !== location.hash) child.history.replaceState(null, '', location.hash);
+      const middle = scene.contentDocument;
+      const lamp = middle?.getElementById('lamp-study-frame');
+      const inner = lamp?.contentDocument;
+      const surface = inner?.querySelector('.surface');
+      if (!surface) {
+        if (articleRouteAttempt++ < 100) window.setTimeout(() => openLinkedArticle(false), 100);
+        return;
+      }
+      const id = decodeURIComponent(location.hash.slice('#article-'.length));
+      const article = pixelContent.articles.find(item => item.id === id);
+      const book = article && [...inner.querySelectorAll('.shelf-book')]
+        .find(item => item.getAttribute('aria-label') === '翻开《' + article.title + '》');
+      if (!book) return;
+      if (book.getAttribute('aria-pressed') !== 'true') book.click();
+    }
+    scene.addEventListener('load', () => {
+      syncLayout();
+      const doc = scene.contentDocument;
+      new ResizeObserver(syncLayout).observe(doc.querySelector('main'));
+      childRouteHash();
+      scene.contentWindow.addEventListener('hashchange', childRouteHash);
+      function childRouteHash() {
+        const hash = scene.contentWindow.location.hash;
+        if (hash.startsWith('#article-') && hash !== location.hash) history.replaceState(null, '', hash);
+      }
+      window.addEventListener('message', event => {
+        if (event.origin === location.origin && event.source === scene.contentWindow &&
+          event.data?.type === 'coderains-article-route' && /^#article-[\w-]+$/.test(event.data.hash)) {
+          history.replaceState(null, '', event.data.hash);
+        }
+      });
+      if (location.hash === '#articles') articleAnchor.scrollIntoView({ behavior: 'instant' });
+      if (location.hash.startsWith('#article-')) {
+        const articleSection = doc.getElementById('article-zone');
+        if (articleSection) scrollSceneTo(articleSection, true);
+      }
+      openLinkedArticle();
+    });
+    window.addEventListener('hashchange', () => openLinkedArticle());
+  </script>
 </body>
 </html>

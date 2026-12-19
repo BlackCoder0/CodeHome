@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="m-1 1 2-2m-1 6 5-5m-1 6 2-2" stroke="#000000" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <symbol id="pencil-pot" viewBox="0 0 180 210" stroke="#000000" stroke-width="2.4">
+    <path d="m29 130-7-91 3-12 6 9 7 93zm25-3 1-108 4-15 5 14 4 111zm26 0 17-89 8-14-1 19-17 88zm-54 1 19-78 5-6-1 12-16 73z" fill="#fff"/>
+    <path d="m23 42 15-8m17 8 13-7m5 28 25-12m-75 19 15-12" fill="none" stroke-width="1.2"/>
+    <path d="M22 129q28 12 68-1l6 47q-39 20-78 0z" fill="#fff"/>
+    <ellipse cx="59" cy="130" rx="38" ry="10" fill="#fff"/>
+    <path d="M22 132q35 14 72-1m-69 31q33 13 67-1m-67 8q35 14 68-1" fill="none" stroke-width="1.5"/>
+    <path d="m39 174 2 15m37-15-2 15M30 188q30 11 58-1l4 10q-37 14-65 0z" fill="#000"/>
+  </symbol>
+  <symbol id="fan" viewBox="0 0 180 180" stroke="#000000" stroke-width="2.6">
+    <path d="M80 113v30m19-31 3 30m-27 4q18 6 33 0l7 22q-24 12-49 0z" fill="#fff"/>
+    <path d="M40 151q41-15 96 0l12 12q-56 18-118 0z" fill="#fff"/>
+    <circle cx="90" cy="67" r="54" fill="#fff"/>
+    <circle cx="90" cy="67" r="46" fill="none" stroke-width="1.5"/>
+    <circle cx="90" cy="67" r="34" fill="none" stroke-width="1.4"/>
+    <circle cx="90" cy="67" r="11" fill="#000"/>
+    <path d="M90 56q-28-38-31-7-3 20 27 20m13-2q43-17 19-32-17-10-34 24m-2 18q-12 44 14 29 18-11 9-40M81 70Q37 65 47 91q7 18 43-9" fill="#000"/>
+    <circle cx="90" cy="67" r="4" fill="#fff" stroke="none"/>
+    <path d="M48 44 132 90M45 75l91-16m-71 55L94 13M60 110l67-82" fill="none" stroke-width="1.1"/>
+  </symbol>
+  <symbol id="pendant" viewBox="0 0 154 126" stroke="#000000" stroke-width="2.4">
+    <path d="M74 1h6v22h-6zM68 20h18v13H68z" fill="white"/><path d="m69 23 14 2m-14 1 14 2m-14 1 14 2" stroke-width="1.2"/>
+    <path d="M65 34q12-6 24 0l3 13q20 13 27 33l19 11 3 5q-60 28-128 0l3-5 19-11q7-21 27-33z" fill="#000000" stroke="white"/>
+    <path d="M25 92q50-19 104 0M37 78q10-20 25-27m-8 20 11-18m2-13q11-4 19 0" stroke="white" stroke-width="1.7"/>
+    <ellipse cx="77" cy="96" rx="63" ry="12" fill="white"/><ellipse cx="77" cy="95" rx="54" ry="7" fill="url(#hatch)"/>
+    <path d="M66 94q10-4 22 0 0 18-11 19T66 94z" fill="white"/>
+  </symbol>
+</svg>

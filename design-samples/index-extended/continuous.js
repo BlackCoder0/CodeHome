@@ -7,15 +7,19 @@
   const get = id => document.getElementById(id);
   const urlFor = path => publicRoot + path.replace(/^(\.\/|\/)/, '');
   const projectMark = '<svg viewBox="0 0 36 30" aria-hidden="true"><path d="M3 6.5h11l3 3h16v16H3z"/><path d="M3 10h30"/></svg>';
-  get('projects-list').innerHTML = indexData.projects.map(project => `
-    <button class="desktop-icon" type="button" id="project-${html(project.id)}" data-project-select="${html(project.id)}" aria-pressed="false">
-      <span class="desktop-icon-art">${projectMark}</span><span class="desktop-icon-title">${html(project.title)}</span>
-    </button>`).join('');
+  const projectList = get('projects-list');
+  if (projectList) {
+    projectList.innerHTML = indexData.projects.map(project => `
+      <button class="desktop-icon" type="button" id="project-${html(project.id)}" data-project-select="${html(project.id)}" aria-pressed="false">
+        <span class="desktop-icon-art">${projectMark}</span><span class="desktop-icon-title">${html(project.title)}</span>
+      </button>`).join('');
+  }
 
   const articles = [...pixelContent.articles].sort((a, b) => b.publishDate.localeCompare(a.publishDate));
   const shelfRows = [];
   for (let index = 0; index < articles.length; index += 5) shelfRows.push(articles.slice(index, index + 5));
-  get('articles-list').innerHTML = shelfRows.map((row, rowIndex) => `
+  const articleList = get('articles-list');
+  if (articleList) articleList.innerHTML = shelfRows.map((row, rowIndex) => `
     <div class="book-shelf-row" role="group" aria-label="第 ${rowIndex + 1} 层">
       ${row.map((entry, index) => `<button class="book-spine spine-${(rowIndex * 5 + index) % 7}" type="button" role="listitem"
         id="article-${html(entry.id)}" data-article-select="${html(entry.id)}" aria-pressed="false"
@@ -24,7 +28,8 @@
       </button>`).join('')}
       <span class="shelf-board" aria-hidden="true"></span>
     </div>`).join('');
-  get('book-count').textContent = `${articles.length} 本`;
+  const bookCount = get('book-count');
+  if (bookCount) bookCount.textContent = `${articles.length} 本`;
 
   get('anime-list').innerHTML = `<div class="watch-seasons">${Object.entries(indexData.anime).map(([season, entries]) =>
     `<section><h3>${html(season)}</h3><ul>${entries.map(entry =>

@@ -4,39 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>CodeRains · 两区外观拍板样板</title>
+  <title>晓雨的像素书房 · CodeRains</title>
   <link rel="stylesheet" href="sample.css">
+  <link rel="stylesheet" href="visual-refinement.css">
+  <link rel="stylesheet" href="composition.css?v=8">
 </head>
-<body>
+<body data-project-view="wide" data-embedded="true">
   <header class="sample-header">
-    <a class="brand" href="#project-zone"><span class="brand-mark" aria-hidden="true">▦</span> CODERAINS / 视觉拍板样板</a>
-    <p>项目区 + 文章区 · 黑白像素语言</p>
+    <a class="brand" href="#project-zone"><span class="brand-mark" aria-hidden="true">▦</span> CODERAINS / 晓雨的个人站</a>
+    <p>项目、文章与日常记录 · 黑白像素书房</p>
   </header>
 
   <main>
     <section class="decision-intro" aria-labelledby="page-title">
-      <div><p class="kicker">VISUAL STUDY / 02 AREAS</p><h1 id="page-title">把真实物件，<br><em>放进一张像素纸上。</em></h1></div>
-      <p class="intro-note">这是一次两区的交互样板。显示器里是可操作的 Windows 桌面，灯下的书会从书架抽出，成为能逐页读完的文章。</p>
+      <div><p class="kicker">CODERAINS / PERSONAL DESK</p><h1 id="page-title">来我的像素书房，<br><em>看看项目与文章。</em></h1></div>
+      <p class="intro-note">项目文件夹、文章书架和书房里的其他区域，都从这里开始浏览。电脑桌面可以直接操作，书架里的书可以抽出翻阅。</p>
     </section>
 
     <section class="sample-section project-zone" id="project-zone" aria-labelledby="project-title">
       <div class="section-rail">
         <p class="kicker">01 / PROJECTS</p><h2 id="project-title">做过的项目</h2>
-        <p>桌面上的项目只是普通文件夹。电脑外壳承担空间感，窗口承担浏览。</p><span class="section-rule" aria-hidden="true"></span>
-        <p class="microcopy">实体 CRT · Windows desktop · file explorer</p>
+        <p>一台放在书桌上的电脑，收着项目文件和几种小应用。</p><span class="section-rule" aria-hidden="true"></span>
+        <p class="microcopy">V1 电脑 · V4b 书桌与便签墙</p>
       </div>
       <div class="room">
         <div class="room-backwall" aria-hidden="true">
-          <div class="room-window"><span></span><span></span><span></span><i class="window-sill"></i></div>
-          <div class="wall-cabinet"><i></i><i></i><i></i><span></span></div>
-          <div class="desk-notice"><b>本周</b><i></i><i></i><i></i><span>MON　 TUE　 WED</span></div>
-          <div class="wall-outlet"><i></i><i></i></div>
+          <div class="wall-notes">
+            <article class="wall-paper note-pinned">
+              <span>MON / 待办</span><b>上线前再检查一遍</b>
+              <i></i><i></i><small>接口 · 样式 · 早点睡</small>
+            </article>
+            <article class="wall-paper note-doodle">
+              <svg viewBox="0 0 90 58"><path d="M8 45q15-25 31-10l12-19q7-10 11 2l18 27m-60 0h42M13 16h18m-8-7v18M66 10v10m-5-5h10"/></svg>
+              <small>想到什么先画下来</small>
+            </article>
+            <article class="wall-paper note-quote"><b>先做出来，<br>再变得更好。</b><small>一张旧便签</small></article>
+            <article class="wall-paper note-reminder"><span>[ ] 猫粮　[x] 洗衣</span><i></i><small>还有几件小事</small></article>
+          </div>
+          <figure class="wall-photo">
+            <svg viewBox="0 0 180 170">
+              <path d="M18 14h144v140H18z" fill="#fff" stroke="#000" stroke-width="3"/>
+              <path d="M28 24h124v114H28z" fill="#000"/>
+              <path d="M36 115 66 88l17 11 28-36 34 52v23H36z" fill="#fff"/>
+              <path d="M36 115 66 88l17 11 28-36 34 52" fill="none" stroke="#000" stroke-width="2"/>
+              <circle cx="121" cy="49" r="15" fill="#fff"/>
+              <path d="m35 116 33-8 21 7 22-6 33 7v21H35z" fill="#000"/>
+              <path d="M58 24v114m51-114v114" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <figcaption>窗外的傍晚　／　冲洗于 06.18</figcaption>
+          </figure>
+          <span class="wall-pin pin-note"></span><span class="wall-pin pin-photo"></span>
         </div>
         <div class="room-desk" aria-hidden="true">
           <div class="desk-top"><span class="desk-top-highlight"></span></div>
           <div class="desk-front"><span class="desk-drawer"><i></i><i></i></span><span class="desk-knee"></span></div>
           <span class="desk-leg desk-leg-left"></span><span class="desk-leg desk-leg-right"></span>
           <div class="paper-stack"><i></i><i></i><i></i><span>NOTES / 06—25</span></div>
+          <svg class="desk-pencil-pot" viewBox="0 0 180 210" aria-hidden="true"><use href="assets/studio.svg#pencil-pot"/></svg>
+          <svg class="desk-fan" viewBox="0 0 180 180" aria-hidden="true"><use href="assets/studio.svg#fan"/></svg>
           <div class="desk-cup"><i></i></div>
           <div class="desk-lamp-base"><span></span></div>
         </div>
@@ -77,20 +102,27 @@
               </div>
               <div class="desktop-icons" aria-label="桌面快捷方式">
                 <button class="desktop-icon" type="button"><span class="pixel-icon recycle" aria-hidden="true"></span><b>回收站</b></button>
-                <button class="desktop-icon" type="button" data-folder="projects"><span class="pixel-icon computer-icon" aria-hidden="true"></span><b>我的电脑</b></button>
                 <button class="desktop-icon" type="button" data-folder="projects"><span class="pixel-icon folder-icon" aria-hidden="true"></span><b>项目作品</b></button>
                 <button class="desktop-icon" type="button" data-folder="notes"><span class="pixel-icon text-icon" aria-hidden="true"></span><b>文章存档</b></button>
+                <button class="desktop-icon app-icon" type="button" data-app="paint"><span class="app-glyph">▧</span><b>画图</b></button>
+                <button class="desktop-icon app-icon" type="button" data-app="minesweeper"><span class="app-glyph">✹</span><b>扫雷</b></button>
+                <button class="desktop-icon app-icon" type="button" data-app="notepad"><span class="app-glyph">▤</span><b>记事本</b></button>
+                <button class="desktop-icon app-icon" type="button" data-app="calculator"><span class="app-glyph">＋</span><b>计算器</b></button>
               </div>
               <div class="explorer-window" id="explorer-window" hidden>
                 <header class="explorer-titlebar"><span class="window-icon" aria-hidden="true">▤</span><strong id="window-title">项目</strong><div class="window-actions" aria-label="窗口控制"><button type="button" aria-label="最小化">_</button><button type="button" aria-label="最大化">□</button><button type="button" aria-label="关闭">×</button></div></header>
                 <div class="explorer-menu"><span>文件</span><span>编辑</span><span>查看</span><span>收藏</span><span>工具</span><span>帮助</span></div>
-                <div class="explorer-toolbar"><button type="button" id="toolbar-back" aria-label="返回桌面">‹</button><button type="button" id="toolbar-forward" aria-label="重新打开资源管理器">›</button><button type="button" id="toolbar-up" aria-label="打开我的电脑">↑</button><div class="address-field"><span>此电脑</span><i>›</i><strong id="address-folder">项目</strong></div><button class="view-button" id="view-button" type="button" aria-label="切换视图">▦</button></div>
-                <div class="explorer-body"><aside class="explorer-sidebar"><strong>系统任务</strong><button type="button" data-open-folder="about">查看个人简介</button><strong>其他位置</strong><button type="button" data-open-folder="projects">我的电脑</button><button type="button" data-open-folder="notes">我的文档</button><strong>详细信息</strong><div class="preview-card" id="project-preview">单击一项查看说明</div></aside><div class="file-pane"><div class="file-pane-head"><span id="pane-title">项目文件夹</span><span id="file-count">0 个对象</span></div><div class="file-table" role="listbox" aria-label="文件列表" id="file-grid"></div></div></div>
+                <div class="explorer-toolbar"><div class="navigation-controls"><button type="button" id="toolbar-back" aria-label="返回上一位置" title="返回上一位置">‹</button><button type="button" id="toolbar-forward" aria-label="前进到下一位置" title="前进到下一位置">›</button><button type="button" id="toolbar-up" aria-label="返回上级目录" title="返回上级目录">↑</button></div><div class="address-field" aria-label="地址栏"><span class="address-icon" aria-hidden="true">▧</span><button class="breadcrumb-root" id="address-root" type="button" data-folder="projects">此电脑</button><span class="breadcrumb-separator" aria-hidden="true">›</span><strong id="address-folder">项目作品</strong><span class="address-tail" aria-hidden="true">⌄</span></div><input id="explorer-search" class="explorer-search" type="search" aria-label="搜索当前目录" placeholder="搜索 项目作品"><button class="view-button" id="view-button" type="button" aria-label="切换视图" title="切换视图">▦</button></div>
+                <div class="preview-choices" aria-label="项目预览"><strong>项目预览</strong><span>单击查看详情 · 双击打开完整内容</span></div>
+                <section class="project-detail-view" id="project-detail-view" hidden><div class="project-detail-heading"><button type="button" id="project-detail-back">← 返回项目列表</button><span>项目详情</span></div><div class="project-detail-content" id="project-detail-content"></div></section>
+                <section class="project-detail-view article-detail-view" id="article-detail-view" hidden><div class="project-detail-heading"><button type="button" id="article-detail-back">← 返回文章列表</button><span>文章阅读</span></div><div class="article-detail-content" id="article-detail-content"></div><div class="article-detail-pagination"><button type="button" id="article-detail-prev">← 上一页</button><span id="article-detail-page">1 / 1</span><button type="button" id="article-detail-next">下一页 →</button></div></section>
+                <div class="explorer-body"><aside class="explorer-sidebar"><strong>系统任务</strong><button type="button" data-open-folder="about">查看个人简介</button><strong>其他位置</strong><button type="button" data-open-folder="notes">我的文档</button><strong>详细信息</strong><div class="preview-card" id="project-preview">单击一项查看说明</div></aside><div class="file-pane"><div class="file-pane-head"><span id="pane-title">项目文件夹</span><span id="file-count">0 个对象</span></div><div class="file-table" role="listbox" aria-label="文件列表" id="file-grid"></div></div></div>
                 <footer class="explorer-status"><span id="selection-status">选择一个项目查看详细信息</span><span>本地磁盘</span></footer>
               </div>
-              <div class="start-menu" id="start-menu" hidden><div class="start-head"><span class="start-badge" aria-hidden="true">CR</span><span class="start-user">晓雨 · 本地账户</span></div><button type="button" data-start-folder="projects"><span class="menu-glyph" aria-hidden="true">▣</span>我的电脑</button><button type="button" data-start-folder="notes"><span class="menu-glyph" aria-hidden="true">▤</span>我的文档</button><button type="button" data-start-folder="about"><span class="menu-glyph" aria-hidden="true">▧</span>关于这台电脑</button><div class="start-foot"><span>注销</span><span>关闭计算机</span></div></div>
+              <div class="start-menu" id="start-menu" hidden><div class="start-head"><span class="start-badge" aria-hidden="true">CR</span><span class="start-user">晓雨 · 本地账户</span></div><button type="button" data-start-folder="projects"><span class="menu-glyph" aria-hidden="true">▰</span>项目作品</button><button type="button" data-start-folder="notes"><span class="menu-glyph" aria-hidden="true">▤</span>我的文档</button><button type="button" data-start-folder="about"><span class="menu-glyph" aria-hidden="true">▧</span>关于这台电脑</button>
+                  <button type="button" data-app="paint"><span class="menu-glyph">▧</span>画图</button><button type="button" data-app="minesweeper"><span class="menu-glyph">✹</span>扫雷</button><button type="button" data-app="notepad"><span class="menu-glyph">▤</span>记事本</button><button type="button" data-app="calculator"><span class="menu-glyph">＋</span>计算器</button><div class="start-foot"><span>注销</span><span>关闭计算机</span></div></div>
               <aside class="monitor-osd" id="monitor-osd" hidden aria-live="polite"><b>屏幕菜单</b><span>项目 <i id="osd-project">01 / 06</i></span><span>画面 <i>黑白 / 点阵</i></span><small>− + 选择　 SELECT 确认</small></aside>
-              <footer class="taskbar"><button class="start-button" id="start-button" type="button"><span aria-hidden="true">▦</span> 开始</button><span class="quick-launch" aria-hidden="true"><i>▣</i><i>▤</i><i>⊞</i></span><button class="task-item" id="task-item" type="button" hidden><span aria-hidden="true">▤</span><span id="task-label">项目</span></button><span class="task-tray"><b aria-hidden="true">▧</b><b aria-hidden="true">⌁</b><time id="system-clock"></time></span></footer>
+         <footer class="taskbar"><button class="start-button" id="start-button" type="button"><span aria-hidden="true">▦</span> 开始</button><span class="quick-launch" aria-hidden="true"><i>▣</i><i>▤</i><i>⊞</i></span><div class="task-window-list" id="task-window-list" aria-label="已打开的窗口"><button class="task-item" id="task-item" type="button" hidden><span aria-hidden="true">▤</span><span id="task-label">项目</span></button></div><span class="task-tray"><b aria-hidden="true">▧</b><b aria-hidden="true">⌁</b><time id="system-clock"></time></span></footer>
             </div>
           </div>
           <img class="crt-shell" src="assets/monitor-line.webp" alt="" aria-hidden="true">
@@ -100,21 +132,20 @@
       </div>
     </section>
 
-    <section class="sample-section article-zone" id="article-zone" aria-labelledby="article-title">
-      <div class="section-rail"><p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2><p>灯光从阅读区上方落下来，书柜只是文章的入口。抽出一本，书页才成为内容。</p><span class="section-rule" aria-hidden="true"></span><p class="microcopy">hanging light · expandable shelf · readable page</p></div>
-      <div class="reading-room">
-        <div class="ceiling-point" aria-hidden="true"></div><div class="lamp-rig" aria-hidden="true"><span class="lamp-cable"></span><span class="lamp-cap"></span><span class="lamp-shade"></span><span class="lamp-neck"></span><span class="lamp-bulb"></span></div>
-        <div class="light-beam" aria-hidden="true"><span class="beam-stripe beam-stripe-a"></span><span class="beam-stripe beam-stripe-b"></span><span class="beam-stripe beam-stripe-c"></span></div>
-        <div class="bookshelf-wrap"><header class="shelf-header"><span>个人书架 / 文章存档</span><span><b id="article-count">06</b> 本</span></header><div class="bookshelf" id="bookshelf" aria-label="文章书柜"></div></div>
-        <article class="open-book" id="open-book" data-state="closed" aria-labelledby="open-book-title">
-          <div class="book-page book-page-left"><span class="page-kicker" id="book-edition">ARTICLE / 2025</span><h3 id="open-book-title">从书架选一篇文章</h3><p class="book-subtitle" id="open-book-subtitle">文章会在这里展开</p><div class="page-drawing" aria-hidden="true"><span class="phone-shape"></span><span class="crack crack-a"></span><span class="crack crack-b"></span><span class="crack crack-c"></span></div><p class="page-caption" id="page-caption">挑一本书开始读。</p><span class="page-number" id="page-number">—</span></div>
-          <div class="book-page book-page-right"><div class="book-running"><span>晓雨 / 阅读记录</span><span id="book-progress">选择一本书</span></div><div class="book-copy" id="book-copy" tabindex="0" aria-live="polite"><p>单击书架上的一本书，看看书脊怎样离开原位。</p></div><div class="book-footer"><button type="button" data-book-page="prev" disabled>← 上一页</button><span id="book-location" aria-live="polite">文章正文按照阅读版面分页</span><button type="button" data-book-page="next" disabled>下一页 →</button></div></div>
-        </article>
+    <section class="sample-section article-zone" id="article-zone" data-shelf-style="spines" data-book-layout="wide" aria-labelledby="article-title">
+      <div class="section-rail">
+        <p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2>
+        <p>文章沿书脊收纳，抽出后在宽阔书页上逐页阅读。拖动灯罩可让它摇晃，点击灯罩可开关暖光。</p>
+        <span class="section-rule" aria-hidden="true"></span><p class="microcopy">V31 WARM LIGHT · LARGE TYPE · FULL STORIES</p>
+      </div>
+      <div class="lamp-study-frame-wrap">
+        <iframe class="lamp-study-frame" id="lamp-study-frame" title="书脊长廊、可抽出的文章与暖光吊灯" src="lamp-study/index.html?study=iteration2&amp;v=33&amp;embed=1#warm" loading="eager"></iframe>
       </div>
     </section>
   </main>
-  <footer class="sample-footer"><span>两区交互样板 / 供设计评审</span><a href="#project-zone">回到项目区 ↑</a></footer>
+  <footer class="sample-footer"><span>CodeRains · 晓雨的个人网站</span><a href="#project-zone">回到项目区 ↑</a></footer>
   <script src="../pixel-assets/content.js"></script>
-  <script src="sample.js"></script>
+  <script src="sample.js?v=10"></script>
+  <script src="warm-light.js?v=4"></script>
 </body>
 </html>

@@ -135,7 +135,9 @@ function setupMonitor() {
   const list = document.getElementById('projects-list');
   let shortcuts;
   const desktop = document.getElementById('desktop-workspace');
+  if (!desktop) return;
   const computerScreen = desktop.closest('.crt-screen');
+  if (!computerScreen) return;
   const projectWindow = document.getElementById('project-window');
   const terminalWindow = document.querySelector('[data-desktop-window="terminal"]');
   const projectFileList = document.getElementById('project-file-list');
@@ -438,6 +440,7 @@ function setupBookshelf() {
   const list = document.getElementById('articles-list');
   const scene = document.getElementById('reading-lamp-scene');
   const room = document.getElementById('reading-room');
+  if (!list || !scene || !room) return;
   const cover = document.getElementById('book-cover');
   const coverTitle = document.getElementById('book-cover-title');
   const coverDate = document.getElementById('book-cover-date');
@@ -911,6 +914,6 @@ function setupSkyAndGlobe() {
 }
 
 setupArrival();
-setupMonitor();
-setupBookshelf();
+if (document.getElementById('desktop-workspace')) setupMonitor();
+if (document.getElementById('reading-room')) setupBookshelf();
 setupSkyAndGlobe();

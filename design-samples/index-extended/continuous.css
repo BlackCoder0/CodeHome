@@ -147,12 +147,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .orbit-track.is-moving > .planet { animation: orbit-level var(--period) linear var(--delay) infinite; }
 .orbit:not(.is-visible) .orbit-track, .orbit:not(.is-visible) .planet, .orbit:focus-within .orbit-track, .orbit:focus-within .planet, .orbit:has(.planet:hover) .orbit-track, .orbit:has(.planet:hover) .planet { animation-play-state: paused; }
 .orbit-track:focus-within, .orbit-track:hover { z-index: 2; }
-.planet { position: absolute; inset: 0 auto auto 50%; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1px solid #aaa; border-radius: 50%; background: #141414; color: white; text-decoration: none; transform: rotate(calc(0deg - var(--angle))); pointer-events: auto; }
-.planet:hover, .planet:focus-visible { border-color: white; background: #eee; color: #141414; }
+.planet { position: absolute; inset: 0 auto auto 50%; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; border-radius: 0; background: transparent; color: white; text-decoration: none; transform: rotate(calc(0deg - var(--angle))); pointer-events: auto; }
+.planet:hover, .planet:focus-visible { background: transparent; color: white; filter: drop-shadow(0 0 4px white); }
 .planet img { filter: grayscale(1) brightness(0) invert(1); }
-.planet:hover img, .planet:focus-visible img { filter: brightness(0); }
-.planet svg, .planet img { width: 18px; height: 18px; object-fit: contain; }
-.planet span { font: 11px/1 var(--pixel); }
+.planet:hover img, .planet:focus-visible img { filter: grayscale(1) brightness(0) invert(1) drop-shadow(0 0 4px white); }
+.planet svg, .planet img { width: 36px; height: 36px; object-fit: contain; }
+.planet span { font: 24px/1 var(--pixel); }
 @keyframes orbit-turn { to { transform: rotate(calc(var(--offset) + 360deg)); } from { transform: rotate(var(--offset)); } }
 @keyframes orbit-level { to { transform: rotate(calc(0deg - var(--offset) - 360deg)); } from { transform: rotate(calc(0deg - var(--offset))); } }
 .end-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; border-top: 1px solid var(--rule); padding-block: 30px; }
