@@ -103,7 +103,7 @@ body[data-embedded="true"] .lamp-study-frame-wrap {
 body[data-embedded="true"] .lamp-study-frame {
   display:block;
   width:100%;
-  height:1000px;
+  height:1500px;
   min-height:0;
   border:0;
   background:#000;
@@ -170,4 +170,8 @@ body[data-embedded="true"] .project-zone .crt-computer {
   body[data-embedded="true"] .project-zone .crt-computer {
     width: min(90%, 1100px);
   }
+}
+
+@media (max-width: 680px) {
+  body[data-embedded="true"] .lamp-study-frame { height: 2450px; }
 }

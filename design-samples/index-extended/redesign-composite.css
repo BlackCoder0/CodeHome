@@ -10,7 +10,7 @@
   display: block;
   width: 100%;
   min-height: 1200px;
-  height: 1600px;
+  height: 3000px;
   border: 0;
   background: #fff;
 }
@@ -24,5 +24,5 @@
   scroll-margin-top: 72px;
 }
 @media (max-width: 680px) {
-  .redesign-frame { min-height: 1400px; height: 1800px; }
+  .redesign-frame { min-height: 3900px; height: 3900px; }
 }
