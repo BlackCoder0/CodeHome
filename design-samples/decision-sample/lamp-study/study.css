@@ -48,7 +48,7 @@ body[data-embed="true"] nav{display:none}
 body[data-embed="true"] .stage{height:auto;min-height:0;aspect-ratio:1200 / 1060}
 body[data-embed="true"] .surface{width:1200px;height:1060px}
 body[data-embed="true"] .open-book{top:386px;bottom:32px}
-body[data-embed="true"] .book-copy{font-size:18px;font-weight:400;line-height:1.75;letter-spacing:normal;font-stretch:normal;font-synthesis:none;-webkit-text-stroke:0;text-shadow:none;overflow-wrap:anywhere;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#000 #fff;scrollbar-width:thin}
+body[data-embed="true"] .book-copy{font-size:15px;font-weight:400;line-height:1.65;letter-spacing:normal;font-stretch:normal;font-synthesis:none;-webkit-text-stroke:0;text-shadow:none;overflow-wrap:anywhere;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#000 #fff;scrollbar-width:thin}
 @media(max-width:680px){
   body[data-embed="true"] main{grid-template-rows:auto auto auto}
   body[data-embed="true"] .stage{aspect-ratio:720 / 1560}
@@ -57,3 +57,6 @@ body[data-embed="true"] .book-copy{font-size:18px;font-weight:400;line-height:1.
   body[data-embed="true"] .surface.tall .open-book{top:476px;bottom:20px}
   body[data-embed="true"] .surface.tall .book-copy{font-size:30px;font-weight:400;line-height:1.7;-webkit-text-stroke:0;text-shadow:none;overflow-y:auto}
 }
+body[data-embed="true"] .book-page-left .book-copy-left{position:absolute;top:135px;right:36px;bottom:30px;left:36px;min-height:0;max-height:none;padding:0 4px;font-size:15px;font-weight:400;line-height:1.65;white-space:pre-wrap;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#000 #fff;-webkit-text-stroke:0;text-shadow:none}
+body[data-embed="true"] .book-page-left .book-tags{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;height:auto;min-height:94px;padding:12px;font-size:13px;line-height:1.5}
+body[data-embed="true"] .book-page-left .book-tags span{border:1px solid #000;padding:5px 10px}
