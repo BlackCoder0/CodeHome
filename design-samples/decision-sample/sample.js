@@ -1,11 +1,11 @@
 const projects = [
-  { name: 'bilibili-vue', type: 'Vue / 前后端分离', description: '弹幕视频站前端，包含视频播放、弹幕轨道、用户登录和 API 连接。', image: '/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_vue']] },
-  { name: 'bilibili-web', type: 'Spring Boot / 后端', description: '弹幕视频站后端，为用户、视频、评论和弹幕提供数据接口。', image: '/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_web']] },
-  { name: 'myDiary', type: 'Android / Java', description: '借鉴《你的名字》的 Android 日记应用，支持地图位置记录。', image: '/assets/project/mydiary.webp', links: [['GitHub', 'https://github.com/BlackCoder0/myDiary'], ['演示', 'https://www.bilibili.com/video/BV1wdEYzfEYd/']] },
-  { name: 'student-system', type: 'Java / MVC', description: '用于学生、教师和课程管理的 Java Web 课程设计。', image: '/assets/project/stusym.webp', links: [['GitHub', 'https://github.com/BlackCoder0/Wuyi_StuSym']] },
-  { name: 'arkpoints', type: 'HTML / Canvas', description: '从《明日方舟》官方网站的粒子效果获得灵感制作的交互模拟。', image: '/assets/project/arkpoints.png', links: [['网站', 'https://arkpoints.top'], ['GitHub', 'https://github.com/BlackCoder0/Arknights-FlowingPoints']] },
-  { name: 'MadokaRunes', type: 'Vue 3 / Vite', description: '《魔法少女小圆》同人地图及字体小工具。', image: '/assets/project/MadokaRunes.png', links: [['网站', 'https://madorunes.cn'], ['GitHub', 'https://github.com/BlackCoder0/Madoka-Runes']] },
-  { name: 'CodeHome', type: 'Next.js / Three.js', description: '正在重构的个人网站，记录项目、文章与日常兴趣。', image: '/assets/logo/正方形.webp', links: [['网站', 'https://coderains.cn'], ['GitHub', 'https://github.com/BlackCoder0/CodeHome']] },
+  { name: 'bilibili-vue', type: 'Vue / 前后端分离', description: '弹幕视频站前端，包含视频播放、弹幕轨道、用户登录和 API 连接。', image: '../../public/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_vue']] },
+  { name: 'bilibili-web', type: 'Spring Boot / 后端', description: '弹幕视频站后端，为用户、视频、评论和弹幕提供数据接口。', image: '../../public/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_web']] },
+  { name: 'myDiary', type: 'Android / Java', description: '借鉴《你的名字》的 Android 日记应用，支持地图位置记录。', image: '../../public/assets/project/mydiary.webp', links: [['GitHub', 'https://github.com/BlackCoder0/myDiary'], ['演示', 'https://www.bilibili.com/video/BV1wdEYzfEYd/']] },
+  { name: 'student-system', type: 'Java / MVC', description: '用于学生、教师和课程管理的 Java Web 课程设计。', image: '../../public/assets/project/stusym.webp', links: [['GitHub', 'https://github.com/BlackCoder0/Wuyi_StuSym']] },
+  { name: 'arkpoints', type: 'HTML / Canvas', description: '从《明日方舟》官方网站的粒子效果获得灵感制作的交互模拟。', image: '../../public/assets/project/arkpoints.png', links: [['网站', 'https://arkpoints.top'], ['GitHub', 'https://github.com/BlackCoder0/Arknights-FlowingPoints']] },
+  { name: 'MadokaRunes', type: 'Vue 3 / Vite', description: '《魔法少女小圆》同人地图及字体小工具。', image: '../../public/assets/project/MadokaRunes.png', links: [['网站', 'https://madorunes.cn'], ['GitHub', 'https://github.com/BlackCoder0/Madoka-Runes']] },
+  { name: 'CodeHome', type: 'Next.js / Three.js', description: '正在重构的个人网站，记录项目、文章与日常兴趣。', image: '../../public/assets/logo/正方形.webp', links: [['网站', 'https://coderains.cn'], ['GitHub', 'https://github.com/BlackCoder0/CodeHome']] },
 ];
 
 const articles = typeof pixelContent !== 'undefined' ? pixelContent.articles : [];
@@ -16,7 +16,6 @@ const previewCard = document.querySelector('#project-preview');
 const selectionStatus = document.querySelector('#selection-status');
 const taskItem = document.querySelector('#task-item');
 const taskLabel = document.querySelector('#task-label');
-const taskWindowList = document.querySelector('#task-window-list');
 const startMenu = document.querySelector('#start-menu');
 const monitorOsd = document.querySelector('#monitor-osd');
 const computer = document.querySelector('.crt-computer');
@@ -25,12 +24,6 @@ let activeFiles = [];
 let activeFileIndex = 0;
 let windowIsMinimized = false;
 let activeFolder = 'projects';
-let activeFolderTitle = '项目';
-let activeUtilityApp = null;
-let articleDetailPages = [];
-let articleDetailIndex = 0;
-let detailRequest = 0;
-let detailArticle;
 let folderHistory = [];
 let folderHistoryIndex = -1;
 let activeArticle;
@@ -51,7 +44,6 @@ const bookCopy = document.querySelector('#book-copy');
 const bookLocation = document.querySelector('#book-location');
 const previousPage = document.querySelector('[data-book-page="prev"]');
 const nextPage = document.querySelector('[data-book-page="next"]');
-let activeBookCategory = 'all';
 
 function selectFile(index) {
   const file = activeFiles[index];
@@ -62,7 +54,7 @@ function selectFile(index) {
   previewCard.replaceChildren();
   if (file.image) {
     const image = document.createElement('img');
-    image.src = '../../public' + file.image;
+    image.src = file.image;
     image.alt = '';
     image.loading = 'lazy';
     previewCard.append(image);
@@ -90,39 +82,28 @@ function selectFile(index) {
 
 function renderFiles(folder) {
   activeFolder = folder;
-  explorer.dataset.projectDetail = 'false';
-  explorer.dataset.articleDetail = 'false';
-  document.querySelector('#project-detail-view').hidden = true;
-  document.querySelector('#article-detail-view').hidden = true;
   activeFileIndex = 0;
   const folderNames = {
-    computer: ['此电脑', '位置', [{ name: '项目作品', type: '文件夹', description: '浏览个人项目与作品。', folder: 'projects' }, { name: '我的文档', type: '文件夹', description: '查看文章存档。', folder: 'notes' }, { name: '系统信息', type: '系统位置', description: '查看这台电脑的信息。', folder: 'about' }], '此电脑'],
-    projects: ['项目', '项目作品', projects, '项目作品'],
+    projects: ['项目', '我的电脑', projects],
     notes: ['文章', '我的文档', articles.map((entry) => ({
       name: entry.title,
       type: entry.publishDate.slice(0, 7) + ' / ' + entry.category,
       description: entry.subtitle,
       article: entry,
-    })), '我的文档'],
+    }))],
     about: ['关于这台电脑', '系统信息', [{
       name: 'CodeRains-PC',
       type: 'Windows · 本地工作站',
       description: '一间安静的个人工作室，装着正在做的项目和写下来的文章。',
-    }], '系统信息'],
+    }]],
   };
-  const [title, paneName, files, pathName] = folderNames[folder] ?? folderNames.projects;
+  const [title, paneName, files] = folderNames[folder] ?? folderNames.projects;
   activeFiles = files;
-  activeFolderTitle = title;
   document.querySelector('#window-title').textContent = title;
-  document.querySelector('#address-folder').textContent = pathName;
-  document.querySelector('.breadcrumb-separator').hidden = folder === 'computer';
-  document.querySelector('#address-folder').hidden = folder === 'computer';
-  document.querySelector('#explorer-search').value = '';
-  document.querySelector('#explorer-search').placeholder = '搜索 ' + pathName;
+  document.querySelector('#address-folder').textContent = title;
   document.querySelector('#pane-title').textContent = paneName;
   taskLabel.textContent = title;
   document.querySelector('#file-count').textContent = files.length + ' 个对象';
-  syncFolderNavigation();
   fileGrid.replaceChildren();
 
   files.forEach((file, index) => {
@@ -144,12 +125,9 @@ function renderFiles(folder) {
     row.append(glyph, name, kind);
     row.addEventListener('click', () => selectFile(index));
     row.addEventListener('dblclick', () => {
-      if (file.folder) {
-        openFolder(file.folder);
-      } else if (folder === 'projects') {
-        openProjectDetails(file);
-      } else if (folder === 'notes') {
-        openArticleDetails(file.article);
+      if (folder === 'notes') {
+        const book = bookshelf.querySelector('[data-article-id="' + CSS.escape(file.article.id) + '"]');
+        if (book) book.click();
       } else if (file.links?.[0]) {
         window.open(file.links[0][1], '_blank', 'noopener,noreferrer');
       }
@@ -168,11 +146,8 @@ function openFolder(folder) {
   startMenu.hidden = true;
   monitorOsd.hidden = true;
   explorer.hidden = false;
-  explorerMinimized = false;
   explorer.classList.remove('minimized');
   taskItem.hidden = false;
-  taskItem.classList.add('active');
-  taskWindowList.querySelectorAll('[data-task-app]').forEach((button) => button.classList.remove('active'));
   windowIsMinimized = false;
   if (folderHistory[folderHistoryIndex] !== folder) {
     folderHistory = folderHistory.slice(0, folderHistoryIndex + 1);
@@ -188,14 +163,13 @@ function moveInFolderHistory(direction) {
   if (nextIndex < 0) {
     folderHistoryIndex = -1;
     explorer.hidden = true;
-    explorerMinimized = true;
-    taskItem.hidden = false;
+    taskItem.hidden = true;
+    windowIsMinimized = false;
     return;
   }
   if (nextIndex >= folderHistory.length) return;
   folderHistoryIndex = nextIndex;
   explorer.hidden = false;
-  explorerMinimized = false;
   taskItem.hidden = false;
   windowIsMinimized = false;
   renderFiles(folderHistory[folderHistoryIndex]);
@@ -218,7 +192,7 @@ document.querySelectorAll('.desktop-icon[data-folder]').forEach((icon) => {
 });
 
 desktop.addEventListener('click', (event) => {
-  if (!event.target.closest('.desktop-icon, .explorer-window, .utility-window, .start-menu, .taskbar, .monitor-osd')) {
+  if (!event.target.closest('.desktop-icon, .explorer-window, .start-menu, .taskbar, .monitor-osd')) {
     document.querySelectorAll('.desktop-icon').forEach((item) => item.classList.remove('selected'));
   }
 });
@@ -236,23 +210,21 @@ document.querySelectorAll('.window-actions button').forEach((button, index) => {
   button.addEventListener('click', () => {
     if (index === 0) {
       explorer.hidden = true;
-      explorerMinimized = true;
+      windowIsMinimized = true;
     } else if (index === 1) {
       explorer.classList.toggle('maximized');
     } else {
       explorer.hidden = true;
       taskItem.hidden = true;
-      explorerMinimized = false;
+      windowIsMinimized = false;
     }
   });
 });
 
 taskItem.addEventListener('click', () => {
-  const restore = explorerMinimized || explorer.hidden;
+  const restore = windowIsMinimized || explorer.hidden;
   explorer.hidden = !restore;
-  explorerMinimized = !restore;
-  taskItem.classList.toggle('active', restore);
-  if (restore) taskWindowList.querySelectorAll('[data-task-app]').forEach((button) => button.classList.remove('active'));
+  windowIsMinimized = !restore;
   startMenu.hidden = true;
 });
 
@@ -260,7 +232,7 @@ document.querySelector('#toolbar-back').addEventListener('click', () => {
   moveInFolderHistory(-1);
 });
 document.querySelector('#toolbar-forward').addEventListener('click', () => moveInFolderHistory(1));
-document.querySelector('#toolbar-up').addEventListener('click', () => openFolder('computer'));
+document.querySelector('#toolbar-up').addEventListener('click', () => openFolder('projects'));
 document.querySelector('#view-button').addEventListener('click', (event) => {
   const useDetails = fileGrid.dataset.view !== 'details';
   fileGrid.dataset.view = useDetails ? 'details' : 'icons';
@@ -283,13 +255,6 @@ document.querySelector('[data-monitor-action="select"]').addEventListener('click
 
 document.querySelector('[data-monitor-action="previous"]').addEventListener('click', () => stepProject(-1));
 document.querySelector('[data-monitor-action="next"]').addEventListener('click', () => stepProject(1));
-function keepComputerInView() {
-  const bounds = computer.getBoundingClientRect();
-  const margin = 24;
-  if (bounds.top < margin) window.scrollBy({ top: bounds.top - margin, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-  else if (bounds.bottom > window.innerHeight - margin) window.scrollBy({ top: bounds.bottom - window.innerHeight + margin, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-}
-document.querySelectorAll('[data-monitor-action="previous"], [data-monitor-action="next"], [data-monitor-action="select"]').forEach((button) => button.addEventListener('click', keepComputerInView));
 document.querySelector('[data-monitor-action="power"]').addEventListener('click', () => {
   computer.dataset.power = computer.dataset.power === 'on' ? 'off' : 'on';
 });
@@ -329,10 +294,11 @@ document.querySelector('#system-clock').textContent = new Intl.DateTimeFormat('z
 
 function renderBooks() {
   bookshelf.replaceChildren();
-  const visibleArticles = articles.filter((article) => activeBookCategory === 'all' || article.category === activeBookCategory);
-  const columns = window.matchMedia('(max-width: 520px)').matches ? 2 : 4;
+  const columns = window.matchMedia('(max-width: 520px)').matches
+    ? 3
+    : window.matchMedia('(max-width: 860px)').matches ? 4 : 6;
 
-  visibleArticles.forEach((article, index) => {
+  articles.forEach((article, index) => {
     if (index % columns === 0) {
       const tier = document.createElement('div');
       tier.className = 'shelf-tier';
@@ -342,33 +308,7 @@ function renderBooks() {
     book.type = 'button';
     book.className = 'shelf-book';
     book.dataset.articleId = article.id;
-    book.dataset.category = article.category;
     book.setAttribute('aria-label', '翻开《' + article.title + '》');
-    book.setAttribute('aria-pressed', String(activeArticle === article));
-    book.classList.toggle('selected', activeArticle === article);
-    const solid = document.createElement('span');
-    solid.className = 'book-solid';
-    solid.setAttribute('aria-hidden', 'true');
-    const spineFace = document.createElement('span');
-    spineFace.className = 'book-face book-face-spine';
-    const frontFace = document.createElement('span');
-    frontFace.className = 'book-face book-face-cover';
-    const coverMark = document.createElement('span');
-    coverMark.className = 'cover-mark';
-    coverMark.textContent = '▦';
-    const coverTitle = document.createElement('span');
-    coverTitle.className = 'cover-face-title';
-    coverTitle.textContent = article.title;
-    const coverMeta = document.createElement('span');
-    coverMeta.className = 'cover-face-meta';
-    coverMeta.textContent = article.category + ' / ' + article.publishDate.slice(0, 7);
-    frontFace.append(coverMark, coverTitle, coverMeta);
-    const topFace = document.createElement('span');
-    topFace.className = 'book-face book-face-top';
-    solid.append(spineFace, frontFace, topFace);
-    book.append(solid);
-    const spineContent = document.createElement('span');
-    spineContent.className = 'spine-content';
     const date = document.createElement('span');
     date.className = 'book-date';
     date.textContent = article.publishDate.slice(0, 7);
@@ -378,12 +318,11 @@ function renderBooks() {
     const category = document.createElement('span');
     category.className = 'book-category';
     category.textContent = article.category;
-    spineContent.append(date, title, category);
-    book.append(spineContent);
-    book.addEventListener('click', (event) => openArticle(article, book, event.isTrusted));
+    book.append(date, title, category);
+    book.addEventListener('click', () => openArticle(article, book));
     bookshelf.lastElementChild.append(book);
   });
-  document.querySelector('#article-count').textContent = String(visibleArticles.length).padStart(2, '0');
+  document.querySelector('#article-count').textContent = String(articles.length).padStart(2, '0');
 }
 
 function safeArticleNode(source, articleUrl, publicRoot) {
@@ -553,29 +492,24 @@ async function loadArticle(article, request) {
   articlePages = collectArticleBlocks(sourceArticle, article, articleUrl, publicRoot);
   activePage = 0;
   bookCopy.dataset.state = 'ready';
-  pageCaption.textContent = article.tags.join(' · ');
+  pageCaption.textContent = article.subtitle;
   const count = [...sourceArticle.textContent].filter((character) => !/\s/u.test(character)).length;
   bookLocation.textContent = count.toLocaleString('zh-CN') + ' 字 · ' + article.title;
   showPage(0, 'next');
   await Promise.all([...bookCopy.querySelectorAll('img')].map((image) => image.decode().catch(() => undefined)));
 }
 
-async function openArticle(article, book, animate = true) {
+async function openArticle(article, book) {
   const request = ++articleRequest;
   activeArticle = article;
   activePage = 0;
   articlePages = [];
-  previousPage.disabled = nextPage.disabled = true;
   if (activeFlight) activeFlight.cancel();
-  const offset = book.getBoundingClientRect().left - bookshelf.getBoundingClientRect().left;
-  if (offset < 0 || offset + book.offsetWidth > bookshelf.clientWidth) {
-    bookshelf.scrollLeft += offset - (bookshelf.clientWidth - book.offsetWidth) / 2;
-  }
   bookshelf.querySelectorAll('.shelf-book').forEach((item) => {
     item.classList.toggle('selected', item === book);
     item.setAttribute('aria-pressed', String(item === book));
   });
-  if (animate && !reducedMotion.matches) {
+  if (!reducedMotion.matches) {
     const start = book.getBoundingClientRect();
     const end = openBook.getBoundingClientRect();
     const flight = book.cloneNode(true);
@@ -601,14 +535,14 @@ async function openArticle(article, book, animate = true) {
     }
     flight.remove();
     book.classList.remove('is-pulling');
-    if (request !== articleRequest) return;
     activeFlight = undefined;
+    if (request !== articleRequest) return;
   }
   openTitle.textContent = article.title;
   openSubtitle.textContent = article.subtitle;
   bookEdition.textContent = article.category.toUpperCase() + ' / ' + article.publishDate.slice(0, 7);
-  openBook.dataset.state = animate ? 'opening' : 'open';
-  if (animate && !reducedMotion.matches) {
+  openBook.dataset.state = 'opening';
+  if (!reducedMotion.matches) {
     await openBook.animate([
       { transform: 'perspective(1800px) rotateX(7deg) scale(.97)', opacity: 0.72 },
       { transform: 'perspective(1800px) rotateX(0) scale(1)', opacity: 1 },
@@ -633,359 +567,12 @@ function setPage(direction) {
   showPage(activePage + (direction === 'next' ? 1 : -1), direction);
 }
 
-previousPage?.addEventListener('click', () => setPage('previous'));
-nextPage?.addEventListener('click', () => setPage('next'));
-bookCopy?.addEventListener('keydown', (event) => {
+previousPage.addEventListener('click', () => setPage('previous'));
+nextPage.addEventListener('click', () => setPage('next'));
+bookCopy.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft' && activePage > 0) setPage('previous');
   if (event.key === 'ArrowRight' && activePage < articlePages.length - 1) setPage('next');
 });
-if (bookshelf) {
-  renderBooks();
-  window.matchMedia('(max-width: 520px)').addEventListener('change', renderBooks);
-  window.matchMedia('(min-width: 521px) and (max-width: 860px)').addEventListener('change', renderBooks);
-  document.querySelectorAll('[data-book-category]').forEach((button) => button.addEventListener('click', () => {
-    activeBookCategory = button.dataset.bookCategory;
-    document.querySelectorAll('[data-book-category]').forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
-    renderBooks();
-  }));
-}
-
-function syncFolderNavigation() {
-  document.querySelector('#toolbar-back').disabled = folderHistoryIndex <= 0;
-  document.querySelector('#toolbar-forward').disabled = folderHistoryIndex < 0 || folderHistoryIndex >= folderHistory.length - 1;
-  document.querySelector('#toolbar-up').disabled = activeFolder === 'computer';
-}
-document.querySelector('#explorer-search').addEventListener('input', (event) => {
-  const query = event.currentTarget.value.trim().toLocaleLowerCase();
-  const rows = [...fileGrid.querySelectorAll('[data-file-index]')];
-  let firstMatch = -1;
-  let visibleCount = 0;
-  rows.forEach((row) => {
-    const matches = row.textContent.toLocaleLowerCase().includes(query);
-    row.hidden = !matches;
-    if (matches) {
-      visibleCount += 1;
-      if (firstMatch < 0) firstMatch = Number(row.dataset.fileIndex);
-    }
-  });
-  document.querySelector('#file-count').textContent = query ? visibleCount + ' / ' + activeFiles.length + ' 个对象' : activeFiles.length + ' 个对象';
-  if (firstMatch >= 0) selectFile(firstMatch);
-});
-document.querySelector('#address-root').addEventListener('click', () => openFolder('computer'));
-
-
-
-
-
-function openProjectDetails(file) {
-  if (activeFolder !== 'projects' || !file) return;
-  explorer.dataset.projectDetail = 'true';
-  explorer.dataset.articleDetail = 'false';
-  document.querySelector('#article-detail-view').hidden = true;
-  document.querySelector('#window-title').textContent = file.name;
-  const content = document.querySelector('#project-detail-content');
-  content.replaceChildren();
-  if (file.image) {
-    const image = document.createElement('img');
-    image.src = '../../public' + file.image;
-    image.alt = file.name + ' 项目预览图';
-    image.className = 'project-detail-image';
-    content.append(image);
-  }
-  const copy = document.createElement('div');
-  copy.className = 'project-detail-copy';
-  const type = document.createElement('span');
-  type.className = 'project-detail-type';
-  type.textContent = file.type;
-  const title = document.createElement('h2');
-  title.textContent = file.name;
-  const description = document.createElement('p');
-  description.textContent = file.description;
-  copy.append(type, title, description);
-  if (file.links?.length) {
-    const links = document.createElement('div');
-    links.className = 'project-detail-links';
-    file.links.forEach(([label, url]) => {
-      const link = document.createElement('a');
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = label + ' ↗';
-      links.append(link);
-    });
-    copy.append(links);
-  }
-  content.append(copy);
-  document.querySelector('#project-detail-view').hidden = false;
-}
-document.querySelector('#project-detail-back').addEventListener('click', () => {
-  explorer.dataset.projectDetail = 'false';
-  document.querySelector('#project-detail-view').hidden = true;
-  document.querySelector('#window-title').textContent = activeFolderTitle;
-});
-
-
-async function openArticleDetails(article) {
-  if (!article) return;
-  const request = ++detailRequest;
-  detailArticle = article;
-  articleDetailPages = [];
-  articleDetailIndex = 0;
-  explorer.dataset.projectDetail = 'false';
-  explorer.dataset.articleDetail = 'true';
-  document.querySelector('#window-title').textContent = article.title;
-  const content = document.querySelector('#article-detail-content');
-  content.replaceChildren(Object.assign(document.createElement('p'), { textContent: '正在打开文章…' }));
-  document.querySelector('#article-detail-view').hidden = false;
-  try {
-    const publicRoot = new URL('../../public/', location.href);
-    const articleUrl = new URL(article.htmlPath, publicRoot);
-    const response = await fetch(articleUrl);
-    if (!response.ok) throw new Error('文章加载失败');
-    const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
-    const sourceArticle = parsed.querySelector('article');
-    if (!sourceArticle) throw new Error('文章内容为空');
-    if (request !== detailRequest) return;
-    articleDetailPages = collectArticleBlocks(sourceArticle, article, articleUrl, publicRoot);
-    articleDetailIndex = 0;
-    renderArticleDetailPage();
-  } catch {
-    if (request !== detailRequest) return;
-    content.replaceChildren(Object.assign(document.createElement('p'), { textContent: '文章暂时无法载入，请返回列表后重试。' }));
-    document.querySelector('#article-detail-page').textContent = '—';
-  }
-}
-function renderArticleDetailPage() {
-  const content = document.querySelector('#article-detail-content');
-  const page = articleDetailPages[articleDetailIndex] || [];
-  const heading = document.createElement('header');
-  heading.className = 'article-detail-title';
-  const subtitle = document.createElement('p');
-  subtitle.textContent = detailArticle.subtitle || '';
-  const title = document.createElement('h2');
-  title.textContent = detailArticle.title;
-  const meta = document.createElement('span');
-  meta.textContent = detailArticle.publishDate + ' · ' + detailArticle.category;
-  heading.append(meta, title, subtitle);
-  const body = document.createElement('div');
-  body.className = 'article-detail-page';
-  body.replaceChildren(...page.map((node) => node.cloneNode(true)));
-  content.replaceChildren(heading, body);
-  body.scrollTop = 0;
-  document.querySelector('#article-detail-page').textContent = (articleDetailIndex + 1) + ' / ' + articleDetailPages.length;
-  document.querySelector('#article-detail-prev').disabled = articleDetailIndex === 0;
-  document.querySelector('#article-detail-next').disabled = articleDetailIndex >= articleDetailPages.length - 1;
-}
-document.querySelector('#article-detail-prev').addEventListener('click', () => {
-  if (articleDetailIndex > 0) { articleDetailIndex -= 1; renderArticleDetailPage(); }
-});
-document.querySelector('#article-detail-next').addEventListener('click', () => {
-  if (articleDetailIndex < articleDetailPages.length - 1) { articleDetailIndex += 1; renderArticleDetailPage(); }
-});
-document.querySelector('#article-detail-back').addEventListener('click', () => {
-  explorer.dataset.articleDetail = 'false';
-  document.querySelector('#article-detail-view').hidden = true;
-  document.querySelector('#window-title').textContent = activeFolderTitle;
-});
-
-let utilityWindow = null;
-const utilityWindows = new Map();
-let utilityWindowZ = 8;
-let explorerMinimized = false;
-const utilityApps = {
-  paint: { title: '画图', icon: '▧' },
-  minesweeper: { title: '扫雷', icon: '✹' },
-  notepad: { title: '记事本', icon: '▤' },
-  calculator: { title: '计算器', icon: '＋' },
-};
-function openUtilityApp(name) {
-  const app = utilityApps[name];
-  if (!app) return;
-  if (!utilityWindows.has(name)) createUtilityWindow(name, app);
-  utilityWindow = utilityWindows.get(name);
-  activeUtilityApp = name;
-  startMenu.hidden = true;
-  utilityWindow.hidden = false;
-  utilityWindow.style.zIndex = String(++utilityWindowZ);
-  desktop.append(utilityWindow);
-  const taskButton = taskWindowList.querySelector('[data-task-app="' + name + '"]');
-  taskButton.hidden = false;
-  taskButton.classList.add('active');
-  taskItem.classList.remove('active');
-  taskWindowList.querySelectorAll('[data-task-app]').forEach((button) => button.classList.toggle('active', button === taskButton));
-  windowIsMinimized = false;
-}
-function createUtilityWindow(name, app) {
-  const windowElement = document.createElement('section');
-  windowElement.className = 'utility-window';
-  windowElement.id = 'utility-window-' + name;
-  windowElement.setAttribute('aria-label', app.title + '应用窗口');
-  windowElement.hidden = true;
-  const position = utilityWindows.size;
-  windowElement.style.left = (12 + (position % 4) * 5) + '%';
-  windowElement.style.top = (10 + (position % 4) * 4) + '%';
-  windowElement.style.zIndex = String(8 + position);
-  windowElement.addEventListener('pointerdown', () => {
-    utilityWindow = windowElement;
-    activeUtilityApp = name;
-    utilityWindowZ += 1;
-    windowElement.style.zIndex = String(utilityWindowZ);
-    taskWindowList.querySelectorAll('[data-task-app]').forEach((button) => button.classList.toggle('active', button.dataset.taskApp === name));
-  });
-  const taskButton = document.createElement('button');
-  taskButton.className = 'task-item task-app-item';
-  taskButton.type = 'button';
-  taskButton.dataset.taskApp = name;
-  taskButton.hidden = true;
-  taskButton.textContent = app.title;
-  taskWindowList.append(taskButton);
-  taskButton.addEventListener('click', () => {
-    if (!windowElement.hidden && activeUtilityApp === name) {
-      windowElement.hidden = true;
-      taskButton.classList.remove('active');
-      windowIsMinimized = true;
-      return;
-    }
-    windowElement.hidden = false;
-    activeUtilityApp = name;
-    utilityWindow = windowElement;
-    windowElement.style.zIndex = String(++utilityWindowZ);
-    taskItem.classList.remove('active');
-    taskWindowList.querySelectorAll('[data-task-app]').forEach((button) => button.classList.toggle('active', button === taskButton));
-    windowIsMinimized = false;
-  });
-  desktop.append(windowElement);
-  utilityWindows.set(name, windowElement);
-  utilityWindow = windowElement;
-  utilityWindow.replaceChildren();
-  utilityWindow.classList.remove('maximized');
-  const head = document.createElement('header');
-  head.className = 'utility-titlebar';
-  head.innerHTML = '<span aria-hidden="true">' + app.icon + '</span><strong>' + app.title + '</strong><div class="window-actions"><button type="button" aria-label="最小化">_</button><button type="button" aria-label="最大化">□</button><button type="button" aria-label="关闭">×</button></div>';
-  const body = document.createElement('div');
-  body.className = 'utility-body';
-  utilityWindow.append(head, body);
-  head.querySelectorAll('button').forEach((button, index) => button.addEventListener('click', () => {
-    if (index === 0) {
-      windowElement.hidden = true;
-      if (activeUtilityApp === name) windowIsMinimized = true;
-    } else if (index === 1) {
-      windowElement.classList.toggle('maximized');
-    } else {
-      closeUtilityApp(name);
-    }
-  }));
-  if (name === 'paint') buildPaintApp(body);
-  if (name === 'minesweeper') buildMinesweeperApp(body);
-  if (name === 'notepad') buildNotepadApp(body);
-  if (name === 'calculator') buildCalculatorApp(body);
-}
-function closeUtilityApp(name = activeUtilityApp) {
-  const windowElement = utilityWindows.get(name);
-  if (windowElement) {
-    windowElement.hidden = true;
-    windowElement.classList.remove('maximized');
-    const taskButton = taskWindowList.querySelector('[data-task-app="' + name + '"]');
-    if (taskButton) {
-      taskButton.hidden = true;
-      taskButton.classList.remove('active');
-    }
-  }
-  if (activeUtilityApp !== name) return;
-  const otherOpenApp = [...utilityWindows.entries()].reverse().find(([appName, appWindow]) => appName !== name && !appWindow.hidden);
-  if (otherOpenApp) {
-    activeUtilityApp = otherOpenApp[0];
-    utilityWindow = otherOpenApp[1];
-    taskWindowList.querySelectorAll('[data-task-app]').forEach((button) => button.classList.toggle('active', button.dataset.taskApp === activeUtilityApp));
-  } else {
-    activeUtilityApp = null;
-    utilityWindow = null;
-    windowIsMinimized = false;
-    taskItem.hidden = explorer.hidden;
-    if (!explorer.hidden) taskLabel.textContent = activeFolderTitle;
-  }
-}
-
-function buildPaintApp(host) {
-  const controls = document.createElement('div');
-  controls.className = 'paint-toolbar';
-  controls.innerHTML = '<button type="button" data-tool="pen" aria-pressed="true">铅笔</button><button type="button" data-tool="erase" aria-pressed="false">橡皮</button><label>笔宽 <input type="range" min="1" max="16" value="3" aria-label="笔宽"></label><button type="button" data-paint-clear>清空画布</button>';
-  const swatches = document.createElement('div');
-  swatches.className = 'paint-swatches';
-  swatches.innerHTML = '<button type="button" data-color="#000" aria-label="黑色" aria-pressed="true"></button><button type="button" data-color="#fff" aria-label="白色" aria-pressed="false"></button>';
-  const frame = document.createElement('div');
-  frame.className = 'paint-canvas-frame';
-  const canvas = document.createElement('canvas');
-  canvas.className = 'paint-canvas';
-  canvas.width = 900; canvas.height = 560;
-  frame.append(canvas);
-  host.append(controls, swatches, frame);
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  let drawing = false, color = '#000', erase = false;
-  const point = (event) => {
-    const rect = canvas.getBoundingClientRect();
-    return [(event.clientX - rect.left) * canvas.width / rect.width, (event.clientY - rect.top) * canvas.height / rect.height];
-  };
-  canvas.addEventListener('pointerdown', (event) => { drawing = true; canvas.setPointerCapture(event.pointerId); const [x,y] = point(event); ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x + .1,y + .1); ctx.strokeStyle = erase ? '#fff' : color; ctx.lineWidth = Number(controls.querySelector('input').value); ctx.lineCap = 'square'; ctx.stroke(); });
-  canvas.addEventListener('pointermove', (event) => { if (!drawing) return; const [x,y] = point(event); ctx.lineTo(x,y); ctx.strokeStyle = erase ? '#fff' : color; ctx.lineWidth = Number(controls.querySelector('input').value); ctx.lineCap = 'square'; ctx.stroke(); });
-  canvas.addEventListener('pointerup', () => { drawing = false; });
-  canvas.addEventListener('pointercancel', () => { drawing = false; });
-  controls.querySelectorAll('[data-tool]').forEach((button) => button.addEventListener('click', () => { erase = button.dataset.tool === 'erase'; controls.querySelectorAll('[data-tool]').forEach((item) => item.setAttribute('aria-pressed', String(item === button))); }));
-  swatches.querySelectorAll('[data-color]').forEach((button) => button.addEventListener('click', () => { color = button.dataset.color; erase = false; controls.querySelectorAll('[data-tool]').forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.tool === 'pen'))); swatches.querySelectorAll('[data-color]').forEach((item) => item.setAttribute('aria-pressed', String(item === button))); }));
-  controls.querySelector('[data-paint-clear]').addEventListener('click', () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); });
-}
-function buildMinesweeperApp(host) {
-  const size = 8, mineCount = 10;
-  const bar = document.createElement('div'); bar.className = 'mine-toolbar';
-  const status = document.createElement('strong'); status.textContent = '扫雷  ·  10';
-  const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = '重新开始';
-  const grid = document.createElement('div'); grid.className = 'mine-grid'; grid.setAttribute('role', 'grid'); grid.setAttribute('aria-label', '扫雷棋盘');
-  bar.append(status, reset); host.append(bar, grid);
-  let cells = [];
-  function start() {
-    cells = Array.from({length:size*size}, () => ({mine:false,open:false,flag:false,count:0}));
-    let placed=0; while(placed<mineCount){const index=Math.floor(Math.random()*cells.length); if(!cells[index].mine){cells[index].mine=true;placed+=1;}}
-    cells.forEach((cell,index)=>{const x=index%size,y=Math.floor(index/size);cell.count=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]].filter(([dx,dy])=>cells[(y+dy)*size+x+dx]&&x+dx>=0&&x+dx<size&&y+dy>=0&&y+dy<size&&cells[(y+dy)*size+x+dx].mine).length;});
-    grid.replaceChildren();
-    cells.forEach((cell,index)=>{const button=document.createElement('button');button.type='button';button.className='mine-cell';button.setAttribute('role','gridcell');button.setAttribute('aria-label','未揭开的格子');button.addEventListener('contextmenu',(event)=>{event.preventDefault();if(cell.open)return;cell.flag=!cell.flag;button.textContent=cell.flag?'⚑':'';button.classList.toggle('flagged',cell.flag);button.setAttribute('aria-label',cell.flag?'已标记':'未揭开的格子');});button.addEventListener('click',()=>{if(cell.open||cell.flag)return;cell.open=true;button.classList.add('revealed');if(cell.mine){button.textContent='✹';button.classList.add('mine-hit');status.textContent='踩到地雷了 · 重新开始？';cells.forEach((other,i)=>{if(other.mine){const tile=grid.children[i];tile.textContent='✹';tile.classList.add('revealed');}});grid.querySelectorAll('button').forEach(tile=>tile.disabled=true);return;}button.textContent=cell.count?String(cell.count):'';button.setAttribute('aria-label',cell.count?'数字 '+cell.count:'空白格');if(!cell.count)revealNeighbors(index);checkWin();});grid.append(button);});
-    status.textContent='扫雷  ·  10'; reset.textContent='重新开始';
-  }
-  function revealNeighbors(index){const x=index%size,y=Math.floor(index/size);[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]].forEach(([dx,dy])=>{const nx=x+dx,ny=y+dy;if(nx<0||nx>=size||ny<0||ny>=size)return;const next=ny*size+nx,cell=cells[next],button=grid.children[next];if(cell.open||cell.mine||cell.flag)return;cell.open=true;button.classList.add('revealed');button.textContent=cell.count?String(cell.count):'';if(!cell.count)revealNeighbors(next);});}
-  function checkWin(){if(cells.filter(cell=>!cell.mine&&cell.open).length===size*size-mineCount){status.textContent='扫雷成功！';grid.querySelectorAll('button').forEach(tile=>tile.disabled=true);}}
-  reset.addEventListener('click',start); start();
-}
-function buildNotepadApp(host) {
-  const bar = document.createElement('div'); bar.className='notepad-toolbar';
-  const saved = document.createElement('span'); saved.textContent='自动保存在这台电脑'; bar.append(saved);
-  const area=document.createElement('textarea');area.className='notepad-area';area.setAttribute('aria-label','记事本内容');area.placeholder='在这里写点什么…';
-  try { area.value=localStorage.getItem('coderains-notepad')||''; } catch {}
-  let timer;
-  area.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem('coderains-notepad',area.value);saved.textContent='已保存';}catch{saved.textContent='当前浏览器无法保存';}},250);saved.textContent='正在保存…';});
-  host.append(bar,area);
-}
-function buildCalculatorApp(host) {
-  let expression='', replaceNext=false;
-  const display=document.createElement('output');display.className='calculator-display';display.textContent='0';
-  const keys=document.createElement('div');keys.className='calculator-keys';
-  ['C','⌫','÷','×','7','8','9','−','4','5','6','＋','1','2','3','=','0','.'].forEach(value=>{const button=document.createElement('button');button.type='button';button.textContent=value;button.addEventListener('click',()=>press(value));keys.append(button);});
-  host.append(display,keys);
-  function press(value){
-    if(value==='C'){expression='';display.textContent='0';replaceNext=false;return;}
-    if(value==='⌫'){expression=expression.slice(0,-1);display.textContent=expression||'0';return;}
-    if(value==='='){try{const tokens=expression.match(/(?:\d+(?:\.\d*)?|\.\d+)|[+\-*/]/g)||[];if(tokens.join('')!==expression.replaceAll(' ',''))throw 0;let total=Number(tokens[0]);for(let i=1;i<tokens.length;i+=2){const n=Number(tokens[i+1]);if(tokens[i]==='+')total+=n;else if(tokens[i]==='-')total-=n;else if(tokens[i]==='*')total*=n;else if(tokens[i]==='/')total/=n;}expression=String(Number.isFinite(total)?Number(total.toPrecision(10)):'错误');display.textContent=expression;replaceNext=true;}catch{display.textContent='错误';expression='';}return;}
-    const op={'÷':'/','×':'*','−':'-','＋':'+'}[value]||value;
-    if(replaceNext&&/[0-9.]/.test(op)){expression='';replaceNext=false;}
-    if(/[+*/-]/.test(op)){if(!expression)return;if(/[+*/-]$/.test(expression))expression=expression.slice(0,-1);}
-    expression+=op;display.textContent=expression;replaceNext=false;
-  }
-}
-
-document.querySelectorAll('.desktop-icon[data-app]').forEach((button) => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.desktop-icon').forEach((item) => item.classList.remove('selected'));
-    button.classList.add('selected');
-  });
-  button.addEventListener('dblclick', () => openUtilityApp(button.dataset.app));
-});
-document.querySelectorAll('.start-menu [data-app]').forEach((button) => button.addEventListener('click', () => openUtilityApp(button.dataset.app)));
+renderBooks();
+window.matchMedia('(max-width: 520px)').addEventListener('change', renderBooks);
+window.matchMedia('(min-width: 521px) and (max-width: 860px)').addEventListener('change', renderBooks);
