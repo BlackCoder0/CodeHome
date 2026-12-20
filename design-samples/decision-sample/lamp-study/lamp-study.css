@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; background: #050505; color: #fff; }
+body { font-family: "Courier New", monospace; }
+.study-shell {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 32px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 32px),
+    radial-gradient(ellipse at 50% 72%, #191919 0, #090909 50%, #030303 100%);
+}
+#light-scene {
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+#light-scene:active { cursor: grabbing; }
+.study-heading, .study-controls, .study-caption, .scene-error {
+  position: absolute;
+  z-index: 1010;
+  pointer-events: none;
+}
+.study-heading { top: clamp(18px, 4vw, 44px); left: clamp(18px, 5vw, 68px); text-shadow: 0 2px 10px #000; }
+.study-heading a { display: inline-block; margin-bottom: 22px; color: #fff; pointer-events: auto; text-decoration: none; font-size: 12px; }
+.study-heading p { margin: 0 0 8px; font-size: 10px; letter-spacing: .18em; }
+.study-heading h1 { margin: 0; font: 700 clamp(24px, 4vw, 48px)/1.15 "Courier New", monospace; }
+.study-heading > span { display: inline-block; margin-top: 9px; font-size: 11px; }
+.study-controls { top: 30px; right: clamp(16px, 5vw, 64px); width: min(270px, calc(100vw - 32px)); padding: 14px; border: 1px solid #fff; background: rgba(0,0,0,.84); box-shadow: 6px 6px 0 rgba(255,255,255,.7); pointer-events: auto; }
+.control-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-weight: 700; font-size: 12px; }
+.control-top button { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 5px 10px; border: 1px solid #fff; background: #fff; color: #000; cursor: pointer; font: inherit; }
+.control-top button i { width: 9px; height: 9px; border: 1px solid #000; background: #000; }
+.control-top button[aria-pressed="false"] { background: #000; color: #fff; }
+.control-top button[aria-pressed="false"] i { background: #fff; }
+.study-controls label { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 12px 0; font-size: 10px; }
+.study-controls output { text-align: right; }
+.study-controls input { grid-column: 1 / -1; width: 100%; accent-color: #fff; }
+.study-controls p { margin: 12px 0 0; font-size: 9px; line-height: 1.7; color: #ddd; }
+.study-caption { right: clamp(16px, 5vw, 64px); bottom: 24px; left: clamp(18px, 5vw, 68px); display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .12em; text-shadow: 0 2px 7px #000; }
+.scene-error { right: 18px; bottom: 60px; left: 18px; padding: 14px; border: 1px solid #fff; background: #000; font-size: 13px; }
+@media (max-width: 700px) {
+  .study-shell { min-height: 130svh; }
+  #light-scene { height: 130svh; min-height: 130svh; }
+  .study-heading { top: 18px; left: 16px; right: 16px; }
+  .study-heading a { margin-bottom: 10px; }
+  .study-heading h1 { font-size: 25px; }
+  .study-controls { top: auto; right: 16px; bottom: 55px; left: 16px; width: auto; }
+  .study-controls p { font-size: 10px; }
+  .study-caption { right: 16px; bottom: 18px; left: 16px; font-size: 8px; }
+}

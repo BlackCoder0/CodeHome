@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>吊灯光照研究 · 独立样板</title>
+  <link rel="stylesheet" href="lamp-study.css">
+</head>
+<body>
+  <main class="study-shell">
+    <canvas id="light-scene" aria-label="可拖动的三维吊灯，带有实时光照与阴影"></canvas>
+    <header class="study-heading">
+      <a href="../index.html#article-zone">← 返回书籍长廊</a>
+      <p>LIGHT STUDY / 01</p>
+      <h1>灯光落在最上层</h1>
+      <span>实时光照 · 可见光束 · 动态投影</span>
+    </header>
+    <section class="study-controls" aria-label="吊灯控制">
+      <div class="control-top"><span>阅读吊灯</span><button id="power" type="button" aria-pressed="true"><i></i><span>熄灯</span></button></div>
+      <label>光束角 <output id="angle-value">38°</output><input id="angle" type="range" min="18" max="58" value="38"></label>
+      <label>亮度 <output id="brightness-value">1.0</output><input id="brightness" type="range" min="30" max="140" value="100"></label>
+      <p>按住并拖动灯罩使它摆动。光束会覆盖在书页和桌面最上层，桌面物体仍会投下动态影子。</p>
+    </section>
+    <div class="study-caption"><span>DRAG THE SHADE</span><span>WEBGL / SHADOW MAP</span></div>
+    <div class="scene-error" id="scene-error" hidden>3D 灯光无法初始化。请在支持 WebGL 的浏览器中打开此页。</div>
+  </main>
+  <script type="module" src="lamp-study.js?v=2"></script>
+</body>
+</html>
