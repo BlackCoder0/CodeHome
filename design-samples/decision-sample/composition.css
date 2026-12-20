@@ -247,3 +247,32 @@ body[data-embedded="true"] .hybrid-reading-room .open-book {
   body[data-embedded="true"] .hybrid-lamp-stage { height: 540px; min-height: 540px; }
   body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { margin-top: -220px; }
 }
+
+/* Bring the lamp canopy close to the shelf and cast its light in front. */
+body[data-embedded="true"] .hybrid-lamp-stage {
+  position: relative;
+  z-index: 5;
+  height: 470px;
+  min-height: 470px;
+  overflow: visible;
+}
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  min-height: 100%;
+  background: transparent;
+}
+body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room {
+  z-index: 3;
+  margin-top: -410px;
+  padding-top: 0;
+}
+body[data-embedded="true"] .hybrid-reading-room .bookshelf-wrap,
+body[data-embedded="true"] .hybrid-reading-room .open-book {
+  z-index: 3;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage { height: 400px; min-height: 400px; }
+  body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { margin-top: -345px; }
+}
