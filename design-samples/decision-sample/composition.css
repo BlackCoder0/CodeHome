@@ -276,3 +276,40 @@ body[data-embedded="true"] .hybrid-reading-room .open-book {
   body[data-embedded="true"] .hybrid-lamp-stage { height: 400px; min-height: 400px; }
   body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { margin-top: -345px; }
 }
+
+/* Let only the lamp and its cone blend over the room, never a black iframe. */
+body[data-embedded="true"] .hybrid-lamp-stage { background: transparent !important; }
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  width: 125%;
+  height: 125%;
+  min-height: 0;
+  margin-top: -28px;
+  margin-left: -12.5%;
+  mix-blend-mode: screen;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+    width: 135%;
+    height: 135%;
+    margin-top: -24px;
+    margin-left: -17.5%;
+  }
+}
+
+body[data-embedded="true"] .hybrid-lamp-stage {
+  background: transparent !important;
+}
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  width: 140%;
+  height: 140%;
+  margin-top: -28px;
+  margin-left: -20%;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+    width: 150%;
+    height: 150%;
+    margin-top: -24px;
+    margin-left: -25%;
+  }
+}

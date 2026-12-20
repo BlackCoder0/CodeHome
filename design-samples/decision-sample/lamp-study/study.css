@@ -71,3 +71,15 @@ body[data-lamp-only="true"] .surface::before { display: none !important; }
 body[data-lamp-only="true"] .surface > * { visibility: hidden !important; opacity: 0 !important; }
 body[data-lamp-only="true"] main { height: 100svh !important; min-height: 540px !important; grid-template-rows: auto minmax(0, 1fr) auto !important; }
 body[data-lamp-only="true"] .stage { height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; }
+
+/* The hybrid page provides its own room behind this transparent lamp layer. */
+html:has(body[data-lamp-only="true"]),
+body[data-lamp-only="true"] {
+  background: transparent !important;
+}
+body[data-lamp-only="true"] main,
+body[data-lamp-only="true"] .stage,
+body[data-lamp-only="true"] canvas {
+  background: transparent !important;
+}
+
