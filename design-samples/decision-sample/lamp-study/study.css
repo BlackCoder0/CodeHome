@@ -63,3 +63,11 @@ body[data-embed="true"] .book-copy{font-size:16px;font-weight:400;line-height:1.
 body[data-embed="true"] .book-page-left .book-copy-left{position:absolute;top:135px;right:36px;bottom:30px;left:36px;min-height:0;max-height:none;padding:0 4px;font-family:"Microsoft YaHei","Noto Sans SC",Arial,sans-serif;font-size:15px;font-weight:400;line-height:1.55;letter-spacing:.015em;white-space:pre-line;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#000 #fff;-webkit-text-stroke:0;text-shadow:none}
 body[data-embed="true"] .book-page-left .book-tags{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;height:auto;min-height:94px;padding:12px;font-size:13px;line-height:1.5}
 body[data-embed="true"] .book-page-left .book-tags span{border:1px solid #000;padding:5px 10px}
+
+
+/* Hybrid preview: keep the 4411 lamp and its lighting controls, leave the bookshelf to the 4397 reader. */
+body[data-lamp-only="true"] .surface { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+body[data-lamp-only="true"] .surface::before { display: none !important; }
+body[data-lamp-only="true"] .surface > * { visibility: hidden !important; opacity: 0 !important; }
+body[data-lamp-only="true"] main { height: 100svh !important; min-height: 540px !important; grid-template-rows: auto minmax(0, 1fr) auto !important; }
+body[data-lamp-only="true"] .stage { height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; }

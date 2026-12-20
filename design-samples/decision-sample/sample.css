@@ -1,6 +1,6 @@
 @font-face {
   font-family:Pixel;
-  src:url('../../public/fonts/PressStart2P-1.ttf') format('truetype');
+  src:url('../pixel-assets/PressStart2P-1.ttf') format('truetype');
   font-display:swap
 }
 

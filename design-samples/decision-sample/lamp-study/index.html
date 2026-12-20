@@ -11,7 +11,7 @@
   <div id="root"></div>
   <script src="../../pixel-assets/content.js"></script>
   <script>window.pixelContent=pixelContent;</script>
-  <script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.dataset.embed='true';</script>
-  <script src="room.js?v=42"></script>
+  <script>const params=new URLSearchParams(location.search);if(params.get('embed')==='1')document.body.dataset.embed='true';if(params.get('lampOnly')==='1')document.body.dataset.lampOnly='true';</script>
+  <script src="room.js?v=43"></script>
 </body>
 </html>

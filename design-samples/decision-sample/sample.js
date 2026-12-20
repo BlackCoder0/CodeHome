@@ -1,11 +1,11 @@
 const projects = [
-  { name: 'bilibili-vue', type: 'Vue / 前后端分离', description: '弹幕视频站前端，包含视频播放、弹幕轨道、用户登录和 API 连接。', image: '/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_vue']] },
-  { name: 'bilibili-web', type: 'Spring Boot / 后端', description: '弹幕视频站后端，为用户、视频、评论和弹幕提供数据接口。', image: '/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_web']] },
-  { name: 'myDiary', type: 'Android / Java', description: '借鉴《你的名字》的 Android 日记应用，支持地图位置记录。', image: '/assets/project/mydiary.webp', links: [['GitHub', 'https://github.com/BlackCoder0/myDiary'], ['演示', 'https://www.bilibili.com/video/BV1wdEYzfEYd/']] },
-  { name: 'student-system', type: 'Java / MVC', description: '用于学生、教师和课程管理的 Java Web 课程设计。', image: '/assets/project/stusym.webp', links: [['GitHub', 'https://github.com/BlackCoder0/Wuyi_StuSym']] },
-  { name: 'arkpoints', type: 'HTML / Canvas', description: '从《明日方舟》官方网站的粒子效果获得灵感制作的交互模拟。', image: '/assets/project/arkpoints.png', links: [['网站', 'https://arkpoints.top'], ['GitHub', 'https://github.com/BlackCoder0/Arknights-FlowingPoints']] },
-  { name: 'MadokaRunes', type: 'Vue 3 / Vite', description: '《魔法少女小圆》同人地图及字体小工具。', image: '/assets/project/MadokaRunes.png', links: [['网站', 'https://madorunes.cn'], ['GitHub', 'https://github.com/BlackCoder0/Madoka-Runes']] },
-  { name: 'CodeHome', type: 'Next.js / Three.js', description: '正在重构的个人网站，记录项目、文章与日常兴趣。', image: '/assets/logo/正方形.webp', links: [['网站', 'https://coderains.cn'], ['GitHub', 'https://github.com/BlackCoder0/CodeHome']] },
+  { name: 'bilibili-vue', type: 'Vue / 前后端分离', description: '弹幕视频站前端，包含视频播放、弹幕轨道、用户登录和 API 连接。', image: '../../public/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_vue']] },
+  { name: 'bilibili-web', type: 'Spring Boot / 后端', description: '弹幕视频站后端，为用户、视频、评论和弹幕提供数据接口。', image: '../../public/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_web']] },
+  { name: 'myDiary', type: 'Android / Java', description: '借鉴《你的名字》的 Android 日记应用，支持地图位置记录。', image: '../../public/assets/project/mydiary.webp', links: [['GitHub', 'https://github.com/BlackCoder0/myDiary'], ['演示', 'https://www.bilibili.com/video/BV1wdEYzfEYd/']] },
+  { name: 'student-system', type: 'Java / MVC', description: '用于学生、教师和课程管理的 Java Web 课程设计。', image: '../../public/assets/project/stusym.webp', links: [['GitHub', 'https://github.com/BlackCoder0/Wuyi_StuSym']] },
+  { name: 'arkpoints', type: 'HTML / Canvas', description: '从《明日方舟》官方网站的粒子效果获得灵感制作的交互模拟。', image: '../../public/assets/project/arkpoints.png', links: [['网站', 'https://arkpoints.top'], ['GitHub', 'https://github.com/BlackCoder0/Arknights-FlowingPoints']] },
+  { name: 'MadokaRunes', type: 'Vue 3 / Vite', description: '《魔法少女小圆》同人地图及字体小工具。', image: '../../public/assets/project/MadokaRunes.png', links: [['网站', 'https://madorunes.cn'], ['GitHub', 'https://github.com/BlackCoder0/Madoka-Runes']] },
+  { name: 'CodeHome', type: 'Next.js / Three.js', description: '正在重构的个人网站，记录项目、文章与日常兴趣。', image: '../../public/assets/logo/正方形.webp', links: [['网站', 'https://coderains.cn'], ['GitHub', 'https://github.com/BlackCoder0/CodeHome']] },
 ];
 
 const articles = typeof pixelContent !== 'undefined' ? pixelContent.articles : [];
@@ -29,8 +29,6 @@ let activeFolderTitle = '项目';
 let activeUtilityApp = null;
 let articleDetailPages = [];
 let articleDetailIndex = 0;
-let detailRequest = 0;
-let detailArticle;
 let folderHistory = [];
 let folderHistoryIndex = -1;
 let activeArticle;
@@ -62,7 +60,7 @@ function selectFile(index) {
   previewCard.replaceChildren();
   if (file.image) {
     const image = document.createElement('img');
-    image.src = '../../public' + file.image;
+    image.src = file.image;
     image.alt = '';
     image.loading = 'lazy';
     previewCard.append(image);
@@ -344,8 +342,7 @@ function renderBooks() {
     book.dataset.articleId = article.id;
     book.dataset.category = article.category;
     book.setAttribute('aria-label', '翻开《' + article.title + '》');
-    book.setAttribute('aria-pressed', String(activeArticle === article));
-    book.classList.toggle('selected', activeArticle === article);
+    book.setAttribute('aria-pressed', 'false');
     const solid = document.createElement('span');
     solid.className = 'book-solid';
     solid.setAttribute('aria-hidden', 'true');
@@ -380,7 +377,7 @@ function renderBooks() {
     category.textContent = article.category;
     spineContent.append(date, title, category);
     book.append(spineContent);
-    book.addEventListener('click', (event) => openArticle(article, book, event.isTrusted));
+    book.addEventListener('click', () => openArticle(article, book));
     bookshelf.lastElementChild.append(book);
   });
   document.querySelector('#article-count').textContent = String(visibleArticles.length).padStart(2, '0');
@@ -553,29 +550,29 @@ async function loadArticle(article, request) {
   articlePages = collectArticleBlocks(sourceArticle, article, articleUrl, publicRoot);
   activePage = 0;
   bookCopy.dataset.state = 'ready';
-  pageCaption.textContent = article.tags.join(' · ');
+  pageCaption.textContent = article.subtitle;
   const count = [...sourceArticle.textContent].filter((character) => !/\s/u.test(character)).length;
   bookLocation.textContent = count.toLocaleString('zh-CN') + ' 字 · ' + article.title;
   showPage(0, 'next');
   await Promise.all([...bookCopy.querySelectorAll('img')].map((image) => image.decode().catch(() => undefined)));
 }
 
-async function openArticle(article, book, animate = true) {
+async function openArticle(article, book) {
   const request = ++articleRequest;
   activeArticle = article;
+  const routeHash = '#article-' + encodeURIComponent(article.id);
+  if (location.hash !== routeHash) history.replaceState(null, '', routeHash);
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: 'coderains-article-route', hash: routeHash }, location.origin);
+  }
   activePage = 0;
   articlePages = [];
-  previousPage.disabled = nextPage.disabled = true;
   if (activeFlight) activeFlight.cancel();
-  const offset = book.getBoundingClientRect().left - bookshelf.getBoundingClientRect().left;
-  if (offset < 0 || offset + book.offsetWidth > bookshelf.clientWidth) {
-    bookshelf.scrollLeft += offset - (bookshelf.clientWidth - book.offsetWidth) / 2;
-  }
   bookshelf.querySelectorAll('.shelf-book').forEach((item) => {
     item.classList.toggle('selected', item === book);
     item.setAttribute('aria-pressed', String(item === book));
   });
-  if (animate && !reducedMotion.matches) {
+  if (!reducedMotion.matches) {
     const start = book.getBoundingClientRect();
     const end = openBook.getBoundingClientRect();
     const flight = book.cloneNode(true);
@@ -601,14 +598,14 @@ async function openArticle(article, book, animate = true) {
     }
     flight.remove();
     book.classList.remove('is-pulling');
-    if (request !== articleRequest) return;
     activeFlight = undefined;
+    if (request !== articleRequest) return;
   }
   openTitle.textContent = article.title;
   openSubtitle.textContent = article.subtitle;
   bookEdition.textContent = article.category.toUpperCase() + ' / ' + article.publishDate.slice(0, 7);
-  openBook.dataset.state = animate ? 'opening' : 'open';
-  if (animate && !reducedMotion.matches) {
+  openBook.dataset.state = 'opening';
+  if (!reducedMotion.matches) {
     await openBook.animate([
       { transform: 'perspective(1800px) rotateX(7deg) scale(.97)', opacity: 0.72 },
       { transform: 'perspective(1800px) rotateX(0) scale(1)', opacity: 1 },
@@ -633,22 +630,20 @@ function setPage(direction) {
   showPage(activePage + (direction === 'next' ? 1 : -1), direction);
 }
 
-previousPage?.addEventListener('click', () => setPage('previous'));
-nextPage?.addEventListener('click', () => setPage('next'));
-bookCopy?.addEventListener('keydown', (event) => {
+previousPage.addEventListener('click', () => setPage('previous'));
+nextPage.addEventListener('click', () => setPage('next'));
+bookCopy.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft' && activePage > 0) setPage('previous');
   if (event.key === 'ArrowRight' && activePage < articlePages.length - 1) setPage('next');
 });
-if (bookshelf) {
+renderBooks();
+window.matchMedia('(max-width: 520px)').addEventListener('change', renderBooks);
+window.matchMedia('(min-width: 521px) and (max-width: 860px)').addEventListener('change', renderBooks);
+document.querySelectorAll('[data-book-category]').forEach((button) => button.addEventListener('click', () => {
+  activeBookCategory = button.dataset.bookCategory;
+  document.querySelectorAll('[data-book-category]').forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
   renderBooks();
-  window.matchMedia('(max-width: 520px)').addEventListener('change', renderBooks);
-  window.matchMedia('(min-width: 521px) and (max-width: 860px)').addEventListener('change', renderBooks);
-  document.querySelectorAll('[data-book-category]').forEach((button) => button.addEventListener('click', () => {
-    activeBookCategory = button.dataset.bookCategory;
-    document.querySelectorAll('[data-book-category]').forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
-    renderBooks();
-  }));
-}
+}));
 
 function syncFolderNavigation() {
   document.querySelector('#toolbar-back').disabled = folderHistoryIndex <= 0;
@@ -687,7 +682,7 @@ function openProjectDetails(file) {
   content.replaceChildren();
   if (file.image) {
     const image = document.createElement('img');
-    image.src = '../../public' + file.image;
+    image.src = file.image;
     image.alt = file.name + ' 项目预览图';
     image.className = 'project-detail-image';
     content.append(image);
@@ -727,8 +722,8 @@ document.querySelector('#project-detail-back').addEventListener('click', () => {
 
 async function openArticleDetails(article) {
   if (!article) return;
-  const request = ++detailRequest;
-  detailArticle = article;
+  const request = ++articleRequest;
+  activeArticle = article;
   articleDetailPages = [];
   articleDetailIndex = 0;
   explorer.dataset.projectDetail = 'false';
@@ -745,12 +740,12 @@ async function openArticleDetails(article) {
     const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
     const sourceArticle = parsed.querySelector('article');
     if (!sourceArticle) throw new Error('文章内容为空');
-    if (request !== detailRequest) return;
+    if (request !== articleRequest) return;
     articleDetailPages = collectArticleBlocks(sourceArticle, article, articleUrl, publicRoot);
     articleDetailIndex = 0;
     renderArticleDetailPage();
   } catch {
-    if (request !== detailRequest) return;
+    if (request !== articleRequest) return;
     content.replaceChildren(Object.assign(document.createElement('p'), { textContent: '文章暂时无法载入，请返回列表后重试。' }));
     document.querySelector('#article-detail-page').textContent = '—';
   }
@@ -761,11 +756,11 @@ function renderArticleDetailPage() {
   const heading = document.createElement('header');
   heading.className = 'article-detail-title';
   const subtitle = document.createElement('p');
-  subtitle.textContent = detailArticle.subtitle || '';
+  subtitle.textContent = activeArticle.subtitle || '';
   const title = document.createElement('h2');
-  title.textContent = detailArticle.title;
+  title.textContent = activeArticle.title;
   const meta = document.createElement('span');
-  meta.textContent = detailArticle.publishDate + ' · ' + detailArticle.category;
+  meta.textContent = activeArticle.publishDate + ' · ' + activeArticle.category;
   heading.append(meta, title, subtitle);
   const body = document.createElement('div');
   body.className = 'article-detail-page';

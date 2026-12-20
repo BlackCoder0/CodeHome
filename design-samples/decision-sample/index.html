@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>晓雨的像素书房 · CodeRains</title>
+  <title>CodeRains · 两区外观拍板样板</title>
   <link rel="stylesheet" href="sample.css">
-  <link rel="stylesheet" href="visual-refinement.css">
-  <link rel="stylesheet" href="composition.css?v=8">
+  <link rel="stylesheet" href="composition.css?v=hybrid1">
 </head>
-<body data-project-view="wide" data-embedded="true">
+<body data-project-view="wide">
+  <script>if(new URLSearchParams(location.search).get("embed")==="1")document.body.dataset.embedded="true";</script>
   <header class="sample-header">
-    <a class="brand" href="#project-zone"><span class="brand-mark" aria-hidden="true">▦</span> CODERAINS / 晓雨的个人站</a>
-    <p>项目、文章与日常记录 · 黑白像素书房</p>
+    <a class="brand" href="#project-zone"><span class="brand-mark" aria-hidden="true">▦</span> CODERAINS / 视觉拍板样板</a>
+    <p>项目区 + 文章区 · 黑白像素语言</p>
   </header>
 
   <main>
     <section class="decision-intro" aria-labelledby="page-title">
-      <div><p class="kicker">CODERAINS / PERSONAL DESK</p><h1 id="page-title">来我的像素书房，<br><em>看看项目与文章。</em></h1></div>
-      <p class="intro-note">项目文件夹、文章书架和书房里的其他区域，都从这里开始浏览。电脑桌面可以直接操作，书架里的书可以抽出翻阅。</p>
+      <div><p class="kicker">VISUAL STUDY / 02 AREAS</p><h1 id="page-title">把真实物件，<br><em>放进一张像素纸上。</em></h1></div>
+      <p class="intro-note">这是一次两区的交互样板。显示器里是可操作的 Windows 桌面，灯下的书会从书架抽出，成为能逐页读完的文章。</p>
     </section>
 
     <section class="sample-section project-zone" id="project-zone" aria-labelledby="project-title">
@@ -133,19 +133,23 @@
     </section>
 
     <section class="sample-section article-zone" id="article-zone" data-shelf-style="spines" data-book-layout="wide" aria-labelledby="article-title">
-      <div class="section-rail">
-        <p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2>
-        <p>文章沿书脊收纳，抽出后在宽阔书页上逐页阅读。拖动灯罩可让它摇晃，点击灯罩可开关暖光。</p>
-        <span class="section-rule" aria-hidden="true"></span><p class="microcopy">V31 WARM LIGHT · LARGE TYPE · FULL STORIES</p>
+      <div class="section-rail"><p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2><p>书架沿书脊收纳文章，抽出后展开阅读；上方保留 4411 的可摆动暖光吊灯。</p><span class="section-rule" aria-hidden="true"></span><p class="microcopy">hanging light · expandable shelf · readable page</p></div>
+      <div class="reading-room hybrid-reading-room">
+      <div class="lamp-study-frame-wrap hybrid-lamp-stage">
+        <iframe class="lamp-study-frame" id="lamp-study-frame" title="4411 暖光吊灯" src="lamp-study/index.html?study=iteration2&amp;v=42&amp;embed=1&amp;lampOnly=1#warm" loading="eager"></iframe>
       </div>
-      <div class="lamp-study-frame-wrap">
-        <iframe class="lamp-study-frame" id="lamp-study-frame" title="书脊长廊、可抽出的文章与暖光吊灯" src="lamp-study/index.html?study=iteration2&amp;v=42&amp;embed=1#warm" loading="eager"></iframe>
+      <div class="legacy-reading-room">
+<div class="bookshelf-wrap"><header class="shelf-header"><span>个人书架 / 文章存档</span><span><b id="article-count">06</b> 本</span></header><nav class="shelf-categories" aria-label="按文章分类筛选"><button type="button" data-book-category="all" aria-pressed="true">全部</button><button type="button" data-book-category="life" aria-pressed="false">生活</button><button type="button" data-book-category="chat" aria-pressed="false">记录</button><button type="button" data-book-category="study" aria-pressed="false">学习</button><button type="button" data-book-category="other" aria-pressed="false">其他</button></nav><div class="bookshelf" id="bookshelf" aria-label="文章书柜"></div></div>
+        <article class="open-book" id="open-book" data-state="closed" aria-labelledby="open-book-title">
+          <div class="book-page book-page-left"><span class="page-kicker" id="book-edition">ARTICLE / 2025</span><h3 id="open-book-title">从书架选一篇文章</h3><p class="book-subtitle" id="open-book-subtitle">文章会在这里展开</p><div class="page-drawing" aria-hidden="true"><span class="phone-shape"></span><span class="crack crack-a"></span><span class="crack crack-b"></span><span class="crack crack-c"></span></div><p class="page-caption" id="page-caption">挑一本书开始读。</p><span class="page-number" id="page-number">—</span></div>
+          <div class="book-page book-page-right"><div class="book-running"><span>晓雨 / 阅读记录</span><span id="book-progress">选择一本书</span></div><div class="book-copy" id="book-copy" tabindex="0" aria-live="polite"><p>单击书架上的一本书，看看书脊怎样离开原位。</p></div><div class="book-footer"><button type="button" data-book-page="prev" disabled>← 上一页</button><span id="book-location" aria-live="polite">文章正文按照阅读版面分页</span><button type="button" data-book-page="next" disabled>下一页 →</button></div></div>
+        </article>
+      </div>
       </div>
     </section>
   </main>
-  <footer class="sample-footer"><span>CodeRains · 晓雨的个人网站</span><a href="#project-zone">回到项目区 ↑</a></footer>
+  <footer class="sample-footer"><span>两区交互样板 / 供设计评审</span><a href="#project-zone">回到项目区 ↑</a></footer>
   <script src="../pixel-assets/content.js"></script>
-  <script src="sample.js?v=10"></script>
-  <script src="warm-light.js?v=4"></script>
+  <script src="sample.js?v=7"></script>
 </body>
 </html>
