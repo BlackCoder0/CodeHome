@@ -285,7 +285,7 @@ body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
   min-height: 0;
   margin-top: -28px;
   margin-left: -12.5%;
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
 }
 @media (max-width: 680px) {
   body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
@@ -300,133 +300,41 @@ body[data-embedded="true"] .hybrid-lamp-stage {
   background: transparent !important;
 }
 body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
-  width: 140%;
-  height: 140%;
-  margin-top: -28px;
-  margin-left: -20%;
+  width: 100%;
+  height: 100%;
+  margin: 0;
 }
 @media (max-width: 680px) {
   body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
-    width: 150%;
-    height: 150%;
-    margin-top: -24px;
-    margin-left: -25%;
+    width: 100%;
+    height: 100%;
+    margin: 0;
   }
 }
 
-/* Parent-page lamp layer: transparent, large enough to light shelf and book. */
-body[data-embedded="true"] .hybrid-reading-room {
-  position: relative;
-  display: block;
-  min-width: 0;
-  isolation: isolate;
-}
-body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room {
-  position: relative;
-  z-index: 3;
-  gap: 22px;
-  margin: 0;
-  padding: 142px 0 48px;
-}
-body[data-embedded="true"] .hybrid-lamp-stage {
+body[data-embedded="true"] .hybrid-lamp-stage { mix-blend-mode: screen; pointer-events: none; }
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame { pointer-events: none; }
+body[data-embedded="true"] .hybrid-lamp-grip {
+  pointer-events: auto;
   position: absolute;
   z-index: 8;
-  inset: 0 0 auto;
-  height: 0;
-  overflow: visible;
-  pointer-events: none;
-  background: transparent;
-}
-body[data-embedded="true"] .hybrid-light-beam {
-  position: absolute;
-  z-index: 6;
-  top: 86px;
-  left: 50%;
-  width: min(1160px, 115vw);
-  height: 1280px;
-  transform: translateX(-50%);
-  transform-origin: 50% 0;
-  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
-  background:
-    radial-gradient(ellipse at 50% 5%, rgba(255,255,255,.30), transparent 62%),
-    linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.08) 56%, rgba(255,255,255,.025));
-  mix-blend-mode: screen;
-  pointer-events: none;
-  transition: opacity .3s;
-}
-body[data-embedded="true"] .hybrid-lamp {
-  position: absolute;
-  z-index: 9;
-  top: 4px;
-  left: 50%;
-  width: 210px;
-  height: 132px;
-  padding: 0;
+  top: 18px;
+  left: calc(50% - 86px);
+  width: 172px;
+  height: 82px;
   border: 0;
+  padding: 0;
   background: transparent;
-  transform: translateX(-50%) rotate(var(--hybrid-lamp-angle, 0deg));
-  transform-origin: 50% 0;
-  filter: drop-shadow(3px 4px 0 #000);
   cursor: grab;
-  pointer-events: auto;
   touch-action: none;
 }
-body[data-embedded="true"] .hybrid-lamp:active { cursor: grabbing; }
-body[data-embedded="true"] .hybrid-lamp-cord {
-  position: absolute;
-  top: -3px;
-  left: calc(50% - 2px);
-  width: 4px;
-  height: 52px;
-  background: #fff;
-  border-inline: 1px solid #000;
-}
-body[data-embedded="true"] .hybrid-lamp svg {
-  position: absolute;
-  top: 35px;
-  left: 0;
-  width: 100%;
-  height: 95px;
-}
-body[data-embedded="true"] .hybrid-lamp-toggle {
-  position: absolute;
-  z-index: 10;
-  top: 20px;
-  right: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 38px;
-  padding: 6px 10px;
-  border: 2px solid #fff;
-  background: #000;
-  color: #fff;
-  font: 11px var(--pixel);
-  pointer-events: auto;
-}
-body[data-embedded="true"] .hybrid-lamp-toggle i {
-  width: 25px;
-  height: 13px;
-  border: 2px solid currentColor;
-}
-body[data-embedded="true"] .hybrid-lamp-toggle i::after {
-  content: "";
-  display: block;
-  width: 7px;
-  height: 7px;
-  margin: 1px;
-  background: currentColor;
-  transition: transform .2s;
-}
-body[data-embedded="true"] .hybrid-lamp-toggle[aria-pressed="false"] i::after { transform: translateX(11px); }
-body[data-embedded="true"] .hybrid-reading-room.is-lamp-off .hybrid-light-beam { opacity: 0; }
-body[data-embedded="true"] .hybrid-reading-room.is-lamp-off .hybrid-lamp { filter: grayscale(1) brightness(.62); }
-body[data-embedded="true"] .hybrid-lamp-toggle:focus-visible,
-body[data-embedded="true"] .hybrid-lamp:focus-visible { outline: 2px dashed #fff; outline-offset: 4px; }
+body[data-embedded="true"] .hybrid-lamp-grip:active { cursor: grabbing; }
+body[data-embedded="true"] .hybrid-lamp-grip:focus-visible { outline: 2px dashed #fff; outline-offset: 3px; }
 @media (max-width: 680px) {
-  body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { padding-top: 125px; }
-  body[data-embedded="true"] .hybrid-lamp { width: 178px; height: 118px; }
-  body[data-embedded="true"] .hybrid-lamp svg { top: 29px; height: 86px; }
-  body[data-embedded="true"] .hybrid-light-beam { top: 76px; width: 145vw; height: 1500px; }
-  body[data-embedded="true"] .hybrid-lamp-toggle { top: 10px; right: 8px; }
+  body[data-embedded="true"] .hybrid-lamp-grip {
+    top: 10px;
+    left: calc(50% - 78px);
+    width: 156px;
+    height: 80px;
+  }
 }

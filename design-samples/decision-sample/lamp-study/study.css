@@ -75,6 +75,7 @@ body[data-lamp-only="true"] .stage { height: auto !important; min-height: 0 !imp
 /* The hybrid page provides its own room behind this transparent lamp layer. */
 html:has(body[data-lamp-only="true"]),
 body[data-lamp-only="true"] {
+  color-scheme: light !important;
   background: transparent !important;
 }
 body[data-lamp-only="true"] main,
@@ -83,3 +84,24 @@ body[data-lamp-only="true"] canvas {
   background: transparent !important;
 }
 
+
+/* Embedded lamp-only view: keep the original interactive canvas, not its demo UI. */
+body[data-lamp-only="true"] main {
+  display: block !important;
+  width: 100%;
+  height: 100svh !important;
+  min-height: 0 !important;
+  max-width: none;
+  padding: 0;
+}
+body[data-lamp-only="true"] header,
+body[data-lamp-only="true"] footer,
+body[data-lamp-only="true"] .status {
+  display: none !important;
+}
+body[data-lamp-only="true"] .stage {
+  width: 100%;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: visible;
+}

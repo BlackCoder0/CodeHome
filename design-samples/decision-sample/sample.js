@@ -987,32 +987,30 @@ document.querySelectorAll('.desktop-icon[data-app]').forEach((button) => {
 });
 document.querySelectorAll('.start-menu [data-app]').forEach((button) => button.addEventListener('click', () => openUtilityApp(button.dataset.app)));
 
-const hybridReadingRoom = document.querySelector('.hybrid-reading-room');
-const hybridLamp = document.querySelector('.hybrid-lamp');
-const hybridLampToggle = document.querySelector('.hybrid-lamp-toggle');
-let hybridLampDrag;
-let hybridLampMoved = false;
-hybridLampToggle?.addEventListener('click', () => {
-  const isOn = hybridLampToggle.getAttribute('aria-pressed') !== 'true';
-  hybridLampToggle.setAttribute('aria-pressed', String(isOn));
-  hybridLampToggle.querySelector('span').textContent = isOn ? '灯光' : '关灯';
-  hybridReadingRoom?.classList.toggle('is-lamp-off', !isOn);
-});
-hybridLamp?.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0) return;
-  hybridLampDrag = { x: event.clientX, angle: Number.parseFloat(hybridLamp.style.getPropertyValue('--hybrid-lamp-angle')) || 0 };
-  hybridLampMoved = false;
-  hybridLamp.setPointerCapture(event.pointerId);
-});
-hybridLamp?.addEventListener('pointermove', (event) => {
-  if (!hybridLampDrag) return;
-  const delta = event.clientX - hybridLampDrag.x;
-  if (Math.abs(delta) > 4) hybridLampMoved = true;
-  hybridLamp.style.setProperty('--hybrid-lamp-angle', Math.max(-13, Math.min(13, hybridLampDrag.angle + delta * .12)) + 'deg');
-});
-hybridLamp?.addEventListener('pointerup', () => { hybridLampDrag = undefined; });
-hybridLamp?.addEventListener('pointercancel', () => { hybridLampDrag = undefined; });
-hybridLamp?.addEventListener('click', () => {
-  if (!hybridLampMoved) hybridLampToggle?.click();
-  hybridLampMoved = false;
-});
+(function connectHybridLampPointer(){
+  const frame=document.getElementById('lamp-study-frame');
+  const grip=document.querySelector('.hybrid-lamp-grip');
+  if(!frame||!grip)return;
+  let activePointer=null;
+  function forward(type,event){
+    const rect=frame.getBoundingClientRect();
+    frame.contentWindow?.postMessage({source:'hybrid-lamp-pointer',type,x:event.clientX-rect.left,y:event.clientY-rect.top},location.origin);
+  }
+  grip.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    event.preventDefault();
+    activePointer=event.pointerId;
+    grip.setPointerCapture(event.pointerId);
+    forward('pointerdown',event);
+  });
+  grip.addEventListener('pointermove',event=>{if(activePointer===event.pointerId)forward('pointermove',event);});
+  function finish(event){if(activePointer!==event.pointerId)return;forward(event.type==='pointercancel'?'pointercancel':'pointerup',event);activePointer=null;}
+  grip.addEventListener('pointerup',finish);
+  grip.addEventListener('pointercancel',finish);
+  grip.addEventListener('click',event=>{
+    if(event.detail!==0)return;
+    const rect=grip.getBoundingClientRect();
+    const synthetic={clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2};
+    forward('pointerdown',synthetic);forward('pointerup',synthetic);
+  });
+})();
