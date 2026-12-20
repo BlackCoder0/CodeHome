@@ -223,3 +223,27 @@ body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room {
     min-height: 460px;
   }
 }
+
+/* Align the 4411 lamp with the top of the 4397 bookshelf. */
+body[data-embedded="true"] .hybrid-lamp-stage {
+  height: 690px;
+  min-height: 690px;
+  overflow: visible;
+}
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  height: 100%;
+  pointer-events: auto;
+}
+body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room {
+  margin-top: -300px;
+  padding-top: 0;
+}
+body[data-embedded="true"] .hybrid-reading-room .bookshelf-wrap,
+body[data-embedded="true"] .hybrid-reading-room .open-book {
+  position: relative;
+  z-index: 3;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage { height: 540px; min-height: 540px; }
+  body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { margin-top: -220px; }
+}

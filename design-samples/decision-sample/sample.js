@@ -1,11 +1,11 @@
 const projects = [
-  { name: 'bilibili-vue', type: 'Vue / 前后端分离', description: '弹幕视频站前端，包含视频播放、弹幕轨道、用户登录和 API 连接。', image: '../../public/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_vue']] },
-  { name: 'bilibili-web', type: 'Spring Boot / 后端', description: '弹幕视频站后端，为用户、视频、评论和弹幕提供数据接口。', image: '../../public/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_web']] },
-  { name: 'myDiary', type: 'Android / Java', description: '借鉴《你的名字》的 Android 日记应用，支持地图位置记录。', image: '../../public/assets/project/mydiary.webp', links: [['GitHub', 'https://github.com/BlackCoder0/myDiary'], ['演示', 'https://www.bilibili.com/video/BV1wdEYzfEYd/']] },
-  { name: 'student-system', type: 'Java / MVC', description: '用于学生、教师和课程管理的 Java Web 课程设计。', image: '../../public/assets/project/stusym.webp', links: [['GitHub', 'https://github.com/BlackCoder0/Wuyi_StuSym']] },
-  { name: 'arkpoints', type: 'HTML / Canvas', description: '从《明日方舟》官方网站的粒子效果获得灵感制作的交互模拟。', image: '../../public/assets/project/arkpoints.png', links: [['网站', 'https://arkpoints.top'], ['GitHub', 'https://github.com/BlackCoder0/Arknights-FlowingPoints']] },
-  { name: 'MadokaRunes', type: 'Vue 3 / Vite', description: '《魔法少女小圆》同人地图及字体小工具。', image: '../../public/assets/project/MadokaRunes.png', links: [['网站', 'https://madorunes.cn'], ['GitHub', 'https://github.com/BlackCoder0/Madoka-Runes']] },
-  { name: 'CodeHome', type: 'Next.js / Three.js', description: '正在重构的个人网站，记录项目、文章与日常兴趣。', image: '../../public/assets/logo/正方形.webp', links: [['网站', 'https://coderains.cn'], ['GitHub', 'https://github.com/BlackCoder0/CodeHome']] },
+  { name: 'bilibili-vue', type: 'Vue / 前后端分离', description: '弹幕视频站前端，包含视频播放、弹幕轨道、用户登录和 API 连接。', image: '/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_vue']] },
+  { name: 'bilibili-web', type: 'Spring Boot / 后端', description: '弹幕视频站后端，为用户、视频、评论和弹幕提供数据接口。', image: '/assets/project/bilibili_vue.webp', links: [['GitHub', 'https://github.com/BlackCoder0/bilibili_web']] },
+  { name: 'myDiary', type: 'Android / Java', description: '借鉴《你的名字》的 Android 日记应用，支持地图位置记录。', image: '/assets/project/mydiary.webp', links: [['GitHub', 'https://github.com/BlackCoder0/myDiary'], ['演示', 'https://www.bilibili.com/video/BV1wdEYzfEYd/']] },
+  { name: 'student-system', type: 'Java / MVC', description: '用于学生、教师和课程管理的 Java Web 课程设计。', image: '/assets/project/stusym.webp', links: [['GitHub', 'https://github.com/BlackCoder0/Wuyi_StuSym']] },
+  { name: 'arkpoints', type: 'HTML / Canvas', description: '从《明日方舟》官方网站的粒子效果获得灵感制作的交互模拟。', image: '/assets/project/arkpoints.png', links: [['网站', 'https://arkpoints.top'], ['GitHub', 'https://github.com/BlackCoder0/Arknights-FlowingPoints']] },
+  { name: 'MadokaRunes', type: 'Vue 3 / Vite', description: '《魔法少女小圆》同人地图及字体小工具。', image: '/assets/project/MadokaRunes.png', links: [['网站', 'https://madorunes.cn'], ['GitHub', 'https://github.com/BlackCoder0/Madoka-Runes']] },
+  { name: 'CodeHome', type: 'Next.js / Three.js', description: '正在重构的个人网站，记录项目、文章与日常兴趣。', image: '/assets/logo/正方形.webp', links: [['网站', 'https://coderains.cn'], ['GitHub', 'https://github.com/BlackCoder0/CodeHome']] },
 ];
 
 const articles = typeof pixelContent !== 'undefined' ? pixelContent.articles : [];
@@ -29,6 +29,8 @@ let activeFolderTitle = '项目';
 let activeUtilityApp = null;
 let articleDetailPages = [];
 let articleDetailIndex = 0;
+let detailRequest = 0;
+let detailArticle;
 let folderHistory = [];
 let folderHistoryIndex = -1;
 let activeArticle;
@@ -60,7 +62,7 @@ function selectFile(index) {
   previewCard.replaceChildren();
   if (file.image) {
     const image = document.createElement('img');
-    image.src = file.image;
+    image.src = '../../public' + file.image;
     image.alt = '';
     image.loading = 'lazy';
     previewCard.append(image);
@@ -682,7 +684,7 @@ function openProjectDetails(file) {
   content.replaceChildren();
   if (file.image) {
     const image = document.createElement('img');
-    image.src = file.image;
+    image.src = '../../public' + file.image;
     image.alt = file.name + ' 项目预览图';
     image.className = 'project-detail-image';
     content.append(image);
@@ -722,8 +724,8 @@ document.querySelector('#project-detail-back').addEventListener('click', () => {
 
 async function openArticleDetails(article) {
   if (!article) return;
-  const request = ++articleRequest;
-  activeArticle = article;
+  const request = ++detailRequest;
+  detailArticle = article;
   articleDetailPages = [];
   articleDetailIndex = 0;
   explorer.dataset.projectDetail = 'false';
@@ -740,12 +742,12 @@ async function openArticleDetails(article) {
     const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
     const sourceArticle = parsed.querySelector('article');
     if (!sourceArticle) throw new Error('文章内容为空');
-    if (request !== articleRequest) return;
+    if (request !== detailRequest) return;
     articleDetailPages = collectArticleBlocks(sourceArticle, article, articleUrl, publicRoot);
     articleDetailIndex = 0;
     renderArticleDetailPage();
   } catch {
-    if (request !== articleRequest) return;
+    if (request !== detailRequest) return;
     content.replaceChildren(Object.assign(document.createElement('p'), { textContent: '文章暂时无法载入，请返回列表后重试。' }));
     document.querySelector('#article-detail-page').textContent = '—';
   }
@@ -756,11 +758,11 @@ function renderArticleDetailPage() {
   const heading = document.createElement('header');
   heading.className = 'article-detail-title';
   const subtitle = document.createElement('p');
-  subtitle.textContent = activeArticle.subtitle || '';
+  subtitle.textContent = detailArticle.subtitle || '';
   const title = document.createElement('h2');
-  title.textContent = activeArticle.title;
+  title.textContent = detailArticle.title;
   const meta = document.createElement('span');
-  meta.textContent = activeArticle.publishDate + ' · ' + activeArticle.category;
+  meta.textContent = detailArticle.publishDate + ' · ' + detailArticle.category;
   heading.append(meta, title, subtitle);
   const body = document.createElement('div');
   body.className = 'article-detail-page';
