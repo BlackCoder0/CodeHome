@@ -6,8 +6,11 @@
   <meta name="color-scheme" content="dark light">
   <title>CodeRains · 两区外观拍板样板</title>
   <link rel="stylesheet" href="sample.css">
+  <link rel="stylesheet" href="project-visual-refinement.css">
+  <link rel="stylesheet" href="composition.css?v=original-lamp67">
 </head>
 <body data-project-view="wide">
+  <script>if(new URLSearchParams(location.search).get("embed")==="1")document.body.dataset.embedded="true";</script>
   <header class="sample-header">
     <a class="brand" href="#project-zone"><span class="brand-mark" aria-hidden="true">▦</span> CODERAINS / 视觉拍板样板</a>
     <p>项目区 + 文章区 · 黑白像素语言</p>
@@ -22,21 +25,44 @@
     <section class="sample-section project-zone" id="project-zone" aria-labelledby="project-title">
       <div class="section-rail">
         <p class="kicker">01 / PROJECTS</p><h2 id="project-title">做过的项目</h2>
-        <p>桌面上的项目只是普通文件夹。电脑外壳承担空间感，窗口承担浏览。</p><span class="section-rule" aria-hidden="true"></span>
-        <p class="microcopy">实体 CRT · Windows desktop · file explorer</p>
+        <p>一台放在书桌上的电脑，收着项目文件和几种小应用。</p><span class="section-rule" aria-hidden="true"></span>
+        <p class="microcopy">V1 电脑 · V4b 书桌与便签墙</p>
       </div>
       <div class="room">
         <div class="room-backwall" aria-hidden="true">
-          <div class="room-window"><span></span><span></span><span></span><i class="window-sill"></i></div>
-          <div class="wall-cabinet"><i></i><i></i><i></i><span></span></div>
-          <div class="desk-notice"><b>本周</b><i></i><i></i><i></i><span>MON　 TUE　 WED</span></div>
-          <div class="wall-outlet"><i></i><i></i></div>
+          <div class="wall-notes">
+            <article class="wall-paper note-pinned">
+              <span>MON / 待办</span><b>上线前再检查一遍</b>
+              <i></i><i></i><small>接口 · 样式 · 早点睡</small>
+            </article>
+            <article class="wall-paper note-doodle">
+              <svg viewBox="0 0 90 58"><path d="M8 45q15-25 31-10l12-19q7-10 11 2l18 27m-60 0h42M13 16h18m-8-7v18M66 10v10m-5-5h10"/></svg>
+              <small>想到什么先画下来</small>
+            </article>
+            <article class="wall-paper note-quote"><b>先做出来，<br>再变得更好。</b><small>一张旧便签</small></article>
+            <article class="wall-paper note-reminder"><span>[ ] 猫粮　[x] 洗衣</span><i></i><small>还有几件小事</small></article>
+          </div>
+          <figure class="wall-photo">
+            <svg viewBox="0 0 180 170">
+              <path d="M18 14h144v140H18z" fill="#fff" stroke="#000" stroke-width="3"/>
+              <path d="M28 24h124v114H28z" fill="#000"/>
+              <path d="M36 115 66 88l17 11 28-36 34 52v23H36z" fill="#fff"/>
+              <path d="M36 115 66 88l17 11 28-36 34 52" fill="none" stroke="#000" stroke-width="2"/>
+              <circle cx="121" cy="49" r="15" fill="#fff"/>
+              <path d="m35 116 33-8 21 7 22-6 33 7v21H35z" fill="#000"/>
+              <path d="M58 24v114m51-114v114" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <figcaption>窗外的傍晚　／　冲洗于 06.18</figcaption>
+          </figure>
+          <span class="wall-pin pin-note"></span><span class="wall-pin pin-photo"></span>
         </div>
         <div class="room-desk" aria-hidden="true">
           <div class="desk-top"><span class="desk-top-highlight"></span></div>
           <div class="desk-front"><span class="desk-drawer"><i></i><i></i></span><span class="desk-knee"></span></div>
           <span class="desk-leg desk-leg-left"></span><span class="desk-leg desk-leg-right"></span>
           <div class="paper-stack"><i></i><i></i><i></i><span>NOTES / 06—25</span></div>
+          <svg class="desk-pencil-pot" viewBox="0 0 180 210" aria-hidden="true"><use href="assets/studio.svg#pencil-pot"/></svg>
+          <svg class="desk-fan" viewBox="0 0 180 180" aria-hidden="true"><use href="assets/studio.svg#fan"/></svg>
           <div class="desk-cup"><i></i></div>
           <div class="desk-lamp-base"><span></span></div>
         </div>
@@ -108,17 +134,19 @@
     </section>
 
     <section class="sample-section article-zone" id="article-zone" data-shelf-style="spines" data-book-layout="wide" aria-labelledby="article-title">
-      <div class="section-rail"><p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2><p>书脊长廊负责收纳文章。抽出一本，文章便在横向大页上展开；吊灯另设独立的实时光照研究页。</p><span class="section-rule" aria-hidden="true"></span><p class="microcopy">hanging light · expandable shelf · readable page</p></div>
-      <div class="book-layout-controls" aria-label="当前文章布局">
-        <span>书脊长廊</span><span>横向大页</span>
+      <div class="section-rail"><p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2><p>书架沿书脊收纳文章，抽出后展开阅读；上方保留 4411 的可摆动暖光吊灯。</p><span class="section-rule" aria-hidden="true"></span><p class="microcopy">hanging light · expandable shelf · readable page</p></div>
+      <div class="reading-room hybrid-reading-room">
+      <div class="lamp-study-frame-wrap hybrid-lamp-stage">
+        <iframe class="lamp-study-frame" id="lamp-study-frame" title="4411 暖光吊灯" src="lamp-study/index.html?study=iteration2&amp;v=59&amp;embed=1&amp;lampOnly=1#warm" loading="eager"></iframe>
+        <button class="hybrid-lamp-grip" type="button" aria-label="点击灯罩开关灯，拖动灯罩摇晃" title="点击开关灯，拖动摇晃"></button>
       </div>
-      <div class="reading-room">
-        <a class="lamp-study-link" href="lamp-study/index.html" target="_blank" rel="noopener"><span>LIGHT STUDY / 01</span><b>打开独立吊灯光照研究 ↗</b><small>拖动吊灯 · 调节光束 · 开关灯光</small></a>
-        <div class="bookshelf-wrap"><header class="shelf-header"><span>个人书架 / 文章存档</span><span><b id="article-count">06</b> 本</span></header><nav class="shelf-categories" aria-label="按文章分类筛选"><button type="button" data-book-category="all" aria-pressed="true">全部</button><button type="button" data-book-category="life" aria-pressed="false">生活</button><button type="button" data-book-category="chat" aria-pressed="false">记录</button><button type="button" data-book-category="study" aria-pressed="false">学习</button><button type="button" data-book-category="other" aria-pressed="false">其他</button></nav><div class="bookshelf" id="bookshelf" aria-label="文章书柜"></div></div>
+      <div class="legacy-reading-room">
+<div class="bookshelf-wrap"><header class="shelf-header"><span>个人书架 / 文章存档</span><span><b id="article-count">06</b> 本</span></header><nav class="shelf-categories" aria-label="按文章分类筛选"><button type="button" data-book-category="all" aria-pressed="true">全部</button><button type="button" data-book-category="life" aria-pressed="false">生活</button><button type="button" data-book-category="chat" aria-pressed="false">记录</button><button type="button" data-book-category="study" aria-pressed="false">学习</button><button type="button" data-book-category="other" aria-pressed="false">其他</button></nav><div class="bookshelf" id="bookshelf" aria-label="文章书柜"></div></div>
         <article class="open-book" id="open-book" data-state="closed" aria-labelledby="open-book-title">
           <div class="book-page book-page-left"><span class="page-kicker" id="book-edition">ARTICLE / 2025</span><h3 id="open-book-title">从书架选一篇文章</h3><p class="book-subtitle" id="open-book-subtitle">文章会在这里展开</p><div class="page-drawing" aria-hidden="true"><span class="phone-shape"></span><span class="crack crack-a"></span><span class="crack crack-b"></span><span class="crack crack-c"></span></div><p class="page-caption" id="page-caption">挑一本书开始读。</p><span class="page-number" id="page-number">—</span></div>
           <div class="book-page book-page-right"><div class="book-running"><span>晓雨 / 阅读记录</span><span id="book-progress">选择一本书</span></div><div class="book-copy" id="book-copy" tabindex="0" aria-live="polite"><p>单击书架上的一本书，看看书脊怎样离开原位。</p></div><div class="book-footer"><button type="button" data-book-page="prev" disabled>← 上一页</button><span id="book-location" aria-live="polite">文章正文按照阅读版面分页</span><button type="button" data-book-page="next" disabled>下一页 →</button></div></div>
         </article>
+      </div>
       </div>
     </section>
   </main>
@@ -127,9 +155,3 @@
   <script src="sample.js?v=7"></script>
 </body>
 </html>
-
-
-
-
-
-

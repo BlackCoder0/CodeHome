@@ -76,7 +76,7 @@
     </section>
     <section class="redesign-composite" id="projects" aria-label="电脑桌面和文章书房">
       <span class="redesign-article-anchor" id="articles" aria-hidden="true"></span>
-      <iframe class="redesign-frame" id="redesign-frame" title="改版实验页面的电脑与文章区" src="../decision-sample/index.html?embed=1&amp;v=28" loading="eager"></iframe>
+      <iframe class="redesign-frame" id="redesign-frame" title="改版实验页面的电脑与文章区" src="../decision-sample/index.html?embed=1&amp;v=original-lamp67" loading="eager"></iframe>
     </section>
     <div class="notebook">
       <section class="wrap chapter watching" id="anime" aria-labelledby="anime-title">
@@ -156,6 +156,18 @@
       const child = scene.contentWindow;
       if (child.location.hash !== location.hash) child.history.replaceState(null, '', location.hash);
       const middle = scene.contentDocument;
+      const id = decodeURIComponent(location.hash.slice('#article-'.length));
+      const article = pixelContent.articles.find(item => item.id === id);
+      if (middle?.querySelector('.hybrid-reading-room')) {
+        const directBook = article && [...middle.querySelectorAll('.legacy-reading-room .shelf-book')]
+          .find(item => item.dataset.articleId === article.id);
+        if (!directBook) {
+          if (articleRouteAttempt++ < 100) window.setTimeout(() => openLinkedArticle(false), 100);
+          return;
+        }
+        if (directBook.getAttribute('aria-pressed') !== 'true') directBook.click();
+        return;
+      }
       const lamp = middle?.getElementById('lamp-study-frame');
       const inner = lamp?.contentDocument;
       const surface = inner?.querySelector('.surface');
@@ -163,8 +175,6 @@
         if (articleRouteAttempt++ < 100) window.setTimeout(() => openLinkedArticle(false), 100);
         return;
       }
-      const id = decodeURIComponent(location.hash.slice('#article-'.length));
-      const article = pixelContent.articles.find(item => item.id === id);
       const book = article && [...inner.querySelectorAll('.shelf-book')]
         .find(item => item.getAttribute('aria-label') === '翻开《' + article.title + '》');
       if (!book) return;

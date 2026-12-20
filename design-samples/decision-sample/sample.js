@@ -560,6 +560,11 @@ async function loadArticle(article, request) {
 async function openArticle(article, book) {
   const request = ++articleRequest;
   activeArticle = article;
+  const routeHash = '#article-' + encodeURIComponent(article.id);
+  if (location.hash !== routeHash) history.replaceState(null, '', routeHash);
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: 'coderains-article-route', hash: routeHash }, location.origin);
+  }
   activePage = 0;
   articlePages = [];
   if (activeFlight) activeFlight.cancel();
@@ -979,3 +984,31 @@ document.querySelectorAll('.desktop-icon[data-app]').forEach((button) => {
   button.addEventListener('dblclick', () => openUtilityApp(button.dataset.app));
 });
 document.querySelectorAll('.start-menu [data-app]').forEach((button) => button.addEventListener('click', () => openUtilityApp(button.dataset.app)));
+
+(function connectHybridLampPointer(){
+  const frame=document.getElementById('lamp-study-frame');
+  const grip=document.querySelector('.hybrid-lamp-grip');
+  if(!frame||!grip)return;
+  let activePointer=null;
+  function forward(type,event){
+    const rect=frame.getBoundingClientRect();
+    frame.contentWindow?.postMessage({source:'hybrid-lamp-pointer',type,x:event.clientX-rect.left,y:event.clientY-rect.top},location.origin);
+  }
+  grip.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    event.preventDefault();
+    activePointer=event.pointerId;
+    grip.setPointerCapture(event.pointerId);
+    forward('pointerdown',event);
+  });
+  grip.addEventListener('pointermove',event=>{if(activePointer===event.pointerId)forward('pointermove',event);});
+  function finish(event){if(activePointer!==event.pointerId)return;forward(event.type==='pointercancel'?'pointercancel':'pointerup',event);activePointer=null;}
+  grip.addEventListener('pointerup',finish);
+  grip.addEventListener('pointercancel',finish);
+  grip.addEventListener('click',event=>{
+    if(event.detail!==0)return;
+    const rect=grip.getBoundingClientRect();
+    const synthetic={clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2};
+    forward('pointerdown',synthetic);forward('pointerup',synthetic);
+  });
+})();

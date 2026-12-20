@@ -1,0 +1,340 @@
+/* Unified page assembly: enlarge the V1 computer within V4b's room. */
+.project-zone .room {
+  height: 1180px;
+  min-height: 1180px;
+}
+.crt-computer {
+  width: min(90%, 1100px);
+  bottom: 8%;
+}
+.article-zone {
+  grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
+}
+.lamp-study-frame-wrap {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  width: calc(100% + 2 * clamp(26px, 5.1vw, 84px));
+  max-width: 100vw;
+  margin-left: calc(-1 * clamp(26px, 5.1vw, 84px));
+  overflow: hidden;
+  border: 2px solid #fff;
+  background: #000;
+}
+.lamp-study-frame {
+  display: block;
+  width: 100%;
+  height: 820px;
+  border: 0;
+  background: #000;
+}
+.legacy-reading-room { display: flex !important; flex-direction: column; gap: 24px; padding: 28px 0 45px; }
+.legacy-reading-room::before { display: none; }
+.legacy-reading-room .lamp-study-link { display: none; }
+.legacy-reading-room .bookshelf-wrap { width: 100%; max-width: none; }
+.legacy-reading-room .open-book { width: 100%; height: auto; min-height: 1240px; }
+.legacy-reading-room .book-page-left,
+.legacy-reading-room .book-page-right { height: auto; min-height: 1240px; }
+.legacy-reading-room .book-copy { font-size: clamp(18px, 1.25vw, 22px); font-weight: 700; line-height: 1.9; -webkit-text-stroke: .2px currentColor; }
+.sample-footer { padding-top: 24px; }
+@media (max-width: 860px) {
+  .project-zone .room {
+    height: clamp(760px, 105vw, 960px);
+    min-height: clamp(760px, 105vw, 960px);
+  }
+  .crt-computer { width: 92%; bottom: 14%; }
+  .article-zone { grid-template-columns: minmax(0, 1fr); }
+  .lamp-study-frame-wrap {
+    width: calc(100% + 2 * clamp(24px, 5.2vw, 46px));
+    margin-left: calc(-1 * clamp(24px, 5.2vw, 46px));
+  }
+  .lamp-study-frame { height: 820px; }
+}
+@media (max-width: 520px) {
+  .project-zone .room {
+    height: 780px;
+    min-height: 780px;
+  }
+  .crt-computer { width: 94%; bottom: 13%; }
+}@media (min-width: 861px) and (max-width: 1280px) {
+  .wall-notes,.wall-photo,.desk-pencil-pot,.desk-fan { display: block; }
+}
+
+/* Hide the comparison-page shell while retaining its two selected scenes. */
+body[data-embedded="true"] { margin:0; overflow-x:hidden; }
+body[data-embedded="true"] .sample-header,
+body[data-embedded="true"] .decision-intro,
+body[data-embedded="true"] .sample-footer { display:none !important; }
+body[data-embedded="true"] main { width:100%; max-width:none; margin:0; padding:0; }
+body[data-embedded="true"] .sample-section { width:100%; max-width:none; margin:0; }
+body[data-embedded="true"] .project-zone .room { height:1180px; min-height:1180px; }
+body[data-embedded="true"] .article-zone { grid-template-columns:minmax(0,1fr); padding-inline:clamp(14px,3vw,48px); }
+body[data-embedded="true"] .lamp-study-frame-wrap {
+  width:calc(100% + 2 * clamp(14px,3vw,48px)); max-width:100vw; height:1820px;
+  margin-left:calc(-1 * clamp(14px,3vw,48px));
+}
+body[data-embedded="true"] .lamp-study-frame { height:100%; }
+body[data-embedded="true"] .legacy-reading-room { display:flex !important; }
+body[data-embedded="true"] .legacy-reading-room .open-book,
+body[data-embedded="true"] .legacy-reading-room .book-page-left,
+body[data-embedded="true"] .legacy-reading-room .book-page-right { height: auto; min-height: 1240px; }
+body[data-embedded="true"] .legacy-reading-room .book-copy { font-size: clamp(18px, 1.25vw, 22px); font-weight: 700; line-height: 1.9; }
+@media (max-width:860px) {
+  body[data-embedded="true"] .project-zone .room { height:clamp(760px,105vw,960px); min-height:clamp(760px,105vw,960px); }
+  body[data-embedded="true"] .lamp-study-frame-wrap { height:1940px; }
+}
+@media (max-width:520px) {
+  body[data-embedded="true"] .project-zone .room { height:780px; min-height:780px; }
+  body[data-embedded="true"] .lamp-study-frame-wrap { height:2100px; }
+  body[data-embedded="true"] .legacy-reading-room .open-book { height: auto; min-height: 1400px; grid-template-columns: 1fr; grid-template-rows: minmax(280px, auto) minmax(0, 1fr); }
+  body[data-embedded="true"] .legacy-reading-room .book-page-left { min-height: 0; }
+  body[data-embedded="true"] .legacy-reading-room .book-page-right { height: auto; min-height: 1100px; }
+  body[data-embedded="true"] .legacy-reading-room .book-copy { min-height: 920px; font-size: 19px; line-height: 1.95; }
+}
+
+
+/* Keep the original MORS² book, lamp and its WebGL interactions as one scene. */
+body[data-embedded="true"] .article-zone { padding-top:34px; padding-bottom:36px; }
+body[data-embedded="true"] .article-zone .section-rail { grid-template-columns:180px minmax(0,1fr); }
+body[data-embedded="true"] .article-zone .section-rail>p:not(.kicker):not(.microcopy) { max-width:64ch; }
+body[data-embedded="true"] .lamp-study-frame-wrap {
+  height:1800px;
+  min-height:1800px;
+  width:calc(100% + 2 * clamp(14px,3vw,48px));
+  margin-left:calc(-1 * clamp(14px,3vw,48px));
+  border:0;
+  box-shadow:none;
+}
+body[data-embedded="true"] .lamp-study-frame {
+  height:100%;
+  min-height:100%;
+}
+@media(max-width:860px) {
+  body[data-embedded="true"] .lamp-study-frame-wrap { height:1940px;min-height:1940px; }
+}
+@media(max-width:520px) {
+  body[data-embedded="true"] .lamp-study-frame-wrap { height:2200px;min-height:2200px; }
+}
+
+/* Separate the project heading from the CRT so the computer has a clear center. */
+body[data-embedded="true"] .project-zone {
+  display: block;
+}
+body[data-embedded="true"] .project-zone .section-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px clamp(20px, 5vw, 72px);
+  padding: 30px clamp(26px, 5vw, 72px) 24px;
+}
+body[data-embedded="true"] .project-zone .section-rail .kicker {
+  grid-column: 1 / -1;
+}
+body[data-embedded="true"] .project-zone .section-rail h2 {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+}
+body[data-embedded="true"] .project-zone .section-rail > p:not(.kicker):not(.microcopy) {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: center;
+  max-width: 48ch;
+}
+body[data-embedded="true"] .project-zone .section-rail .section-rule {
+  display: none;
+}
+body[data-embedded="true"] .project-zone .section-rail .microcopy {
+  grid-column: 1;
+  grid-row: 3;
+}
+body[data-embedded="true"] .project-zone .room {
+  left: 0;
+  width: 100%;
+  margin: 0;
+}
+body[data-embedded="true"] .project-zone .crt-computer {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  width: min(90%, 1100px);
+  transform: translate(-50%, -50%);
+}
+
+/* The tall source canvas now matches its 1200 by 1200 reading surface. */
+body[data-embedded="true"] .lamp-study-frame-wrap {
+  height: 1420px;
+  min-height: 1420px;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .lamp-study-frame-wrap {
+    height: 2100px;
+    min-height: 2100px;
+  }
+  body[data-embedded="true"] .project-zone .section-rail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 24px 20px 20px;
+  }
+  body[data-embedded="true"] .project-zone .section-rail .kicker,
+  body[data-embedded="true"] .project-zone .section-rail h2,
+  body[data-embedded="true"] .project-zone .section-rail > p:not(.kicker):not(.microcopy),
+  body[data-embedded="true"] .project-zone .section-rail .microcopy {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  body[data-embedded="true"] .project-zone .crt-computer {
+    width: min(90%, 1100px);
+  }
+}
+
+/* Keep the 4411 lamp above the 4397 bookshelf and reader. */
+body[data-embedded="true"] .hybrid-reading-room {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+body[data-embedded="true"] .hybrid-lamp-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 540px;
+  min-height: 540px;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  background: #000;
+}
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: 0;
+}
+body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room {
+  position: relative;
+  z-index: 2;
+  padding: 18px 0 48px;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage {
+    height: 460px;
+    min-height: 460px;
+  }
+}
+
+/* Align the 4411 lamp with the top of the 4397 bookshelf. */
+body[data-embedded="true"] .hybrid-lamp-stage {
+  height: 690px;
+  min-height: 690px;
+  overflow: visible;
+}
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  height: 100%;
+  pointer-events: auto;
+}
+body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room {
+  margin-top: -300px;
+  padding-top: 0;
+}
+body[data-embedded="true"] .hybrid-reading-room .bookshelf-wrap,
+body[data-embedded="true"] .hybrid-reading-room .open-book {
+  position: relative;
+  z-index: 3;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage { height: 540px; min-height: 540px; }
+  body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { margin-top: -220px; }
+}
+
+/* Bring the lamp canopy close to the shelf and cast its light in front. */
+body[data-embedded="true"] .hybrid-lamp-stage {
+  position: relative;
+  z-index: 5;
+  height: 470px;
+  min-height: 470px;
+  overflow: visible;
+}
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  min-height: 100%;
+  background: transparent;
+}
+body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room {
+  z-index: 3;
+  margin-top: -410px;
+  padding-top: 0;
+}
+body[data-embedded="true"] .hybrid-reading-room .bookshelf-wrap,
+body[data-embedded="true"] .hybrid-reading-room .open-book {
+  z-index: 3;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage { height: 400px; min-height: 400px; }
+  body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { margin-top: -345px; }
+}
+
+/* Let only the lamp and its cone blend over the room, never a black iframe. */
+body[data-embedded="true"] .hybrid-lamp-stage { background: transparent !important; }
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  width: 125%;
+  height: 125%;
+  min-height: 0;
+  margin-top: -28px;
+  margin-left: -12.5%;
+  mix-blend-mode: normal;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+    width: 135%;
+    height: 135%;
+    margin-top: -24px;
+    margin-left: -17.5%;
+  }
+}
+
+body[data-embedded="true"] .hybrid-lamp-stage {
+  background: transparent !important;
+}
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+}
+
+body[data-embedded="true"] .hybrid-lamp-stage { mix-blend-mode: screen; pointer-events: none; }
+body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame { pointer-events: none; }
+body[data-embedded="true"] .hybrid-lamp-grip {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 8;
+  top: 18px;
+  left: calc(50% - 86px);
+  width: 172px;
+  height: 82px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+body[data-embedded="true"] .hybrid-lamp-grip:active { cursor: grabbing; }
+body[data-embedded="true"] .hybrid-lamp-grip:focus-visible { outline: 2px dashed #fff; outline-offset: 3px; }
+@media (max-width: 680px) {
+  body[data-embedded="true"] .hybrid-lamp-grip {
+    top: 10px;
+    left: calc(50% - 78px);
+    width: 156px;
+    height: 80px;
+  }
+}
