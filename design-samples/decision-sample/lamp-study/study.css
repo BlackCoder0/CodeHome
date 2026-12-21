@@ -77,6 +77,9 @@ html:has(body[data-lamp-only="true"]),
 body[data-lamp-only="true"] {
   color-scheme: light !important;
   background: transparent !important;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 body[data-lamp-only="true"] main,
 body[data-lamp-only="true"] .stage,
