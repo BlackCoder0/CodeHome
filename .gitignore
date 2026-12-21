@@ -53,4 +53,8 @@ next-env.d.ts
 *.obj
 *.max
 *.3ds
+
+# Local prototype review tools and transient server files
+/.local-tools/
+/prototypes/.html-canvas/*.tmp
 *.dae
