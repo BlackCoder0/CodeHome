@@ -1,5 +1,7 @@
 # 晓雨 - CodeRains
 
+改版阶段成果：[当前预览入口](design-samples/index-extended/index.html?view=continuous) · [实验工作台](design-samples/index.html) · [目录与维护约定](design-samples/README.md)
+
 > 大家好，欢迎来到晓雨 | CodeRains，一个纯前端的个人网站，也是我的小小休憩之处。
 > 欢迎访问 <a href="https://www.coderains.cn" style="color:#e9546b; font-weight:bold; text-decoration:none;">www.coderains.cn</a> 体验。
 
