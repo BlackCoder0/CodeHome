@@ -252,8 +252,8 @@ body[data-embedded="true"] .hybrid-reading-room .open-book {
 body[data-embedded="true"] .hybrid-lamp-stage {
   position: relative;
   z-index: 5;
-  height: 470px;
-  min-height: 470px;
+  height: 1760px;
+  min-height: 1760px;
   overflow: visible;
 }
 body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
@@ -265,7 +265,7 @@ body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
 }
 body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room {
   z-index: 3;
-  margin-top: -410px;
+  margin-top: -1700px;
   padding-top: 0;
 }
 body[data-embedded="true"] .hybrid-reading-room .bookshelf-wrap,
@@ -273,8 +273,8 @@ body[data-embedded="true"] .hybrid-reading-room .open-book {
   z-index: 3;
 }
 @media (max-width: 680px) {
-  body[data-embedded="true"] .hybrid-lamp-stage { height: 400px; min-height: 400px; }
-  body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { margin-top: -345px; }
+  body[data-embedded="true"] .hybrid-lamp-stage { height: 1760px; min-height: 1760px; }
+  body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { margin-top: -1705px; }
 }
 
 /* Let only the lamp and its cone blend over the room, never a black iframe. */
@@ -312,7 +312,7 @@ body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame {
   }
 }
 
-body[data-embedded="true"] .hybrid-lamp-stage { mix-blend-mode: screen; pointer-events: none; }
+body[data-embedded="true"] .hybrid-lamp-stage { mix-blend-mode: normal; pointer-events: none; }
 body[data-embedded="true"] .hybrid-lamp-stage .lamp-study-frame { pointer-events: none; }
 body[data-embedded="true"] .hybrid-lamp-grip {
   pointer-events: auto;
@@ -337,4 +337,92 @@ body[data-embedded="true"] .hybrid-lamp-grip:focus-visible { outline: 2px dashed
     width: 156px;
     height: 80px;
   }
+}
+
+/* Reserve the tallest page so turning a page never moves the book edges. */
+.article-zone[data-book-layout] .legacy-reading-room .open-book {
+  height: auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  grid-template-rows: auto;
+}
+.article-zone[data-book-layout] .legacy-reading-room .book-page {
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 36px);
+}
+.article-zone[data-book-layout] .legacy-reading-room .book-page-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.article-zone[data-book-layout] .legacy-reading-room .book-page-left h3 {
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 26px);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.article-zone[data-book-layout] .legacy-reading-room .book-cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  margin: 4px auto;
+}
+.article-zone[data-book-layout] .legacy-reading-room .book-cover-image[hidden] { display: none; }
+.article-zone[data-book-layout] .legacy-reading-room .page-caption { margin: 0; overflow-wrap: anywhere; }
+.article-zone[data-book-layout] .legacy-reading-room .page-number {
+  position: static;
+  margin-top: auto;
+  padding: 8px 0 0;
+  align-self: flex-end;
+}
+.article-zone[data-book-layout] .legacy-reading-room .book-copy {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: var(--reader-copy-height, 0px);
+  max-height: none;
+  width: 100%;
+  max-width: 65ch;
+  padding: 20px 0 16px;
+  font-size: clamp(17px, 1.15vw, 20px);
+  font-weight: 500;
+  line-height: 1.9;
+  -webkit-text-stroke: 0;
+  overflow: visible;
+}
+.article-zone[data-book-layout] .legacy-reading-room .book-copy > :last-child { margin-bottom: 0; }
+.article-zone[data-book-layout] .legacy-reading-room .book-footer {
+  position: relative;
+  bottom: auto;
+  margin-top: auto;
+}
+.article-zone[data-book-layout] .legacy-reading-room .book-footer span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 901px) {
+  .article-zone[data-book-layout] .legacy-reading-room .open-book {
+    width: min(88%, 1160px);
+    min-height: var(--reader-spread-height, 0px);
+    margin-inline: auto;
+    aspect-ratio: 8 / 5;
+  }
+  .article-zone[data-book-layout] .legacy-reading-room .book-cover-image { max-height: min(220px, 16vw); }
+  .article-zone[data-book-layout] .legacy-reading-room .book-copy {
+    height: var(--reader-copy-height, auto);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 900px) {
+  .article-zone[data-book-layout] .legacy-reading-room .open-book {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .article-zone[data-book-layout] .legacy-reading-room .book-cover-image { max-height: 220px; }
 }
