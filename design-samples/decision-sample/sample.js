@@ -1112,6 +1112,7 @@ function buildRecycleApp(host) {
   file.addEventListener('keydown', (event) => { if (event.key === 'Enter') openNote(); });
   back.addEventListener('click', () => { note.hidden = true; file.hidden = false; });
   note.append(heading, message, back);
+  wallNotes.attachRecycleBin(host);
   host.append(intro, file, note);
 }
 
@@ -1131,6 +1132,12 @@ function buildPaintApp(host) {
   host.append(controls, swatches, frame);
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  wallNotes.addPinButton(swatches, () => {
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i] < 255) return { image: canvas.toDataURL(), ratio: canvas.clientWidth / canvas.clientHeight };
+    }
+  });
   let drawing = false, color = '#000', erase = false;
   const point = (event) => {
     const rect = canvas.getBoundingClientRect();
@@ -1168,9 +1175,10 @@ function buildNotepadApp(host) {
   const bar = document.createElement('div'); bar.className='notepad-toolbar';
   const saved = document.createElement('span'); saved.textContent='自动保存在这台电脑'; bar.append(saved);
   const area=document.createElement('textarea');area.className='notepad-area';area.setAttribute('aria-label','记事本内容');area.placeholder='在这里写点什么…';
-  try { area.value=localStorage.getItem('coderains-notepad')||''; } catch {}
+  try { area.value=localStorage.getItem('coderains-notepad')||''; } catch { saved.textContent='仅本次预览'; }
   let timer;
-  area.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem('coderains-notepad',area.value);saved.textContent='已保存';}catch{saved.textContent='当前浏览器无法保存';}},250);saved.textContent='正在保存…';});
+  area.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem('coderains-notepad',area.value);saved.textContent='已保存';}catch{saved.textContent='仅本次预览';}},250);saved.textContent='正在保存…';});
+  wallNotes.addPinButton(bar, () => area.value.trim() ? { text: area.value } : null);
   host.append(bar,area);
 }
 function buildCalculatorApp(host) {

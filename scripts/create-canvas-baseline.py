@@ -60,6 +60,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--version', required=True, help='New immutable group, e.g. 01-baseline')
     parser.add_argument('--parent', default='', help='Previous group, e.g. 01-baseline')
+    parser.add_argument('--desktop-only', action='store_true', help='Review only the computer room')
     args = parser.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9_-]+', args.version + (args.parent or '')):
         raise ValueError('Group names must contain letters, numbers, - or _')
@@ -67,6 +68,7 @@ def main():
     if out.exists() and any(out.iterdir()):
         raise FileExistsError('Keep reviewed versions; choose a fresh --version')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    dirty = bool(subprocess.check_output(['git', 'status', '--porcelain', '--', 'design-samples'], cwd=ROOT))
     content = read(ROOT / 'design-samples/pixel-assets/content.js')
     articles = json.loads(content[content.index('{'):content.rindex('}') + 1])['articles']
     assets = {}
@@ -115,16 +117,19 @@ def main():
     app = re.sub(r'  if \(window.parent !== window\) \{.*?\n  \}', '', app, count=1, flags=re.S)
     app = app.replace('event.origin!==location.origin||', '').replace(',location.origin)', ',"*")')
     cord = read(SOURCE / 'pull-cord.js').replace('event.origin !== location.origin || ', '').replace(', location.origin)', ', "*")')
-    runtime = script(boot) + script(content) + script(app) + script(cord)
+    runtime = script(boot) + script(content) + script(read(SOURCE / 'wall-notes.js')) + script(app) + script(cord)
     frames = [('Desktop', 1440, 960, '.article-zone{display:none!important}', ''),
               ('Reading-desktop', 1440, 1000, '.project-zone{display:none!important}', 'GE'),
               ('Reading-mobile', 390, 844, '.project-zone{display:none!important}', 'GE')]
+    if args.desktop_only:
+        frames = frames[:1]
     out.mkdir(parents=True, exist_ok=True)
     for name, width, height, rules, selected in frames:
         title = args.version + ' · ' + name
         parent = f'<meta name="canvas-parent" content="{args.parent}/{name}.html">' if args.parent else ''
         metadata = f'<meta name="canvas-width" content="{width}"><meta name="canvas-height" content="{height}">{parent}'
-        metadata += '<meta name="canvas-description" content="源码基线 ' + commit[:7] + '；双击进入交互，Esc 返回画布。">'
+        label = '工作副本 · 基于 ' if dirty else '源码基线 '
+        metadata += '<meta name="canvas-description" content="' + label + commit[:7] + '；双击进入交互，Esc 返回画布。">'
         output = page.replace('<head>', '<head>' + metadata, 1)
         output = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', output, count=1)
         output = output.replace('</head>', '<style>' + rules + '</style></head>')
@@ -136,7 +141,7 @@ def main():
             raise ValueError('Frame exceeds HTML Canvas 8 MiB limit')
         (out / (name + '.html')).write_text(output, encoding='utf-8')
         print(name, round(len(output.encode()) / 1024), 'KiB')
-    (out / 'source.json').write_text(json.dumps({'commit': commit, 'source': 'design-samples/index-extended/index.html', 'parent': args.parent}, indent=2), encoding='utf-8')
+    (out / 'source.json').write_text(json.dumps({'commit': commit, 'workingTreeChanges': dirty, 'source': 'design-samples/index-extended/index.html', 'parent': args.parent}, indent=2), encoding='utf-8')
 
 
 if __name__ == '__main__':
