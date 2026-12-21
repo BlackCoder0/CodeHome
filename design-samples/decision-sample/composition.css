@@ -426,3 +426,46 @@ body[data-embedded="true"] .hybrid-lamp-grip:focus-visible { outline: 2px dashed
   }
   .article-zone[data-book-layout] .legacy-reading-room .book-cover-image { max-height: 220px; }
 }
+
+/* Keep desktop controls inside the CRT glass, including at full browser width. */
+.windows-desktop { container-type: size; }
+.windows-desktop .desktop-icons {
+  top: clamp(12px, 6%, 36px);
+  left: clamp(12px, 4%, 32px);
+  bottom: 44px;
+  max-height: 272px;
+  width: min(140px, calc(100% - 32px));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  gap: clamp(1px, 1cqh, 8px) 4px;
+  transform: none;
+  overflow: hidden;
+}
+.windows-desktop .desktop-icon {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: clamp(0px, .5cqh, 4px);
+}
+.windows-desktop .desktop-icon b { font-size: clamp(7px, 2.8cqh, 10px); line-height: 1.2; white-space: nowrap; }
+.windows-pixel-icon { display: block; width: 32px; height: 32px; flex: 0 0 auto; image-rendering: pixelated; }
+.desktop-icon .windows-pixel-icon { width: clamp(12px, 8cqh, 32px); height: clamp(12px, 8cqh, 32px); }
+.windows-desktop .explorer-window,
+.windows-desktop .utility-window { min-width: 0; min-height: 0; box-sizing: border-box; }
+.windows-desktop .explorer-titlebar,
+.windows-desktop .utility-titlebar { cursor: move; touch-action: none; user-select: none; flex-shrink: 0; }
+.windows-desktop .explorer-titlebar strong,
+.windows-desktop .utility-titlebar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.windows-desktop .window-actions { flex-shrink: 0; }
+.windows-desktop .recycle-body { overflow-y: auto; font: 12px/1.7 var(--mono); }
+.recycled-file { border: 1px solid #000; background: #fff; color: #000; padding: 12px; align-self: start; }
+.recycled-file::before { content: ''; display: block; width: 32px; height: 32px; margin: 0 auto 6px; background: url('assets/windows-icons/documents.svg') center / contain no-repeat; }
+.recycle-note p { white-space: pre-line; }
+.recycle-note button { border: 1px solid #000; padding: 6px 12px; background: #fff; color: #000; }

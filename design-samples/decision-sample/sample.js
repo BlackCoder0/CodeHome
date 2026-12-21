@@ -181,6 +181,7 @@ function openFolder(folder) {
   }
   document.querySelectorAll('.desktop-icon').forEach((icon) => icon.classList.toggle('selected', icon.dataset.folder === folder));
   renderFiles(folder);
+  constrainDesktopWindow(explorer);
 }
 
 function moveInFolderHistory(direction) {
@@ -215,6 +216,7 @@ document.querySelectorAll('.desktop-icon[data-folder]').forEach((icon) => {
     icon.classList.add('selected');
   });
   icon.addEventListener('dblclick', () => openFolder(icon.dataset.folder));
+  icon.addEventListener('keydown', (event) => { if (event.key === 'Enter') openFolder(icon.dataset.folder); });
 });
 
 desktop.addEventListener('click', (event) => {
@@ -238,7 +240,7 @@ document.querySelectorAll('.window-actions button').forEach((button, index) => {
       explorer.hidden = true;
       explorerMinimized = true;
     } else if (index === 1) {
-      explorer.classList.toggle('maximized');
+      toggleDesktopWindow(explorer);
     } else {
       explorer.hidden = true;
       taskItem.hidden = true;
@@ -299,27 +301,62 @@ document.addEventListener('click', (event) => {
   if (!event.target.closest('#monitor-osd, [data-monitor-action="menu"]')) monitorOsd.hidden = true;
 });
 
-const titlebar = document.querySelector('.explorer-titlebar');
-titlebar.addEventListener('pointerdown', (event) => {
-  if (event.target.closest('button') || explorer.classList.contains('maximized')) return;
-  const startX = event.clientX;
-  const startY = event.clientY;
-  const startingLeft = explorer.offsetLeft;
-  const startingTop = explorer.offsetTop;
-  titlebar.setPointerCapture(event.pointerId);
-  function moveWindow(moveEvent) {
-    const limitX = Math.max(0, desktop.clientWidth - explorer.offsetWidth);
-    const limitY = Math.max(0, desktop.clientHeight - explorer.offsetHeight);
-    explorer.style.left = Math.max(0, Math.min(limitX, startingLeft + moveEvent.clientX - startX)) + 'px';
-    explorer.style.top = Math.max(0, Math.min(limitY, startingTop + moveEvent.clientY - startY)) + 'px';
+function constrainDesktopWindow(element) {
+  if (element.hidden) return;
+  const inset = Math.max(12, Math.min(32, Math.round(desktop.clientWidth * .04)));
+  const topInset = Math.max(12, Math.min(36, Math.round(desktop.clientHeight * .06)));
+  const right = desktop.clientWidth - inset;
+  const bottom = desktop.clientHeight - desktop.querySelector('.taskbar').offsetHeight - 10;
+  element.style.maxWidth = Math.max(0, right - inset) + 'px';
+  element.style.maxHeight = Math.max(0, bottom - topInset) + 'px';
+  const maximized = element.classList.contains('maximized');
+  element.style.left = Math.max(inset, Math.min(right - element.offsetWidth, maximized ? inset : element.offsetLeft)) + 'px';
+  element.style.top = Math.max(topInset, Math.min(bottom - element.offsetHeight, maximized ? topInset : element.offsetTop)) + 'px';
+}
+
+function toggleDesktopWindow(element) {
+  if (!element.classList.contains('maximized')) {
+    element.dataset.restoreLeft = element.style.left;
+    element.dataset.restoreTop = element.style.top;
+    element.classList.add('maximized');
+  } else {
+    element.classList.remove('maximized');
+    element.style.left = element.dataset.restoreLeft || '';
+    element.style.top = element.dataset.restoreTop || '';
   }
-  function stopDragging() {
-    titlebar.removeEventListener('pointermove', moveWindow);
-    titlebar.removeEventListener('pointerup', stopDragging);
-  }
-  titlebar.addEventListener('pointermove', moveWindow);
-  titlebar.addEventListener('pointerup', stopDragging, { once: true });
-});
+  constrainDesktopWindow(element);
+}
+
+function makeDesktopWindowDraggable(element, handle) {
+  let drag;
+  handle.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || event.target.closest('button') || element.classList.contains('maximized')) return;
+    event.preventDefault();
+    const rect = desktop.getBoundingClientRect();
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
+      left: element.offsetLeft, top: element.offsetTop,
+      scaleX: rect.width / desktop.offsetWidth, scaleY: rect.height / desktop.offsetHeight };
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove', (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    element.style.left = drag.left + (event.clientX - drag.x) / drag.scaleX + 'px';
+    element.style.top = drag.top + (event.clientY - drag.y) / drag.scaleY + 'px';
+    constrainDesktopWindow(element);
+  });
+  function finish() { drag = null; }
+  handle.addEventListener('pointerup', finish);
+  handle.addEventListener('pointercancel', finish);
+  handle.addEventListener('lostpointercapture', finish);
+  handle.addEventListener('dblclick', (event) => {
+    if (!event.target.closest('button')) toggleDesktopWindow(element);
+  });
+  new ResizeObserver(() => constrainDesktopWindow(element)).observe(element);
+}
+makeDesktopWindowDraggable(explorer, document.querySelector('.explorer-titlebar'));
+new ResizeObserver(() => {
+  desktop.querySelectorAll('.explorer-window, .utility-window').forEach(constrainDesktopWindow);
+}).observe(desktop);
 
 document.querySelector('#system-clock').textContent = new Intl.DateTimeFormat('zh-CN', {
   hour: '2-digit',
@@ -914,6 +951,7 @@ const utilityApps = {
   minesweeper: { title: '扫雷', icon: '✹' },
   notepad: { title: '记事本', icon: '▤' },
   calculator: { title: '计算器', icon: '＋' },
+  recycle: { title: '回收站', icon: '♻' },
 };
 function openUtilityApp(name) {
   const app = utilityApps[name];
@@ -925,6 +963,7 @@ function openUtilityApp(name) {
   utilityWindow.hidden = false;
   utilityWindow.style.zIndex = String(++utilityWindowZ);
   desktop.append(utilityWindow);
+  constrainDesktopWindow(utilityWindow);
   const taskButton = taskWindowList.querySelector('[data-task-app="' + name + '"]');
   taskButton.hidden = false;
   taskButton.classList.add('active');
@@ -964,6 +1003,7 @@ function createUtilityWindow(name, app) {
       return;
     }
     windowElement.hidden = false;
+    constrainDesktopWindow(windowElement);
     activeUtilityApp = name;
     utilityWindow = windowElement;
     windowElement.style.zIndex = String(++utilityWindowZ);
@@ -982,12 +1022,13 @@ function createUtilityWindow(name, app) {
   const body = document.createElement('div');
   body.className = 'utility-body';
   utilityWindow.append(head, body);
+  makeDesktopWindowDraggable(windowElement, head);
   head.querySelectorAll('button').forEach((button, index) => button.addEventListener('click', () => {
     if (index === 0) {
       windowElement.hidden = true;
       if (activeUtilityApp === name) windowIsMinimized = true;
     } else if (index === 1) {
-      windowElement.classList.toggle('maximized');
+      toggleDesktopWindow(windowElement);
     } else {
       closeUtilityApp(name);
     }
@@ -996,6 +1037,7 @@ function createUtilityWindow(name, app) {
   if (name === 'minesweeper') buildMinesweeperApp(body);
   if (name === 'notepad') buildNotepadApp(body);
   if (name === 'calculator') buildCalculatorApp(body);
+  if (name === 'recycle') buildRecycleApp(body);
 }
 function closeUtilityApp(name = activeUtilityApp) {
   const windowElement = utilityWindows.get(name);
@@ -1021,6 +1063,32 @@ function closeUtilityApp(name = activeUtilityApp) {
     taskItem.hidden = explorer.hidden;
     if (!explorer.hidden) taskLabel.textContent = activeFolderTitle;
   }
+}
+
+function buildRecycleApp(host) {
+  host.classList.add('recycle-body');
+  const intro = document.createElement('p');
+  intro.textContent = '这里收藏着已经退休的 Bug。双击文件，看看它留下了什么。';
+  const file = document.createElement('button');
+  file.type = 'button';
+  file.className = 'recycled-file';
+  file.textContent = '最后一个Bug.txt';
+  const note = document.createElement('div');
+  note.className = 'recycle-note';
+  note.hidden = true;
+  const heading = document.createElement('h3');
+  heading.textContent = '最后一个 Bug 的告别信';
+  const message = document.createElement('p');
+  message.textContent = '如果你能看到这封信，说明关闭按钮终于找得到了。\n\n我曾经把窗口拖到屏幕外，假装自己已经下班。现在这里有了边界，我决定正式退休。\n\n—— 一个被温柔修好的 Bug';
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.textContent = '收好这封信';
+  function openNote() { note.hidden = false; file.hidden = true; }
+  file.addEventListener('dblclick', openNote);
+  file.addEventListener('keydown', (event) => { if (event.key === 'Enter') openNote(); });
+  back.addEventListener('click', () => { note.hidden = true; file.hidden = false; });
+  note.append(heading, message, back);
+  host.append(intro, file, note);
 }
 
 function buildPaintApp(host) {
@@ -1104,6 +1172,7 @@ document.querySelectorAll('.desktop-icon[data-app]').forEach((button) => {
     button.classList.add('selected');
   });
   button.addEventListener('dblclick', () => openUtilityApp(button.dataset.app));
+  button.addEventListener('keydown', (event) => { if (event.key === 'Enter') openUtilityApp(button.dataset.app); });
 });
 document.querySelectorAll('.start-menu [data-app]').forEach((button) => button.addEventListener('click', () => openUtilityApp(button.dataset.app)));
 
