@@ -7,7 +7,9 @@
   if (!scene || !handle || !path || !frame) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pin = { x: 90, y: 8 };
-  const restLength = 310;
+  const restLength = 540;
+  const sceneHeight = 740;
+  const interactionStrength = .5;
   const points = Array.from({ length: 20 }, (_, i) => ({
     x: pin.x, y: pin.y + i * restLength / 19,
     ox: pin.x, oy: pin.y + i * restLength / 19,
@@ -25,14 +27,14 @@
   }
   function step(dt) {
     if (drag) {
-      length = clamp(Math.hypot(drag.x - pin.x, drag.y - pin.y), restLength * .7, restLength * 1.28);
+      length = clamp(Math.hypot(drag.x - pin.x, drag.y - pin.y), restLength * .85, restLength * 1.14);
       velocity = 0;
     } else {
-      velocity += ((restLength - length) * 150 - velocity * 12) * dt;
+      velocity += ((restLength - length) * 150 - velocity * 20) * dt;
       length += velocity * dt;
     }
     for (let i = 1; i < points.length; i++) {
-      const p = points[i], vx = (p.x - p.ox) * .992, vy = (p.y - p.oy) * .992;
+      const p = points[i], vx = (p.x - p.ox) * .984, vy = (p.y - p.oy) * .984;
       p.ox = p.x; p.oy = p.y; p.x += vx; p.y += vy + 1900 * dt * dt;
     }
     for (let iteration = 0; iteration < 24; iteration++) {
@@ -62,7 +64,7 @@
     d += ` L ${tip.x} ${tip.y}`;
     path.setAttribute('d', d);
     handle.style.left = tip.x / 180 * 100 + '%';
-    handle.style.top = tip.y / 460 * 100 + '%';
+    handle.style.top = tip.y / sceneHeight * 100 + '%';
     handle.style.setProperty('--cord-angle', Math.atan2(tip.x - before.x, tip.y - before.y) + 'rad');
   }
   function tick(now) {
@@ -84,17 +86,20 @@
     event.preventDefault();
     const tip = points.at(-1), rect = scene.getBoundingClientRect();
     drag = { id: event.pointerId, x: tip.x, y: tip.y,
+      startX: tip.x, startY: tip.y,
       offsetX: (event.clientX - rect.left) * 180 / rect.width - tip.x,
-      offsetY: (event.clientY - rect.top) * 460 / rect.height - tip.y, pulled: false };
+      offsetY: (event.clientY - rect.top) * sceneHeight / rect.height - tip.y, pulled: false };
     handle.setPointerCapture(event.pointerId);
     scene.dataset.dragging = 'true'; wake();
   });
   handle.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
     const rect = scene.getBoundingClientRect();
-    drag.x = clamp((event.clientX - rect.left) * 180 / rect.width - drag.offsetX, 26, 154);
-    drag.y = clamp((event.clientY - rect.top) * 460 / rect.height - drag.offsetY, 190, 400);
-    if (drag.y > pin.y + restLength + 28) drag.pulled = true;
+    const pointerX = (event.clientX - rect.left) * 180 / rect.width - drag.offsetX;
+    const pointerY = (event.clientY - rect.top) * sceneHeight / rect.height - drag.offsetY;
+    drag.x = clamp(drag.startX + (pointerX - drag.startX) * interactionStrength, 58, 122);
+    drag.y = clamp(drag.startY + (pointerY - drag.startY) * interactionStrength, restLength * .85, pin.y + restLength * 1.14);
+    if (drag.y > drag.startY + 28 * interactionStrength) drag.pulled = true;
     scene.dataset.armed = String(drag.pulled);
     wake();
   });
@@ -103,6 +108,10 @@
     const toggle = event.type === 'pointerup' && drag.pulled;
     drag = null; scene.dataset.dragging = 'false'; scene.dataset.armed = 'false';
     if (toggle) command('toggle');
+    points.forEach(p => {
+      p.ox = p.x - (p.x - p.ox) * interactionStrength;
+      p.oy = p.y - (p.y - p.oy) * interactionStrength;
+    });
     if (reduced.matches) { reset(); render(); }
     else wake();
   }

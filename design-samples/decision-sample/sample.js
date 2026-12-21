@@ -424,6 +424,28 @@ function renderBooks() {
   document.querySelector('#article-count').textContent = String(visibleArticles.length).padStart(2, '0');
 }
 
+// Scale the complete shelf, including its frame, labels and books, as one unit.
+const shelfViewport = document.querySelector('.bookshelf-viewport');
+const shelfCabinet = shelfViewport?.querySelector('.bookshelf-wrap');
+if (shelfViewport && shelfCabinet) {
+  let shelfLayoutFrame = 0;
+  function fitBookshelf() {
+    cancelAnimationFrame(shelfLayoutFrame);
+    shelfLayoutFrame = requestAnimationFrame(() => {
+      const available = shelfViewport.clientWidth;
+      if (!available) return;
+      const designWidth = Math.max(1280, available - 12);
+      const scale = Math.min(1, available / (designWidth + 12));
+      shelfCabinet.style.width = designWidth + 'px';
+      shelfCabinet.style.transform = 'scale(' + scale + ')';
+      shelfViewport.style.height = Math.ceil((shelfCabinet.offsetHeight + 12) * scale) + 'px';
+    });
+  }
+  const shelfObserver = new ResizeObserver(fitBookshelf);
+  shelfObserver.observe(shelfViewport);
+  shelfObserver.observe(shelfCabinet);
+}
+
 function safeArticleNode(source, articleUrl, publicRoot) {
   if (source.nodeType === Node.TEXT_NODE) return document.createTextNode(source.data);
   if (source.nodeType !== Node.ELEMENT_NODE) return null;
