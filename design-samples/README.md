@@ -19,3 +19,11 @@
 
 继续使用独立 Git worktree 或独立副本，每个实验使用独立端口。验收后合并到 `dev/ocean-redesign`，不要直接覆盖主工作区。
 HTML Canvas 可以增加方案比较与批注能力，但不承担版本隔离；参见 [工作流评估](workflow-review.md)。
+
+## 阶段基线与灯绳实验
+
+阶段性成果及归档提交：`cf069eb`（不含新灯绳，可用于比较或恢复）。
+
+随后单独增加右侧现代白色拉绳：借鉴 Hanging Pass 的 Verlet/PBD 绳链、120Hz 固定步长与阻尼回弹；下拉超过阈值后松手切换吊灯，普通拖动只摆动。支持键盘空格/Enter、指针取消与减少动态效果设置。沿用现有吊灯状态，通过受同源与父窗口校验的消息同步；保留原灯罩开关及拖拽。
+
+来源：https://github.com/xu-yaoting/hanging-pass 。物理逻辑参考 `src/scripts/lanyard-physics.ts` 与 `lanyard-pass.ts`；许可保留在 `decision-sample/vendor/hanging-pass.LICENSE`。细绳使用 SVG 渲染，没有引入工牌、轮播、3D 缎带或新的框架依赖。
