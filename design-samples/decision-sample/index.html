@@ -7,7 +7,8 @@
   <title>CodeRains · 两区外观拍板样板</title>
   <link rel="stylesheet" href="sample.css">
   <link rel="stylesheet" href="project-visual-refinement.css">
-  <link rel="stylesheet" href="composition.css?v=desktop82">
+  <link rel="stylesheet" href="composition.css?v=cord83">
+  <link rel="stylesheet" href="pull-cord.css?v=cord83">
 </head>
 <body data-project-view="wide">
   <script>if(new URLSearchParams(location.search).get("embed")==="1")document.body.dataset.embedded="true";</script>
@@ -136,8 +137,12 @@
     <section class="sample-section article-zone" id="article-zone" data-shelf-style="spines" data-book-layout="wide" aria-labelledby="article-title">
       <div class="section-rail"><p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2><p>书架沿书脊收纳文章，抽出后展开阅读；上方保留 4411 的可摆动暖光吊灯。</p><span class="section-rule" aria-hidden="true"></span><p class="microcopy">hanging light · expandable shelf · readable page</p></div>
       <div class="reading-room hybrid-reading-room">
+      <div class="lamp-pull-cord" data-enabled="true" title="向下拉动灯绳，松手开关灯">
+        <svg viewBox="0 0 180 460" aria-hidden="true"><circle cx="90" cy="8" r="3"/><path d="M90 8V318"/></svg>
+        <button type="button" aria-label="向下拉动灯绳关灯，或按空格键" aria-pressed="true"></button>
+      </div>
       <div class="lamp-study-frame-wrap hybrid-lamp-stage">
-        <iframe class="lamp-study-frame" id="lamp-study-frame" title="4411 暖光吊灯" src="lamp-study/index.html?study=iteration2&amp;v=68&amp;embed=1&amp;lampOnly=1#warm" loading="eager"></iframe>
+        <iframe class="lamp-study-frame" id="lamp-study-frame" title="4411 暖光吊灯" src="lamp-study/index.html?study=iteration2&amp;v=69&amp;embed=1&amp;lampOnly=1#warm" loading="eager"></iframe>
         <button class="hybrid-lamp-grip" type="button" aria-label="点击灯罩开关灯，拖动灯罩摇晃" title="点击开关灯，拖动摇晃"></button>
       </div>
       <div class="legacy-reading-room">
@@ -152,6 +157,7 @@
   </main>
   <footer class="sample-footer"><span>两区交互样板 / 供设计评审</span><a href="#project-zone">回到项目区 ↑</a></footer>
   <script src="../pixel-assets/content.js"></script>
-  <script src="sample.js?v=desktop82"></script>
+  <script src="sample.js?v=cord83"></script>
+  <script src="pull-cord.js?v=cord83"></script>
 </body>
 </html>
