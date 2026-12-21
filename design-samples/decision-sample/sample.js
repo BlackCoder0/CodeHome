@@ -47,6 +47,8 @@ const bookEdition = document.querySelector('#book-edition');
 const bookProgress = document.querySelector('#book-progress');
 const pageNumber = document.querySelector('#page-number');
 const pageCaption = document.querySelector('#page-caption');
+const bookCover = document.querySelector('#book-cover');
+bookCover.addEventListener('error', () => { bookCover.hidden = true; });
 const bookCopy = document.querySelector('#book-copy');
 const bookLocation = document.querySelector('#book-location');
 const previousPage = document.querySelector('[data-book-page="prev"]');
@@ -515,6 +517,111 @@ function collectArticleBlocks(sourceArticle, article, articleUrl, publicRoot) {
   return makePages(blocks);
 }
 
+let bookLayoutVersion = 0;
+let bookSourcePages = [];
+
+function fitBookPages(blocks, probe, height) {
+  const pending = [...blocks];
+  const pages = [];
+  let page = [];
+  probe.replaceChildren();
+  while (pending.length) {
+    const block = pending.shift();
+    const candidate = block.cloneNode(true);
+    probe.append(candidate);
+    const measuredHeight = probe.getBoundingClientRect().height;
+    if (measuredHeight > height && page.length) {
+      pages.push(page);
+      page = [];
+      probe.replaceChildren();
+      pending.unshift(block);
+      continue;
+    }
+    if (measuredHeight > height && block.textContent.length > 1 && !block.querySelector('img') && block.tagName !== 'IMG') {
+      const budget = Math.max(1, Math.min(block.textContent.length - 1,
+        Math.floor(block.textContent.length * height / measuredHeight * .85)));
+      const pieces = splitLongBlock(block, budget);
+      if (pieces.length > 1) {
+        probe.replaceChildren();
+        pending.unshift(...pieces);
+        continue;
+      }
+    }
+    page.push(block);
+  }
+  if (page.length) pages.push(page);
+  return pages;
+}
+
+async function sizeBookPages() {
+  if (!bookSourcePages.length || !articlePages.length) return;
+  const version = ++bookLayoutVersion;
+  const sourcePages = bookSourcePages;
+  const pages = makePages(sourcePages.flat());
+  const readingOffset = articlePages.slice(0, activePage).flat()
+    .reduce((sum, block) => sum + block.textContent.length, 0);
+  const width = bookCopy.getBoundingClientRect().width;
+  if (!width) return;
+  const probes = pages.map((page) => {
+    const probe = bookCopy.cloneNode(false);
+    probe.removeAttribute('id');
+    probe.removeAttribute('tabindex');
+    probe.removeAttribute('aria-live');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.dataset.bookMeasure = 'true';
+    Object.assign(probe.style, {
+      position: 'absolute', top: '0', left: '0', visibility: 'hidden',
+      pointerEvents: 'none', width: width + 'px', height: 'auto',
+      minHeight: '0', maxHeight: 'none', transform: 'none',
+    });
+    probe.append(...page.map((node) => node.cloneNode(true)));
+    bookCopy.parentElement.append(probe);
+    return probe;
+  });
+  try {
+    await Promise.all([
+      document.fonts.ready,
+      ...probes.flatMap((probe) => [...probe.querySelectorAll('img')].map((image) => image.decode().catch(() => undefined))),
+    ]);
+    if (version !== bookLayoutVersion || sourcePages !== bookSourcePages) return;
+    const rightPage = bookCopy.parentElement;
+    const style = getComputedStyle(rightPage);
+    const pageEdges = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']
+      .reduce((sum, property) => sum + parseFloat(style[property]), 0);
+    const pageChrome = [...rightPage.children]
+      .filter((child) => child !== bookCopy && !child.hasAttribute('data-book-measure'))
+      .reduce((sum, child) => sum + child.getBoundingClientRect().height, 0);
+    const desktop = window.matchMedia('(min-width: 901px)').matches;
+    const height = desktop
+      ? Math.max(180, Math.floor(openBook.getBoundingClientRect().width / 1.6 - pageEdges - pageChrome))
+      : Math.ceil(Math.max(...probes.map((probe) => probe.getBoundingClientRect().height)));
+    articlePages = desktop ? fitBookPages(sourcePages.flat(), probes[0], height) : pages;
+    openBook.style.setProperty('--reader-copy-height', height + 'px');
+    openBook.style.setProperty('--reader-spread-height', Math.ceil(height + pageEdges + pageChrome) + 'px');
+    let offset = 0;
+    const pageIndex = articlePages.findIndex((page) => {
+      offset += page.reduce((sum, block) => sum + block.textContent.length, 0);
+      return offset > readingOffset;
+    });
+    showPage(pageIndex < 0 ? articlePages.length - 1 : pageIndex, 'layout');
+  } finally {
+    probes.forEach((probe) => probe.remove());
+  }
+}
+
+let bookResizeTimer;
+function scheduleBookLayout() {
+  clearTimeout(bookResizeTimer);
+  bookResizeTimer = setTimeout(sizeBookPages, 120);
+}
+let bookCopyWidth = 0;
+new ResizeObserver(([entry]) => {
+  if (Math.abs(entry.contentRect.width - bookCopyWidth) < 1) return;
+  bookCopyWidth = entry.contentRect.width;
+  scheduleBookLayout();
+}).observe(bookCopy);
+window.addEventListener('resize', scheduleBookLayout);
+
 function showPage(index, direction) {
   if (!articlePages.length) return;
   activePage = Math.max(0, Math.min(articlePages.length - 1, index));
@@ -526,7 +633,7 @@ function showPage(index, direction) {
   previousPage.disabled = activePage === 0;
   nextPage.disabled = activePage === articlePages.length - 1;
   openBook.dataset.turn = direction;
-  if (!reducedMotion.matches) {
+  if (!reducedMotion.matches && direction !== 'layout') {
     const sign = direction === 'previous' ? 1 : -1;
     bookCopy.animate([
       { opacity: 0.42, transform: 'perspective(1200px) rotateY(' + sign * 4 + 'deg)' },
@@ -550,11 +657,14 @@ async function loadArticle(article, request) {
   if (!sourceArticle) throw new Error('Article body unavailable');
   if (request !== articleRequest) return;
   articlePages = collectArticleBlocks(sourceArticle, article, articleUrl, publicRoot);
+  bookSourcePages = articlePages;
   activePage = 0;
   bookCopy.dataset.state = 'ready';
-  pageCaption.textContent = article.subtitle;
+  pageCaption.textContent = (article.tags || []).join(' / ');
   const count = [...sourceArticle.textContent].filter((character) => !/\s/u.test(character)).length;
   bookLocation.textContent = count.toLocaleString('zh-CN') + ' 字 · ' + article.title;
+  await sizeBookPages();
+  if (request !== articleRequest) return;
   showPage(0, 'next');
   await Promise.all([...bookCopy.querySelectorAll('img')].map((image) => image.decode().catch(() => undefined)));
 }
@@ -569,6 +679,10 @@ async function openArticle(article, book) {
   }
   activePage = 0;
   articlePages = [];
+  bookSourcePages = [];
+  bookLayoutVersion += 1;
+  openBook.style.removeProperty('--reader-copy-height');
+  openBook.style.removeProperty('--reader-spread-height');
   if (activeFlight) activeFlight.cancel();
   bookshelf.querySelectorAll('.shelf-book').forEach((item) => {
     item.classList.toggle('selected', item === book);
@@ -605,6 +719,14 @@ async function openArticle(article, book) {
   }
   openTitle.textContent = article.title;
   openSubtitle.textContent = article.subtitle;
+  bookCover.hidden = true;
+  bookCover.removeAttribute('src');
+  const thumbnail = article.thumbnail;
+  if (thumbnail && thumbnail !== 'undefined') {
+    bookCover.alt = '《' + article.title + '》封面';
+    bookCover.src = new URL(thumbnail, new URL('../../public/', location.href)).href;
+    bookCover.hidden = false;
+  }
   bookEdition.textContent = article.category.toUpperCase() + ' / ' + article.publishDate.slice(0, 7);
   openBook.dataset.state = 'opening';
   if (!reducedMotion.matches) {
@@ -992,6 +1114,12 @@ document.querySelectorAll('.start-menu [data-app]').forEach((button) => button.a
   const grip=document.querySelector('.hybrid-lamp-grip');
   if(!frame||!grip)return;
   let activePointer=null;
+  window.addEventListener('message',event=>{
+    if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.source!=='hybrid-lamp-bounds')return;
+    const {left,top,width,height}=event.data;
+    if(![left,top,width,height].every(Number.isFinite)||width<=0||height<=0)return;
+    Object.assign(grip.style,{left:left+frame.offsetLeft+'px',top:top+frame.offsetTop+'px',width:width+'px',height:height+'px'});
+  });
   function forward(type,event){
     const rect=frame.getBoundingClientRect();
     frame.contentWindow?.postMessage({source:'hybrid-lamp-pointer',type,x:event.clientX-rect.left,y:event.clientY-rect.top},location.origin);
