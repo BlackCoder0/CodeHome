@@ -21,6 +21,9 @@
   background: none;
   cursor: zoom-in;
   pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   container-type: size;
   scroll-margin-block: 84px 12px;
 }
@@ -40,7 +43,7 @@
   background: repeating-linear-gradient(130deg,#fff 0 3px,#000 3px 4px);
   transform: rotate(-4deg);
 }
-.posted-note:nth-child(even)::after { transform: rotate(5deg); left: 39%; }
+.posted-note.tape-right::after { transform: rotate(5deg); left: 39%; }
 .posted-note > * { position: relative; width: 70%; }
 .posted-note img { max-height: 60cqh; }
 .posted-note span {
@@ -51,9 +54,39 @@
   max-height: 58cqh;
   overflow: hidden;
 }
-.posted-note:is(:hover, :focus-visible) { z-index: 1; }
+.posted-note:focus-visible { z-index: 1; }
 .posted-note:is(:hover, :focus-visible)::before { box-shadow: 5px 6px #000; }
-.flying-note { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; width: 120px; height: 112px; }
+.posted-note.in-flight, .posted-note.lifting { visibility: hidden; }
+.flying-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+.carrying-paper, .carrying-paper * { cursor: grabbing !important; user-select: none; }
+.carrying-paper .flying-note::before { box-shadow: 5px 9px rgb(0 0 0 / 45%); }
+.windows-desktop .desktop-icons:has(.receiving) { z-index: auto; overflow: visible; }
+.desktop-icons .receiving {
+  position: relative;
+  z-index: 99999;
+  background: #fff;
+  color: #000;
+  outline: 2px dashed #000;
+  box-shadow: 0 0 0 4px #fff;
+}
+.desktop-icons .drop-ready {
+  outline-style: solid;
+  filter: invert(1);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px #000;
+}
+.crumpling { animation: fold-paper ease-in both; }
+@keyframes fold-paper {
+  0%, 12% { clip-path: polygon(0 0, 50% 0, 100% 0, 100% 50%, 100% 100%, 50% 100%, 0 100%, 0 50%); }
+  52% { clip-path: polygon(10% 24%, 46% 4%, 74% 15%, 98% 64%, 66% 86%, 50% 96%, 16% 81%, 4% 47%); }
+  100% { clip-path: polygon(24% 29%, 42% 8%, 73% 25%, 88% 51%, 78% 78%, 57% 90%, 25% 71%, 14% 54%); }
+}
 
 .windows-desktop .pin-paper, .paper-view button {
   padding: 5px 9px;

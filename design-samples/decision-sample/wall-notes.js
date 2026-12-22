@@ -1,52 +1,69 @@
-// The rectangles include the tape, rotated paper corners and hard shadow.
-function arrangeWallNotes(width, height, obstacles, notes, compact = false) {
-  const size = Math.round(Math.max(80, Math.min(125, width / 11, height / 2)));
-  const h = Math.round(size * .94);
-  let spaces = [{ left: 0, top: 0, right: width, bottom: height }];
-  function reserve(box) {
-    // Keep maximal empty rectangles, including those spanning adjoining gaps.
+// Each reservation includes the tape, rotated corners and hard shadow.
+function arrangeWallNotes(width, height, fixtures, decorations, notes) {
+  const normal = Math.round(Math.max(80, Math.min(125, width / 11)));
+  const small = Math.max(56, Math.round(normal * .54));
+  const area = Math.round(width) + 'x' + Math.round(height);
+  const fits = (r, size) => r.right - r.left >= size && r.bottom - r.top >= Math.round(size * .94);
+  function reserve(spaces, box) {
     const next = [];
     for (const r of spaces) {
       if (box.left >= r.right || box.right <= r.left || box.top >= r.bottom || box.bottom <= r.top) {
         next.push(r);
         continue;
       }
-      if (box.left - r.left >= size) next.push({ ...r, right: box.left });
-      if (r.right - box.right >= size) next.push({ ...r, left: box.right });
-      if (box.top - r.top >= h) next.push({ ...r, bottom: box.top });
-      if (r.bottom - box.bottom >= h) next.push({ ...r, top: box.bottom });
+      if (box.left > r.left) next.push({ ...r, right: box.left });
+      if (box.right < r.right) next.push({ ...r, left: box.right });
+      if (box.top > r.top) next.push({ ...r, bottom: box.top });
+      if (box.bottom < r.bottom) next.push({ ...r, top: box.bottom });
     }
-    spaces = next.filter((a, i) => !next.some((b, j) => i !== j &&
+    // Preserve spanning gaps, dropping only contained or unusable rectangles.
+    return next.filter((a, i) => fits(a, small) && !next.some((b, j) => i !== j &&
       b.left <= a.left && b.top <= a.top && b.right >= a.right && b.bottom >= a.bottom &&
       (j < i || b.left < a.left || b.top < a.top || b.right > a.right || b.bottom > a.bottom)));
   }
-  obstacles.forEach(reserve);
-  const emptyWall = spaces;
-  const placements = [];
+
+  const wall = fixtures.reduce(reserve, [{ left: 0, top: 0, right: width, bottom: height }]);
+  let clear = decorations.reduce(reserve, wall);
+  let available = wall;
+  const placed = [];
   for (const note of notes) {
-    let seed = note.seed;
-    const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
-    if (!spaces.length && !compact) {
-      // Try closing gaps between scattered papers before starting a second layer.
-      const tighter = arrangeWallNotes(width, height, obstacles, notes, true);
-      if (tighter.filter(p => !p.stacked).length > placements.length) return tighter;
-      compact = true;
+    let box = note.spot;
+    if (box?.area !== area || ![box.left, box.top, box.angle, box.width, box.height, box.right, box.bottom].every(Number.isFinite)) {
+      let seed = note.seed;
+      const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+      // Try gaps first, then allow the decorative papers and photo to be covered.
+      // Once the wall is full, sample even its narrow edges, favouring exposed paper.
+      const spaces = clear.length ? clear : available.length ? available : wall;
+      if (!spaces.length) break;
+      const large = spaces.filter(r => fits(r, normal));
+      const choices = available.length && large.length ? large : spaces;
+      let best = -Infinity;
+      for (let i = 0; i < (available.length ? 1 : 12); i++) {
+        const r = choices[Math.floor(random() * choices.length)];
+        const w = Math.min(normal, Math.floor(r.right - r.left), Math.round((r.bottom - r.top) / .94));
+        const h = Math.min(Math.floor(r.bottom - r.top), Math.round(w * .94));
+        const left = r.left + random() * (r.right - r.left - w);
+        const top = r.top + random() * (r.bottom - r.top - h);
+        const right = left + w, bottom = top + h;
+        let score = random() * .18;
+        if (!available.length) {
+          for (const p of placed) {
+            score -= Math.max(0, Math.min(p.right, right) - Math.max(p.left, left)) *
+              Math.max(0, Math.min(p.bottom, bottom) - Math.max(p.top, top)) / (w * h);
+          }
+        }
+        if (score > best) {
+          best = score;
+          box = { area, left, top, right, bottom, width: w, height: h, angle: random() * 12 - 6 };
+        }
+      }
+      note.spot = box;
     }
-    const free = spaces.length ? spaces : emptyWall;
-    if (!free.length) break;
-    const r = free[Math.floor(random() * free.length)];
-    function offset(slack, length) {
-      if (!compact || !spaces.length) return random() * slack;
-      const wiggle = random() * Math.min(slack % length, length * .16);
-      return random() < .5 ? wiggle : slack - wiggle;
-    }
-    const left = r.left + offset(r.right - r.left - size, size);
-    const top = r.top + offset(r.bottom - r.top - h, h);
-    const box = { left, top, right: left + size, bottom: top + h };
-    placements.push({ left, top, width: size, height: h, angle: random() * 12 - 6, stacked: !spaces.length });
-    if (spaces.length) reserve(box);
+    placed.push(box);
+    clear = reserve(clear, box);
+    available = reserve(available, box);
   }
-  return placements;
+  return placed;
 }
 
 const wallNotes = (() => {
@@ -54,7 +71,10 @@ const wallNotes = (() => {
   const wall = document.querySelector('.posted-notes');
   const room = wall.closest('.room');
   const desk = room.querySelector('.room-desk');
-  const obstacles = room.querySelectorAll('.wall-paper, .wall-photo, .wall-pin, .crt-computer, .desk-pencil-pot, .desk-fan, .desk-cup');
+  const fixtures = room.querySelectorAll('.crt-computer, .desk-pencil-pot, .desk-fan, .desk-cup');
+  const decorations = room.querySelectorAll('.wall-paper, .wall-photo, .wall-pin');
+  const recycle = room.querySelector('.desktop-icon[data-app="recycle"]');
+  const buttons = new WeakMap();
   const viewer = document.querySelector('.paper-view');
   const content = viewer.querySelector('.paper-content');
   const move = viewer.querySelector('[data-move]');
@@ -75,17 +95,18 @@ const wallNotes = (() => {
   loadNotes();
   window.addEventListener('storage', event => {
     if (event.key !== key || temporary) return;
+    finishDrag();
     viewer.close();
     loadNotes();
     render();
   });
 
   function save() {
+    render();
     try {
       localStorage.setItem(key, JSON.stringify(notes));
       temporary = false;
     } catch { temporary = true; }
-    render();
   }
 
   function paper(note, full = false) {
@@ -105,15 +126,16 @@ const wallNotes = (() => {
   function layout() {
     const bounds = wall.getBoundingClientRect();
     if (!bounds.width || !wall.childElementCount) return;
-    const blocked = Array.from(obstacles, el => el.getBoundingClientRect())
+    const rectangles = elements => Array.from(elements, el => el.getBoundingClientRect())
       .filter(r => r.width && r.height).map(r => ({
         left: r.left - bounds.left - 4, right: r.right - bounds.left + 8,
         top: r.top - bounds.top - 4, bottom: r.bottom - bounds.top + 8,
       }));
     const height = Math.min(bounds.bottom, desk.getBoundingClientRect().top) - bounds.top;
-    const boxes = arrangeWallNotes(bounds.width, height, blocked, notes.filter(n => !n.trash));
+    const active = notes.filter(n => !n.trash);
+    const boxes = arrangeWallNotes(bounds.width, height, rectangles(fixtures), rectangles(decorations), active);
     boxes.forEach(({ left, top, width, height, angle }, i) => {
-      const button = wall.children[i];
+      const button = buttons.get(active[i]);
       Object.assign(button.style, {
         left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px',
         rotate: angle + 'deg',
@@ -122,40 +144,206 @@ const wallNotes = (() => {
   }
 
   function render() {
-    wall.replaceChildren();
-    bin?.replaceChildren();
-    room.querySelector('.desktop-icon[data-app="recycle"]').classList.toggle('has-paper', notes.some(n => n.trash));
+    recycle.classList.toggle('has-paper', notes.some(n => n.trash));
+    const keep = new Set();
     for (const note of notes) {
       const target = note.trash ? bin : wall;
       if (!target) continue;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = note.trash ? 'discarded-note' : 'posted-note';
-      button.setAttribute('aria-label', (note.trash ? '已撕下的' : '放大') +
-        (note.image ? '画图便签' : '文字便签 ' + note.text.trim().slice(0, 28)));
-      button.append(paper(note));
-      button.addEventListener('click', () => show(note));
-      target.append(button);
+      let button = buttons.get(note);
+      if (!button || button.parentElement !== target) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = note.trash ? 'discarded-note' : 'posted-note';
+        button.classList.toggle('tape-right', !!(note.seed % 2));
+        button.setAttribute('aria-label', (note.trash ? '已撕下的' : '放大') +
+          (note.image ? '画图便签' : '文字便签 ' + note.text.trim().slice(0, 28)));
+        button.append(paper(note));
+        button.addEventListener('click', event => {
+          if (!event.detail || button !== suppressClick) show(note);
+        });
+        if (!note.trash) enableDrag(button, note);
+        target.append(button);
+        buttons.set(note, button);
+      }
+      keep.add(button);
+    }
+    for (const child of [...wall.children, ...(bin?.children || [])]) {
+      if (!keep.has(child)) child.remove();
     }
     layout();
   }
 
-  function fly(from, to, note) {
-    if (reduced.matches || !from.width || !to.width) return;
+  // Animate in document coordinates so scrolling the room cannot separate a
+  // moving paper from its landing spot. Only one copy is ever painted.
+  function flyingPaper(note) {
     const slip = document.createElement('div');
     slip.className = 'posted-note flying-note';
+    slip.classList.toggle('tape-right', !!(note.seed % 2));
     slip.setAttribute('aria-hidden', 'true');
+    slip.style.width = note.spot.width + 'px';
+    slip.style.height = note.spot.height + 'px';
     slip.append(paper(note));
     document.body.append(slip);
-    const pose = (r, angle, scale) =>
-      'translate(' + (r.left + r.width / 2 - 60) + 'px,' + (r.top + r.height / 2 - 56) +
-      'px) rotate(' + angle + 'deg) scale(' + scale + ')';
-    const animation = slip.animate([
-      { transform: pose(from, -12, note.trash ? 1.5 : .35) },
-      { transform: pose(to, note.trash ? 32 : 0, note.trash ? .12 : to.width / 120) },
-    ], { duration: 450, easing: 'cubic-bezier(.22,.74,.36,1)' });
-    animation.finished.then(() => slip.remove());
+    return slip;
   }
+
+  function center(rect) {
+    return { x: rect.left + rect.width / 2 + scrollX, y: rect.top + rect.height / 2 + scrollY };
+  }
+
+  function pose(point, angle, scale, tilt = 0) {
+    return `translate(-50%, -50%) translate(${point.x}px, ${point.y}px) perspective(450px) rotate(${angle}deg) rotateX(${tilt}deg) scale(${scale})`;
+  }
+
+  async function fly(from, target, note, dragSlip = null) {
+    const to = center(target.getBoundingClientRect());
+    const landing = target !== recycle;
+    const angle = note.spot.angle;
+    if (!reduced.matches) {
+      const slip = dragSlip || flyingPaper(note);
+      if (landing) target.classList.add('in-flight');
+      const direction = to.x > from.x ? 1 : -1;
+      const distance = Math.hypot(to.x - from.x, to.y - from.y);
+      const arc = Math.min(94, distance * .24);
+      // Sample the arc independently of the tilt and final press into the wall.
+      const path = t => ({
+        x: from.x + (to.x - from.x) * t + direction * arc * 1.5 * t * (1 - t),
+        y: from.y + (to.y - from.y) * t - arc * 4 * t * (1 - t),
+      });
+      const start = dragSlip ? slip.style.transform : pose(from, -direction * 12, landing ? .36 : 1.62, 20);
+      const frames = [{ transform: start, opacity: 1 }];
+      for (let i = 1; i <= 12; i++) {
+        const t = i / 12;
+        const bend = Math.sin(Math.PI * t);
+        if (landing) {
+          const scale = dragSlip ? 1.1 - .1 * t : .36 + .7 * t + .48 * bend;
+          frames.push({ transform: pose(path(t), angle * t + direction * (13 * bend - 12 * (1 - t)),
+            scale, 20 * (1 - t) - 34 * bend) });
+        } else {
+          const scale = (dragSlip ? .58 : 1.62) * (1 - t) + .06 * t;
+          frames.push({ transform: pose(path(t), direction * (187 * t - 12), scale, 35 * bend),
+            opacity: Math.min(1, 5 * (1 - t)) });
+        }
+      }
+      if (landing) frames.push({ transform: pose(to, angle, 1) });
+      const duration = Math.min(740, 360 + distance * .43);
+      if (!landing) {
+        slip.classList.add('crumpling');
+        slip.style.animationDuration = duration + 'ms';
+        recycle.classList.add('receiving');
+      }
+      try {
+        await slip.animate(frames, { duration, easing: 'cubic-bezier(.28,.04,.28,1)', fill: 'both' }).finished;
+      } finally {
+        slip.remove();
+        target.classList.remove('in-flight');
+        if (!landing) {
+          recycle.classList.remove('receiving');
+          recycle.querySelector('img').animate([
+            { transform: 'scale(1.18,.8)' }, { transform: 'scale(.94,1.12)' }, { transform: 'none' },
+          ], { duration: 260 });
+        }
+      }
+    } else dragSlip?.remove();
+  }
+
+  function post(note, from) {
+    notes.push(note);
+    save();
+    const target = buttons.get(note);
+    fly(from, target, note);
+    target.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
+
+  function discard(note, from, slip) {
+    note.trash = true;
+    notes = notes.filter(n => n !== note);
+    notes.push(note);
+    save();
+    fly(from, recycle, note, slip);
+    recycle.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
+
+  let drag, suppressClick;
+  function enableDrag(button, note) {
+    button.title = '点击放大，长按拖入回收站';
+    button.addEventListener('contextmenu', e => e.preventDefault());
+    button.addEventListener('pointerdown', e => {
+      if (drag || !e.isPrimary || e.button !== 0) return;
+      suppressClick = null;
+      button.setPointerCapture(e.pointerId);
+      drag = { button, note, id: e.pointerId, x: e.clientX, y: e.clientY };
+      drag.timer = setTimeout(lift, 350);
+    });
+  }
+
+  function lift() {
+    clearTimeout(drag.timer);
+    suppressClick = drag.button;
+    drag.slip = flyingPaper(drag.note);
+    drag.button.classList.add('lifting');
+    recycle.classList.add('receiving');
+    document.body.classList.add('carrying-paper');
+    followPointer();
+  }
+
+  function followPointer() {
+    const d = drag;
+    const rect = recycle.getBoundingClientRect();
+    const pad = 14;
+    d.over = d.x >= rect.left - pad && d.x <= rect.right + pad &&
+      d.y >= rect.top - pad && d.y <= rect.bottom + pad;
+    recycle.classList.toggle('drop-ready', d.over);
+    d.slip.style.transform = pose({ x: d.x + scrollX, y: d.y + scrollY - 12 },
+      d.over ? 14 : d.note.spot.angle - 9, d.over ? .58 : 1.1, 12);
+    // A top-row note can be a full screen away from the bin on short screens.
+    const pointerY = d.y + (hostFrame?.getBoundingClientRect().top || 0);
+    const step = pointerY < 60 && rect.top < d.y ? -10 :
+      pointerY > viewport.innerHeight - 60 && rect.bottom > d.y ? 10 : 0;
+    if (step && !d.over) {
+      const before = viewport.scrollY;
+      viewport.scrollBy({ top: step, behavior: 'instant' });
+      if (hostFrame) d.y += viewport.scrollY - before;
+      if (viewport.scrollY !== before) d.frame = requestAnimationFrame(followPointer);
+    }
+  }
+
+  wall.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return;
+    if (!drag.slip) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 9) return;
+      if (e.pointerType !== 'mouse') {
+        suppressClick = drag.button;
+        return finishDrag();
+      }
+      lift();
+    }
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    cancelAnimationFrame(drag.frame);
+    followPointer();
+  });
+
+  function finishDrag(e) {
+    if (!drag || (e?.pointerId != null && e.pointerId !== drag.id)) return;
+    const d = drag;
+    drag = null;
+    clearTimeout(d.timer);
+    cancelAnimationFrame(d.frame);
+    if (!d.slip) return;
+    document.body.classList.remove('carrying-paper');
+    recycle.classList.remove('drop-ready', 'receiving');
+    d.button.classList.remove('lifting');
+    const from = center(d.slip.getBoundingClientRect());
+    if (e?.type === 'pointerup' && d.over) {
+      discard(d.note, from, d.slip);
+    } else {
+      fly(from, d.button, d.note, d.slip);
+    }
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) wall.addEventListener(type, finishDrag);
+  window.addEventListener('blur', () => finishDrag());
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') finishDrag(); });
 
   function addPinButton(toolbar, read) {
     const button = document.createElement('button');
@@ -168,11 +356,7 @@ const wallNotes = (() => {
       const draft = read();
       if (draft) {
         const note = { ...draft, seed: Math.floor(Math.random() * 4294967296), trash: false };
-        notes.push(note);
-        save();
-        const posted = wall.lastElementChild;
-        fly(button.getBoundingClientRect(), posted.getBoundingClientRect(), note);
-        posted.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
+        post(note, center(button.getBoundingClientRect()));
       }
       button.textContent = !draft ? '内容为空' : temporary ? '已贴 · 临时' : '已贴上 ✓';
       clearTimeout(timer);
@@ -220,16 +404,17 @@ const wallNotes = (() => {
     if (event.target === viewer) viewer.close();
   });
   move.onclick = () => {
-    const from = viewer.getBoundingClientRect();
+    const from = center(viewer.getBoundingClientRect());
     viewer.close();
-    current.trash = !current.trash;
-    notes = notes.filter(n => n !== current);
-    notes.push(current);
-    save();
-    const target = current.trash ? room.querySelector('.desktop-icon[data-app="recycle"]') : wall.lastElementChild;
-    fly(from, target.getBoundingClientRect(), current);
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
+    if (current.trash) {
+      notes = notes.filter(n => n !== current);
+      delete current.spot;
+      current.trash = false;
+      post(current, from);
+    } else {
+      discard(current, from);
+      recycle.focus({ preventScroll: true });
+    }
   };
   remove.onclick = () => {
     if (remove.textContent === '永久删除') {
@@ -251,7 +436,7 @@ const wallNotes = (() => {
 
   const observer = new ResizeObserver(layout);
   observer.observe(wall);
-  obstacles.forEach(el => observer.observe(el));
+  [desk, ...fixtures, ...decorations].forEach(el => observer.observe(el));
   render();
   return { addPinButton, attachRecycleBin };
 })();
