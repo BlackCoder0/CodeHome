@@ -77,11 +77,12 @@ function opening() {
       }
     }
     lines.sort(() => Math.random() - 0.5);
-    ctx.fillStyle = '#101b2c';
+    ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, width, height);
-    ctx.strokeStyle = '#b7cde9';
-    ctx.lineWidth = 0.55;
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 1.55;
     ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     frame.classList.add('is-drawing');
     document.documentElement.classList.remove('opening-pending');
     playing = true;
@@ -90,7 +91,7 @@ function opening() {
     let began;
     function drawNext(now) {
       began ??= now;
-      const progress = Math.min(1, (now - began) / 1120);
+      const progress = Math.min(1, (now - began) / 2450);
       const goal = Math.ceil(lines.length * progress);
       while (drawnIndex < goal) {
         const [[x, y], ...points] = lines[drawnIndex++];
@@ -98,9 +99,16 @@ function opening() {
         ctx.moveTo(x, y);
         for (const [px, py] of points) ctx.lineTo(px, py);
         ctx.stroke();
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0, 0, 0, .22)';
+        ctx.lineWidth = 3.1;
+        ctx.setLineDash([0.55, 2.1]);
+        ctx.lineDashOffset = (drawnIndex % 7) * 0.31;
+        ctx.stroke();
+        ctx.restore();
       }
       // The original final image crossfade is handled by the overlay opacity.
-      if (now - began >= 1300) finish();
+      if (now - began >= 2700) finish();
       else animationId = requestAnimationFrame(drawNext);
     }
     animationId = requestAnimationFrame(drawNext);
@@ -108,6 +116,7 @@ function opening() {
 
   function ready() {
     button.hidden = reduced.matches || !img.naturalWidth;
+    if (button.hidden) document.documentElement.classList.remove('opening-pending');
     if (firstView && onScreen && !button.hidden) {
       firstView = false;
       start();
