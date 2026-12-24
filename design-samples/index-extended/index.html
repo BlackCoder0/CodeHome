@@ -9,7 +9,7 @@
   <script>
     if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('opening-pending');
-      setTimeout(() => document.documentElement.classList.remove('opening-pending'), 3200);
+      setTimeout(() => document.documentElement.classList.remove('opening-pending'), 30000);
     }
   </script>
   <link rel="stylesheet" href="continuous.css?v=2">

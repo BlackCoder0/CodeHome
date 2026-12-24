@@ -52,7 +52,7 @@ function opening() {
 
   function start() {
     if (!img.naturalWidth || !onScreen || reduced.matches) return;
-    const width = canvas.width = Math.min(850, frame.clientWidth);
+    const width = canvas.width = frame.clientWidth;
     const height = canvas.height = Math.round(width * frame.clientHeight / frame.clientWidth);
     if (width < 2 || height < 2) return;
     const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
@@ -80,35 +80,30 @@ function opening() {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, width, height);
     ctx.strokeStyle = '#111';
-    ctx.lineWidth = 1.55;
+    ctx.lineWidth = 0.85;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     frame.classList.add('is-drawing');
-    document.documentElement.classList.remove('opening-pending');
+    document.documentElement.classList.add('opening-pending');
     playing = true;
     button.textContent = '跳过线稿';
     let drawnIndex = 0;
-    let began;
-    function drawNext(now) {
-      began ??= now;
-      const progress = Math.min(1, (now - began) / 2450);
-      const goal = Math.ceil(lines.length * progress);
-      while (drawnIndex < goal) {
+    function drawNext() {
+      for (let count = 0; count < 3 && drawnIndex < lines.length; count++) {
         const [[x, y], ...points] = lines[drawnIndex++];
         ctx.beginPath();
         ctx.moveTo(x, y);
         for (const [px, py] of points) ctx.lineTo(px, py);
         ctx.stroke();
         ctx.save();
-        ctx.strokeStyle = 'rgba(0, 0, 0, .22)';
-        ctx.lineWidth = 3.1;
-        ctx.setLineDash([0.55, 2.1]);
+        ctx.strokeStyle = 'rgba(0, 0, 0, .12)';
+        ctx.lineWidth = 1.35;
+        ctx.setLineDash([0.45, 2.4]);
         ctx.lineDashOffset = (drawnIndex % 7) * 0.31;
         ctx.stroke();
         ctx.restore();
       }
-      // The original final image crossfade is handled by the overlay opacity.
-      if (now - began >= 2700) finish();
+      if (drawnIndex >= lines.length) finish();
       else animationId = requestAnimationFrame(drawNext);
     }
     animationId = requestAnimationFrame(drawNext);
