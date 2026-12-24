@@ -35,6 +35,32 @@
     `<section><h3>${html(season)}</h3><ul>${entries.map(entry =>
       `<li><a href="https://bgm.tv/subject/${Number(entry.id)}">${html(entry.note)}</a></li>`).join('')}</ul></section>`).join('')}</div>`;
 
+  const seasonPanels = [...document.querySelectorAll('.watch-seasons > section')];
+  const seasonTabs = document.createElement('nav');
+  seasonTabs.className = 'season-tabs';
+  seasonTabs.setAttribute('aria-label', '选择追番分组');
+  const compactSeasons = matchMedia('(min-width: 0px)');
+  let selectedSeason = 0;
+  function showSeason(index) {
+    selectedSeason = index;
+    seasonPanels.forEach((panel, i) => { panel.hidden = compactSeasons.matches && i !== index; });
+    [...seasonTabs.children].forEach((button, i) => button.setAttribute('aria-pressed',String(i === index)));
+  }
+  seasonPanels.forEach((panel, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = panel.querySelector('h3').textContent;
+    button.addEventListener('click', () => {
+      const rect = seasonPanels[selectedSeason].getBoundingClientRect();
+      showSeason(index);
+      window.siteMotion.from(panel, { ...rect.toJSON(), height: panel.getBoundingClientRect().height });
+    });
+    seasonTabs.append(button);
+  });
+  get('anime-list').prepend(seasonTabs);
+  compactSeasons.addEventListener('change', () => showSeason(selectedSeason));
+  showSeason(0);
+
   const friends = [
     ['墨间黑沢', 'https://space.bilibili.com/24271342', '阵雨的绘师'],
     ['时隐重工', 'https://shiyin.cafe/', '兴趣使然的未来主义建造者'],
@@ -61,14 +87,29 @@
   let copyMailTimer;
 
   const nav = [...document.querySelectorAll('.site-nav a')];
+  const navCursor = document.createElement('span');
+  navCursor.className = 'nav-cursor';
+  navCursor.setAttribute('aria-hidden', 'true');
+  nav[0].parentElement.prepend(navCursor);
   const chapters = nav.map(link => get(link.hash.slice(1)));
   const progress = document.querySelector('.read-progress');
   function updateScroll() {
-    const current = chapters.findLastIndex(section => section.getBoundingClientRect().top <= 135);
+    let current = chapters.findLastIndex(section => section.getBoundingClientRect().top <= 135);
+    const interest = document.querySelector('.interests-screen')?.getBoundingClientRect();
+    if (interest && matchMedia('(min-width: 801px)').matches && interest.top <= 135 && interest.bottom > 135) {
+      current = nav.findIndex(link => link.hash === (location.hash === '#oc' ? '#oc' : '#anime'));
+    }
     nav.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    const active = nav[current];
+    navCursor.hidden = !active;
+    if (active) {
+      navCursor.style.translate = active.offsetLeft + 'px ' + active.offsetTop + 'px';
+      navCursor.style.width = active.offsetWidth + 'px';
+      navCursor.style.height = active.offsetHeight + 'px';
+    }
     const total = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.setProperty('--progress', total > 0 ? Math.min(1, scrollY / total) : 0);
     scrollFrame = 0;
@@ -79,6 +120,7 @@
   }
   window.addEventListener('scroll', scheduleScroll, { passive: true });
   new ResizeObserver(scheduleScroll).observe(get('content'));
+  new ResizeObserver(scheduleScroll).observe(nav[0].parentElement);
   updateScroll();
 
   function followHash() {
@@ -91,7 +133,7 @@
     if (old) history.replaceState(null, '', '#' + target);
     if (section instanceof HTMLButtonElement && section.dataset.articleSelect) section.click();
     if (section instanceof HTMLButtonElement && section.dataset.projectSelect) section.click();
-    if (target === 'top') window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });
+    if (window.navigateSite) window.navigateSite('#' + target);
     else section.scrollIntoView({ block: 'start' });
   }
   window.addEventListener('hashchange', followHash);

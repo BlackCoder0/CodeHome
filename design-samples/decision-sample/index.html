@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="project-visual-refinement.css">
   <link rel="stylesheet" href="composition.css?v=cord85">
   <link rel="stylesheet" href="pull-cord.css?v=cord85">
+  <link rel="stylesheet" href="wall-notes.css?v=2">
+  <link rel="stylesheet" href="screen-layout.css?v=1">
+  <link rel="stylesheet" href="grouped-reading.css?v=9">
 </head>
 <body data-project-view="wide">
   <script>if(new URLSearchParams(location.search).get("embed")==="1")document.body.dataset.embedded="true";</script>
@@ -26,12 +29,12 @@
     <section class="sample-section project-zone" id="project-zone" aria-labelledby="project-title">
       <div class="section-rail">
         <p class="kicker">01 / PROJECTS</p><h2 id="project-title">做过的项目</h2>
-        <p>一台放在书桌上的电脑，收着项目文件和几种小应用。</p><span class="section-rule" aria-hidden="true"></span>
-        <p class="microcopy">V1 电脑 · V4b 书桌与便签墙</p>
+        <p>双击「画图」或「记事本」，把画和文字贴到墙上。点击便签放大，或长按拖进回收站。</p><span class="section-rule" aria-hidden="true"></span>
+        <p class="microcopy">电脑 · 书桌与便签墙</p>
       </div>
       <div class="room">
-        <div class="room-backwall" aria-hidden="true">
-          <div class="wall-notes">
+        <div class="room-backwall">
+          <div class="wall-notes" aria-hidden="true">
             <article class="wall-paper note-pinned">
               <span>MON / 待办</span><b>上线前再检查一遍</b>
               <i></i><i></i><small>接口 · 样式 · 早点睡</small>
@@ -43,7 +46,7 @@
             <article class="wall-paper note-quote"><b>先做出来，<br>再变得更好。</b><small>一张旧便签</small></article>
             <article class="wall-paper note-reminder"><span>[ ] 猫粮　[x] 洗衣</span><i></i><small>还有几件小事</small></article>
           </div>
-          <figure class="wall-photo">
+          <figure class="wall-photo" aria-hidden="true">
             <svg viewBox="0 0 180 170">
               <path d="M18 14h144v140H18z" fill="#fff" stroke="#000" stroke-width="3"/>
               <path d="M28 24h124v114H28z" fill="#000"/>
@@ -56,6 +59,7 @@
             <figcaption>窗外的傍晚　／　冲洗于 06.18</figcaption>
           </figure>
           <span class="wall-pin pin-note"></span><span class="wall-pin pin-photo"></span>
+          <div class="posted-notes" role="group" aria-label="我的便签墙"></div>
         </div>
         <div class="room-desk" aria-hidden="true">
           <div class="desk-top"><span class="desk-top-highlight"></span></div>
@@ -135,7 +139,7 @@
     </section>
 
     <section class="sample-section article-zone" id="article-zone" data-shelf-style="spines" data-book-layout="wide" aria-labelledby="article-title">
-      <div class="section-rail"><p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2><p>书架沿书脊收纳文章，抽出后展开阅读；上方保留 4411 的可摆动暖光吊灯。</p><span class="section-rule" aria-hidden="true"></span><p class="microcopy">hanging light · expandable shelf · readable page</p></div>
+      <div class="section-rail"><p class="kicker">02 / ARTICLES</p><h2 id="article-title">文章</h2><p>挑一本书展开阅读，合上再放回书架。拉动灯绳开关灯。</p><span class="section-rule" aria-hidden="true"></span></div>
       <div class="reading-room hybrid-reading-room">
       <div class="lamp-pull-cord" data-enabled="true" title="向下拉动灯绳，松手开关灯">
         <svg viewBox="0 0 180 740" preserveAspectRatio="none" aria-hidden="true"><circle cx="90" cy="8" r="3"/><path d="M90 8V548"/></svg>
@@ -157,7 +161,20 @@
   </main>
   <footer class="sample-footer"><span>两区交互样板 / 供设计评审</span><a href="#project-zone">回到项目区 ↑</a></footer>
   <script src="../pixel-assets/content.js"></script>
-  <script src="sample.js?v=cord85"></script>
+  <dialog class="paper-view" aria-label="便签详情">
+    <header><span></span><button type="button" aria-label="关闭便签" autofocus>×</button></header>
+    <div class="paper-content" tabindex="0"></div>
+    <footer>
+      <button type="button" data-prev aria-label="上一张便签">←</button>
+      <button type="button" data-next aria-label="下一张便签">→</button>
+      <button type="button" data-remove>永久删除</button>
+      <button type="button" data-move>撕下放入回收站</button>
+    </footer>
+  </dialog>
+  <script src="../shared-motion.js?v=1"></script>
+  <script src="scene-layout.js?v=1"></script>
+  <script src="wall-notes.js?v=3"></script>
+  <script src="sample.js?v=group9"></script>
   <script src="pull-cord.js?v=cord85"></script>
 </body>
 </html>

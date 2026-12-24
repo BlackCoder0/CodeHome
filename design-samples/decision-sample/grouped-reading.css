@@ -1,0 +1,90 @@
+/* Restore the Canvas 05 spine shelf and physical spread, sharing one 1.4-screen room. */
+body[data-embedded="true"] .article-zone {
+  height:auto; min-height:calc(var(--scene-height,900px) * 1.4);
+  --spread-height:calc((var(--scene-height,900px) + var(--host-nav,0px)) * .8);
+  padding:18px clamp(16px,3vw,48px) 24px;
+}
+body[data-embedded="true"] .article-zone .hybrid-reading-room {
+  flex:none; min-height:0; display:flex; flex-direction:column; align-items:stretch; padding:42px 0 0;
+}
+body[data-embedded="true"] .article-zone .hybrid-reading-room .legacy-reading-room {
+  flex:none; display:flex; flex-direction:column; min-height:0; width:100%; margin:0; padding:0; gap:18px;
+}
+body[data-embedded="true"] .article-zone .hybrid-lamp-stage { transform:scale(.68); transform-origin:top center; }
+body[data-embedded="true"] .article-zone .lamp-pull-cord {
+  top:0; right:-15px; width:110px; height:min(880px,calc(var(--scene-height,900px) * 1.05));
+}
+body[data-embedded="true"] .article-zone .bookshelf-viewport { flex:0 0 auto; }
+body[data-embedded="true"] .article-zone[data-shelf-style="spines"] .bookshelf-viewport .bookshelf-wrap {
+  padding:12px 26px 14px;
+}
+body[data-embedded="true"] .article-zone[data-shelf-style="spines"] .bookshelf-viewport .bookshelf {
+  min-height:165px; padding:12px 20px 18px; gap:26px;
+}
+body[data-embedded="true"] .article-zone[data-shelf-style="spines"] .bookshelf-viewport .shelf-book { height:140px; min-height:128px; }
+body[data-embedded="true"] .article-zone[data-shelf-style="spines"] .bookshelf-viewport .shelf-book:nth-child(4n + 1) { height:150px; }
+body[data-embedded="true"] .article-zone[data-shelf-style="spines"] .bookshelf-viewport .shelf-book:nth-child(4n + 2) { height:130px; }
+body[data-embedded="true"] .article-zone .legacy-reading-room .reader-shell {
+  position:relative; inset:auto; transform:none; flex:none; min-height:0;
+  width:min(96%,1500px); height:calc(var(--spread-height) + 34px); max-width:none; max-height:none;
+  margin:0 auto; padding:0; overflow:visible; border:0; background:transparent; color:#111; box-shadow:none;
+  container-type:size;
+}
+body[data-embedded="true"] .article-zone .reader-toolbar {
+  height:34px; padding:0 0 8px; border:0; background:transparent; color:#ddd; font:12px/1.5 var(--mono);
+}
+body[data-embedded="true"] .article-zone .reader-toolbar button {
+  border:1px solid #aaa; padding:3px 9px; background:#111; color:#fff; font:12px/1.5 var(--mono);
+}
+body[data-embedded="true"] .article-zone .reader-toolbar button:disabled { opacity:.35; cursor:default; }
+body[data-embedded="true"] .article-zone[data-book-layout] .legacy-reading-room .reader-shell .open-book {
+  display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr); grid-template-rows:minmax(0,1fr);
+  width:min(100%,calc(var(--spread-height) * 1.6)); height:var(--spread-height); min-height:var(--spread-height); max-width:none; aspect-ratio:auto;
+  margin:0 auto; background:#fff; box-shadow:5px 6px #555; border:2px solid #111;
+  opacity:1; visibility:visible;
+}
+body[data-embedded="true"] .article-zone .reader-shell .book-page {
+  height:100%; min-height:0; min-width:0; padding:20px 26px;
+  background-color:#fff;
+  background-image:repeating-linear-gradient(0deg,transparent 0 33px,#e9e9e9 33px 34px);
+}
+body[data-embedded="true"] .article-zone .reader-shell .book-copy {
+  flex:1 1 0; height:auto; min-height:0; max-height:none; padding:14px 0; max-width:65ch;
+  font:400 clamp(17px,1.25vw,19px)/1.9 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  overflow:auto; scrollbar-width:none; overscroll-behavior:contain; -webkit-text-stroke:0;
+}
+body[data-embedded="true"] .article-zone .reader-shell .book-copy::-webkit-scrollbar { display:none; }
+body[data-embedded="true"] .article-zone .reader-shell .book-copy :is(p,li,blockquote) { font:inherit; }
+body[data-embedded="true"] .article-zone .reader-shell .book-copy p { margin:0 0 .9em; }
+body[data-embedded="true"] .article-zone .reader-shell .book-copy img { max-height:min(32svh,260px,var(--reader-copy-height,260px)); }
+body[data-embedded="true"] .article-zone .reader-shell .book-cover-image { max-height:38%; }
+body[data-embedded="true"] .article-zone .reader-shell .book-page-left h3 { font-size:clamp(18px,1.8vw,25px); }
+body[data-embedded="true"] .article-zone .reader-shell .book-footer { flex:0 0 auto; }
+body[data-embedded="true"] .article-zone .reader-shell .book-footer span { max-width:35%; }
+@media (max-width:700px) {
+  body[data-embedded="true"] .article-zone { height:auto; min-height:calc(var(--scene-height,844px) * 1.4); padding-inline:16px; }
+  body[data-embedded="true"] .article-zone .hybrid-reading-room { flex:none; min-height:0; padding-top:95px; }
+  body[data-embedded="true"] .article-zone .hybrid-reading-room .legacy-reading-room { flex:none; gap:22px; }
+  body[data-embedded="true"] .article-zone[data-shelf-style="spines"] .bookshelf-viewport .bookshelf {
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:30px 20px; min-height:0; padding:20px 18px 25px;
+  }
+  body[data-embedded="true"] .article-zone[data-shelf-style="spines"] .bookshelf-viewport .shelf-book { width:86px; }
+  body[data-embedded="true"] .article-zone .legacy-reading-room .reader-shell {
+    --spread-height:max(430px,calc((var(--scene-height,844px) + var(--host-nav,0px)) * .8));
+    flex:none; width:100%; height:calc(var(--spread-height) + 34px); min-height:0;
+  }
+  body[data-embedded="true"] .article-zone[data-book-layout] .legacy-reading-room .reader-shell .open-book {
+    display:flex; flex-direction:column; width:100%;
+  }
+  body[data-embedded="true"] .article-zone .reader-shell .book-page-left {
+    flex:0 0 auto; height:auto; min-height:0; padding:12px 18px; gap:0; border-bottom:1px solid #aaa;
+  }
+  body[data-embedded="true"] .article-zone .reader-shell .book-page-left h3 { font-size:17px; line-height:1.6; }
+  body[data-embedded="true"] .article-zone .reader-shell .book-page-left :is(.book-cover-image,.book-subtitle,.page-kicker,.page-caption,.page-number) { display:none; }
+  body[data-embedded="true"] .article-zone .reader-shell .book-page-right {
+    flex:1 1 0; height:auto; min-height:0; padding:12px 18px;
+  }
+  body[data-embedded="true"] .article-zone .reader-shell .book-footer { justify-content:space-between; }
+  body[data-embedded="true"] .article-zone .reader-shell .book-footer span { display:none; }
+  body[data-embedded="true"] .article-zone .lamp-pull-cord { width:85px; right:-18px; height:min(700px,var(--scene-height,844px)); }
+}

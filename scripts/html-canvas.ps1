@@ -2,7 +2,8 @@ param(
   [ValidateSet('serve', 'feedback', 'url', 'export')]
   [string]$Action = 'serve',
   [int]$Port = 4312,
-  [string]$Output
+  [string]$Output,
+  [string]$Version
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -15,7 +16,7 @@ if (-not $runtime -or -not (Test-Path -LiteralPath $cli)) {
 $nodeExecutable = Join-Path $runtime.FullName 'node.exe'
 $nodeMajor = [int]((& $nodeExecutable --version).TrimStart('v').Split('.')[0])
 if ($nodeMajor -lt 22) { throw 'HTML Canvas requires Node.js 22 or newer.' }
-$board = Join-Path $projectRoot 'prototypes'
+$board = & (Join-Path $PSScriptRoot 'canvas-board.ps1') -ProjectRoot $projectRoot -Version $Version
 Push-Location -LiteralPath $projectRoot
 try {
   switch ($Action) {

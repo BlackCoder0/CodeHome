@@ -301,6 +301,7 @@ function wardrobes() {
   }
 
   function show(index, moving) {
+    const previousRects = prints.map(card => card.hidden ? null : card.getBoundingClientRect());
     active = (index + outfits.length) % outfits.length;
     const outfit = outfits[active];
     timeline.forEach(animation => animation.cancel());
@@ -321,11 +322,7 @@ function wardrobes() {
       const pose = front ? 'none' : `rotate(${rotations[i] || (layer === 1 ? -5 : 6)}deg) scale(.95)`;
       card.style.transform = pose;
       if (front && moving && !reduced.matches) {
-        const lift = small.matches ? -26 : -45;
-        timeline.push(card.animate(
-          [{ transform: 'translateY(0)' }, { transform: `translateY(${lift}px)` }, { transform: 'translateY(0)' }],
-          { duration: 400, easing: 'ease-in-out' },
-        ));
+        window.siteMotion.from(card, previousRects[i] || stack);
       }
     });
     get('h3').textContent = outfit.name;
@@ -372,7 +369,7 @@ function contacts() {
     .filter(([, link]) => link !== email)
     .map(([label, link]) => `<a href="${link}">${label} ${link.startsWith('#') ? '↓' : '↗'}</a>`).join('');
   const orbit = document.getElementById('orbit-view');
-  const cropped = matchMedia('(min-width: 768px)');
+  const cropped = matchMedia('(min-width: 801px)');
   orbit.className = 'orbit';
   orbit.innerHTML = '<div class="orbit-center" aria-hidden="true"></div>';
   ringData.forEach(({ radius, items }, ringIndex) => {

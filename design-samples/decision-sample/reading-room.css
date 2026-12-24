@@ -1,0 +1,158 @@
+/* Book titles keep their actual type size at every screen width. */
+body[data-embedded="true"] .article-zone {
+  height:auto; min-height:var(--scene-height,900px); padding:28px clamp(18px,4vw,60px) 36px;
+}
+body[data-embedded="true"] .article-zone .section-rail { max-width:1100px; width:100%; margin-inline:auto; }
+body[data-embedded="true"] .article-zone .section-rail > p { font-size:14px; line-height:1.75; }
+body[data-embedded="true"] .article-zone .hybrid-reading-room {
+  display:block; flex:none; height:auto; min-height:0; max-width:1100px; width:100%; margin:auto; padding:160px 0 0;
+}
+body[data-embedded="true"] .hybrid-reading-room .legacy-reading-room { z-index:6; width:100%; padding:0 18px 0 0; gap:0; }
+body[data-embedded="true"] .hybrid-reading-room .bookshelf-viewport { position:relative; height:auto; }
+body[data-embedded="true"] .article-zone[data-shelf-style] .bookshelf-viewport .bookshelf-wrap {
+  position:relative; inset:auto; width:100%; height:auto; max-width:none; transform:none;
+  margin:0; padding:22px clamp(14px,3vw,32px) 18px; border:1px solid #fff; background:#080808;
+  box-shadow:5px 6px #fff; overflow:visible;
+}
+body[data-embedded="true"] .article-zone .bookshelf-wrap::before,
+body[data-embedded="true"] .article-zone .bookshelf-wrap::after { content:none; }
+body[data-embedded="true"] .article-zone .shelf-header {
+  position:static; display:flex; align-items:center; justify-content:space-between; margin:0 0 16px;
+  padding:0; border:0; font:14px/1.6 var(--mono); color:#fff;
+}
+body[data-embedded="true"] .article-zone .shelf-categories {
+  position:static; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; padding:0; border:0;
+}
+body[data-embedded="true"] .article-zone .shelf-categories button {
+  min-height:36px; padding:5px 12px; font:14px/1.5 var(--mono); border:1px solid #888; background:#080808; color:#fff;
+}
+body[data-embedded="true"] .article-zone .shelf-categories button[aria-pressed="true"] { background:#fff; color:#111; border-color:#fff; }
+.library-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 24px; padding:0 4px 8px; }
+.library-book {
+  position:relative; display:flex; flex-direction:column; text-align:left; justify-content:space-between;
+  min-width:0; min-height:208px; padding:16px 16px 13px 20px; gap:12px; overflow:hidden;
+  border:1px solid #aaa; border-left:5px solid #b8b8b8; color:#171717; background:#fff;
+  box-shadow:3px 4px #999; cursor:pointer; font-family:var(--mono);
+  transition:translate .2s ease, box-shadow .2s ease;
+}
+.library-book[hidden],.library-pager[hidden] { display:none !important; }
+.library-book:hover,.library-book:focus-visible { translate:0 -4px; box-shadow:5px 8px #999; }
+.library-book:focus-visible { outline:2px solid #fff; outline-offset:6px; }
+.library-book.is-pulling { visibility:hidden; }
+.library-book-label,.library-book-date { display:block; flex:0 0 auto; font:11px/1.5 var(--mono); color:#666; }
+.library-book-title {
+  display:block; flex:1 0 auto; font:500 17px/1.7 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  letter-spacing:0; white-space:normal; overflow-wrap:anywhere; writing-mode:horizontal-tb;
+}
+.library-cover-art { display:block; width:100%; height:70px; object-fit:cover; filter:grayscale(1); border:0; }
+.library-book:has(.library-cover-art) .library-book-title { font-size:15px; }
+.library-pager { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:20px; font:13px/1.5 var(--mono); }
+.library-pager button { min-height:40px; padding:6px 14px; border:1px solid #aaa; background:#080808; color:#fff; font:inherit; }
+.library-pager button:disabled { opacity:.35; cursor:default; }
+body[data-embedded="true"] .article-zone .lamp-pull-cord { right:-28px; width:72px; height:min(660px,calc(var(--scene-height,900px) - 60px)); }
+body[data-embedded="true"] .article-zone .hybrid-lamp-stage { z-index:5; }
+body[data-embedded="true"] .article-zone .hybrid-lamp-stage { transform:scale(.7); transform-origin:top center; }
+.reader-shell {
+  width:min(1040px,calc(100vw - 32px)); height:calc(var(--scene-height,900px) - 16px);
+  max-height:1100px; border:1px solid #aaa; background:#fff; box-shadow:0 12px 60px #0005;
+  color:#202020;
+}
+.reader-shell::backdrop { background:rgb(0 0 0 / 76%); }
+.reader-toolbar {
+  height:56px; gap:12px; padding:8px 18px; border-bottom:1px solid #ddd; background:#fafafa;
+}
+.reader-toolbar button {
+  min-height:36px; border:1px solid transparent; padding:5px 10px;
+  font:13px/1.5 "Microsoft YaHei UI",sans-serif; background:transparent; color:#333;
+}
+.reader-toolbar [data-reader-close] { margin-right:auto; }
+.reader-options { display:flex; align-items:center; gap:3px; }
+.reader-toolbar [data-reading-mode][aria-pressed="true"] { border-color:#bbb; background:#fff; color:#111; }
+.reader-toolbar [data-font-step] { border-left:1px solid #ddd; min-width:36px; }
+.reader-shell .open-book {
+  display:flex; flex-direction:column; width:100%; height:calc(100% - 56px); max-width:none; min-height:0;
+  background:#fff; background-image:none; border:0; border-radius:0; gap:0; box-shadow:none;
+}
+.reader-shell .open-book::before,.reader-shell .open-book::after,
+.reader-shell .book-page::before,.reader-shell .book-page::after { content:none; }
+.reader-shell .book-page {
+  width:100%; max-width:none; min-width:0; border:0; box-shadow:none;
+  background:#fff; background-image:none; color:inherit;
+}
+.reader-shell .book-page-left {
+  flex:0 0 auto; height:auto; min-height:0; max-height:none; display:flex; gap:8px;
+  width:min(100%,800px); margin-inline:auto; padding:26px 42px 18px;
+}
+.reader-shell .book-page-left h3 {
+  font:600 27px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif; letter-spacing:0;
+  margin:0; overflow-wrap:anywhere;
+}
+.reader-shell .book-page-left .page-kicker { display:block; font:12px/1.6 var(--mono); color:#777; }
+.reader-shell .book-page-left .book-subtitle { display:block; font:14px/1.65 var(--mono); margin:0; color:#666; }
+.reader-shell .book-page-left .book-cover-image,
+.reader-shell .book-page-left .page-caption,
+.reader-shell .book-page-left .page-number { display:none; }
+.reader-shell .book-page-right { flex:1 1 0; height:auto; min-height:0; padding:0; display:flex; flex-direction:column; }
+.reader-shell .book-running {
+  flex:0 0 auto; width:min(100%,800px); margin:0 auto; padding:0 42px 10px;
+  border:0; color:#888; font:12px/1.6 var(--mono);
+}
+.reader-shell .book-running > span:first-child { font-size:0; }
+.reader-shell .book-running > span:first-child::after { content:"阅读进度"; font:12px/1.6 var(--mono); }
+.reader-shell .book-copy {
+  flex:1 1 auto; height:auto; min-height:0; width:min(100%,800px); max-width:none; margin:0 auto;
+  padding:14px 42px 36px; border:0; color:#242424; background:#fff; background-image:none;
+  overflow:auto; overflow-wrap:anywhere; scrollbar-width:none; overscroll-behavior:contain;
+  font:400 var(--reading-font-size,19px)/1.95 "Noto Serif SC","Songti SC",SimSun,serif;
+  letter-spacing:.015em; text-align:start; -webkit-text-stroke:0;
+}
+.reader-shell .book-copy::-webkit-scrollbar { display:none; }
+.reader-shell .book-copy :is(p,li,blockquote,figcaption) { font:inherit; letter-spacing:inherit; }
+.reader-shell .book-copy p { margin:0 0 1.15em; }
+.reader-shell .book-copy h1,.reader-shell .book-copy h2,.reader-shell .book-copy h3,.reader-shell .book-copy h4 {
+  font:600 1.2em/1.65 "Microsoft YaHei UI",sans-serif; margin:1.5em 0 .65em; color:#171717;
+}
+.reader-shell .book-copy > :first-child { margin-top:0; }
+.reader-shell .book-copy strong { font-weight:700; }
+.reader-shell .book-copy blockquote { margin:1.2em 0; padding:0 0 0 1em; border-left:3px solid #ccc; color:#666; }
+.reader-shell .book-copy img { display:block; width:auto; max-width:100%; height:auto; max-height:none; margin:1.2em auto; object-fit:contain; }
+.reader-shell .book-copy pre { font:14px/1.7 Consolas,monospace; overflow:auto; padding:14px; background:#f4f4f4; }
+.reader-shell .book-copy a { text-decoration:underline; text-underline-offset:.2em; }
+.reader-shell[data-mode="continuous"] .book-footer { display:none; }
+.reader-shell[data-mode="pages"] .book-copy img { max-height:min(35svh,var(--reader-copy-height,260px)); }
+.reader-shell .book-footer {
+  flex:0 0 auto; width:min(100%,800px); margin:0 auto; padding:10px 24px; border-top:1px solid #ddd;
+  background:#fafafa; font:12px/1.5 var(--mono);
+}
+.reader-shell .book-footer button { min-height:40px; padding:6px 12px; border:1px solid #bbb; background:#fff; font:13px/1.5 var(--mono); }
+@media (max-width:1000px) and (min-width:601px) {
+  .library-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+}
+@media (max-width:600px) {
+  body[data-embedded="true"] .article-zone { padding:22px 18px 30px; }
+  body[data-embedded="true"] .article-zone .hybrid-reading-room { padding-top:145px; }
+  body[data-embedded="true"] .article-zone .section-rail > p { font-size:13px; }
+  body[data-embedded="true"] .article-zone .bookshelf-wrap { padding:16px 12px; }
+  body[data-embedded="true"] .article-zone .shelf-header { font-size:13px; }
+  body[data-embedded="true"] .article-zone .shelf-categories { gap:6px; margin-bottom:18px; }
+  body[data-embedded="true"] .article-zone .shelf-categories button { padding:4px 9px; font-size:13px; }
+  .library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 14px; }
+  .library-book { min-height:190px; padding:12px 10px 10px 13px; gap:9px; }
+  .library-book-title { font-size:16px; line-height:1.7; }
+  .library-book:has(.library-cover-art) .library-book-title { font-size:15px; }
+  .library-cover-art { height:64px; }
+  .reader-shell { width:100vw; height:var(--scene-height,844px); border:0; border-radius:0; box-shadow:none; max-height:none; }
+  .reader-toolbar { padding:6px 8px; gap:4px; height:52px; }
+  .reader-toolbar button { font-size:12px; padding:4px 6px; }
+  .reader-options { gap:0; }
+  .reader-shell .open-book { height:calc(100% - 52px); }
+  .reader-shell .book-page-left { padding:20px 22px 12px; gap:7px; }
+  .reader-shell .book-page-left h3 { font-size:21px; line-height:1.6; }
+  .reader-shell .book-page-left .book-subtitle { display:none; }
+  .reader-shell .book-running { padding-inline:22px; }
+  .reader-shell .book-copy { padding:14px 22px 32px; }
+  .reader-shell .book-footer { padding:8px 16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .library-book { transition:none; }
+}

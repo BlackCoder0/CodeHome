@@ -1,0 +1,54 @@
+:root { --mast-height:60px; --screen-available:calc(100svh - var(--mast-height)); scroll-padding-top:var(--mast-height); }
+body { overflow-x:clip; }
+.masthead { z-index:20; }
+.site-nav { position:relative; isolation:isolate; }
+.site-nav .nav-cursor { position:absolute; z-index:-1; left:0; top:0; background:#111; pointer-events:none; transition:translate .34s cubic-bezier(.22,.75,.22,1),width .34s cubic-bezier(.22,.75,.22,1); }
+.site-nav a[aria-current],.site-nav a:hover { background:transparent; }
+.site-nav a:hover:not([aria-current]) { color:#111; text-decoration:underline; }
+.redesign-frame { min-height:0; }
+#about,#anime,#oc,#contact { min-height:var(--screen-available); scroll-margin-top:0; }
+#about { display:flex; align-items:center; padding-block:28px; }
+.bio-body { width:100%; }
+#anime { padding-block:32px; display:flex; flex-direction:column; justify-content:center; }
+#oc { padding-block:28px; display:flex; flex-direction:column; justify-content:center; }
+#oc .oc-intro { margin-bottom:18px; font-size:14px; max-width:76ch; }
+#oc .closet-stack { height:clamp(200px,calc(var(--screen-available) - 235px),440px); max-height:none; aspect-ratio:auto; margin:12px; }
+#oc .closet-description details[open] .closet-notes { max-height:190px; overflow:auto; overscroll-behavior:contain; }
+#contact .chapter-head { padding-top:32px; }
+#contact .contact-text { padding-block:24px 32px; }
+.season-tabs { display:none; }
+@media (max-width:800px) {
+  .season-tabs { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px; }
+  .season-tabs button { padding:7px 10px; border:1px solid #111; background:#fff; font:12px/1.5 var(--mono); min-height:36px; }
+  .season-tabs button[aria-pressed="true"] { background:#111; color:#fff; }
+  #anime .watch-seasons { display:block; }
+  #anime .watch-seasons { margin-left:0; gap:14px 18px; }
+  #anime > header { margin-left:0; }
+  #anime .watch-seasons a { min-height:32px; font-size:13px; line-height:1.55; }
+  #anime .watch-seasons li::before { top:14px; }
+  #anime .chapter-head { margin-bottom:18px; }
+}
+@media (max-width:590px) {
+  #about { padding-block:22px; }
+  #about .bio-body { gap:16px; }
+  #about .signature { width:130px; }
+  #about .skills { margin-block:14px; }
+  #about .signature-pad { aspect-ratio:1.8; }
+  #oc .closet { gap:18px; }
+  #oc .closet-stack { height:clamp(160px,calc(var(--screen-available) * .34),285px); }
+  #oc .closet-controls { margin-bottom:8px; }
+  #oc .oc-intro { font-size:12px; line-height:1.65; }
+  #oc .closet-description h3 { font-size:20px; margin-top:0; }
+  #oc .closet-description p { font-size:13px; margin-bottom:4px; }
+  #oc .chapter-head { margin-bottom:8px; }
+  #oc .closet-stack { height:clamp(145px,calc(var(--screen-available) * .3),260px); }
+  #oc .closet-description summary { padding-block:4px; min-height:32px; font-size:13px; }
+  #oc .original-art { min-height:32px; font-size:13px; }
+  #contact { min-height:var(--screen-available); }
+  #contact .chapter-head { padding-top:24px; }
+  #contact .contact-text { padding-block:18px 22px; }
+  #contact .orbit { width:min(78vw,calc(var(--screen-available) - 395px),310px); min-width:140px; margin-bottom:16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-nav .nav-cursor { transition:none; }
+}
