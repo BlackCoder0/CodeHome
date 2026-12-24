@@ -1,5 +1,5 @@
 // Each reservation includes the tape, rotated corners and hard shadow.
-function arrangeWallNotes(width, height, fixtures, decorations, notes) {
+function arrangeWallNotes(width, height, fixtures, decorations, notes, shellSpaces = []) {
   const normal = Math.round(Math.max(80, Math.min(125, width / 11)));
   const small = Math.max(56, Math.round(normal * .54));
   const area = Math.round(width) + 'x' + Math.round(height);
@@ -26,6 +26,8 @@ function arrangeWallNotes(width, height, fixtures, decorations, notes) {
   let clear = decorations.reduce(reserve, wall);
   let available = wall;
   const placed = [];
+  let shellCount = 0;
+  let overflowCount = 0;
   for (const note of notes) {
     let box = note.spot;
     if (box?.area !== area || ![box.left, box.top, box.angle, box.width, box.height, box.right, box.bottom].every(Number.isFinite)) {
@@ -34,13 +36,17 @@ function arrangeWallNotes(width, height, fixtures, decorations, notes) {
       // Try gaps first, then allow the decorative papers and photo to be covered.
       // Once the wall is full, sample even its narrow edges, favouring exposed paper.
       const spaces = clear.length ? clear : available.length ? available : wall;
-      if (!spaces.length) break;
+      const shell = !available.length && shellCount < 3 && overflowCount++ % 4 === 0;
+      const shellChoices = shellSpaces.filter(r => r.right - r.left >= 40 && r.bottom - r.top >= 22);
+      const onShell = shell && shellChoices.length > 0;
+      if (!spaces.length && !onShell) break;
       const large = spaces.filter(r => fits(r, normal));
-      const choices = available.length && large.length ? large : spaces;
+      const choices = onShell ? shellChoices : available.length && large.length ? large : spaces;
       let best = -Infinity;
       for (let i = 0; i < (available.length ? 1 : 12); i++) {
         const r = choices[Math.floor(random() * choices.length)];
-        const w = Math.min(normal, Math.floor(r.right - r.left), Math.round((r.bottom - r.top) / .94));
+        const w = Math.min(onShell ? 66 : normal, Math.floor(r.right - r.left),
+          onShell ? 66 : Math.round((r.bottom - r.top) / .94));
         const h = Math.min(Math.floor(r.bottom - r.top), Math.round(w * .94));
         const left = r.left + random() * (r.right - r.left - w);
         const top = r.top + random() * (r.bottom - r.top - h);
@@ -54,12 +60,13 @@ function arrangeWallNotes(width, height, fixtures, decorations, notes) {
         }
         if (score > best) {
           best = score;
-          box = { area, left, top, right, bottom, width: w, height: h, angle: random() * 12 - 6 };
+          box = { area, left, top, right, bottom, width: w, height: h, angle: random() * 12 - 6, onShell };
         }
       }
       note.spot = box;
     }
     placed.push(box);
+    if (box.onShell) shellCount++;
     clear = reserve(clear, box);
     available = reserve(available, box);
   }
@@ -70,6 +77,8 @@ const wallNotes = (() => {
   const key = 'coderains-wall-notes-v1';
   const wall = document.querySelector('.posted-notes');
   const room = wall.closest('.room');
+  const backwall = wall.parentElement;
+  room.append(wall);
   const desk = room.querySelector('.room-desk');
   const fixtures = room.querySelectorAll('.crt-computer, .desk-pencil-pot, .desk-fan, .desk-cup');
   const decorations = room.querySelectorAll('.wall-paper, .wall-photo, .wall-pin');
@@ -124,6 +133,7 @@ const wallNotes = (() => {
   }
 
   function layout() {
+    wall.style.height = (backwall.clientHeight - 6) + 'px';
     const bounds = wall.getBoundingClientRect();
     if (!bounds.width || !wall.childElementCount) return;
     const rectangles = elements => Array.from(elements, el => el.getBoundingClientRect())
@@ -133,9 +143,19 @@ const wallNotes = (() => {
       }));
     const height = Math.min(bounds.bottom, desk.getBoundingClientRect().top) - bounds.top;
     const active = notes.filter(n => !n.trash);
-    const boxes = arrangeWallNotes(bounds.width, height, rectangles(fixtures), rectangles(decorations), active);
+    const monitor = room.querySelector('.crt-computer').getBoundingClientRect();
+    const glass = room.querySelector('.crt-screen').getBoundingClientRect();
+    const controls = room.querySelector('.crt-controls').getBoundingClientRect();
+    const shell = [
+      { left: monitor.left + monitor.width * .1, right: monitor.right - monitor.width * .1,
+        top: monitor.top + 6, bottom: glass.top - 6 },
+      { left: monitor.left + monitor.width * .08, right: controls.left - 10,
+        top: glass.bottom + 4, bottom: Math.min(monitor.bottom - 7, controls.bottom + 8) },
+    ].map(r => ({ left:r.left-bounds.left,right:r.right-bounds.left,top:r.top-bounds.top,bottom:r.bottom-bounds.top }));
+    const boxes = arrangeWallNotes(bounds.width, height, rectangles(fixtures), rectangles(decorations), active, shell);
     boxes.forEach(({ left, top, width, height, angle }, i) => {
       const button = buttons.get(active[i]);
+      button.classList.toggle('on-monitor', !!active[i].spot.onShell);
       Object.assign(button.style, {
         left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px',
         rotate: angle + 'deg',
@@ -368,9 +388,7 @@ const wallNotes = (() => {
   // The full site embeds both rooms in one tall iframe. Center within its visible slice.
   const hostFrame = window.frameElement;
   function positionViewer() {
-    const rect = hostFrame?.getBoundingClientRect();
-    const top = rect ? Math.max(0, -rect.top + 64) : 0;
-    const bottom = rect ? Math.min(innerHeight, parent.innerHeight - rect.top) : innerHeight;
+    const { top, bottom } = window.sceneViewport();
     viewer.style.top = (top + bottom) / 2 + 'px';
     viewer.style.maxHeight = Math.max(150, bottom - top - 28) + 'px';
   }
@@ -380,6 +398,8 @@ const wallNotes = (() => {
   viewport.addEventListener('resize', followViewport);
 
   function show(note) {
+    const opening = !viewer.open;
+    buttons.get(current)?.classList.remove('shared-source-hidden');
     current = note;
     const group = notes.filter(n => n.trash === note.trash);
     const index = group.indexOf(note);
@@ -398,10 +418,19 @@ const wallNotes = (() => {
     }
     positionViewer();
     if (!viewer.open) viewer.showModal();
+    if (opening) window.siteMotion.from(viewer, buttons.get(note));
+    buttons.get(note)?.classList.add('shared-source-hidden');
   }
-  viewer.querySelector('header button').onclick = () => viewer.close();
+  async function closeViewer() {
+    await window.siteMotion.to(viewer, buttons.get(current));
+    viewer.close();
+    buttons.get(current)?.classList.remove('shared-source-hidden');
+  }
+  viewer.querySelector('header button').onclick = closeViewer;
+  viewer.addEventListener('cancel', event => { event.preventDefault(); closeViewer(); });
+  viewer.addEventListener('close', () => buttons.get(current)?.classList.remove('shared-source-hidden'));
   viewer.addEventListener('click', event => {
-    if (event.target === viewer) viewer.close();
+    if (event.target === viewer) closeViewer();
   });
   move.onclick = () => {
     const from = center(viewer.getBoundingClientRect());
@@ -436,6 +465,7 @@ const wallNotes = (() => {
 
   const observer = new ResizeObserver(layout);
   observer.observe(wall);
+  observer.observe(backwall);
   [desk, ...fixtures, ...decorations].forEach(el => observer.observe(el));
   render();
   return { addPinButton, attachRecycleBin };

@@ -37,7 +37,6 @@ let activeArticle;
 let articlePages = [];
 let activePage = 0;
 let articleRequest = 0;
-let activeFlight;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const bookshelf = document.querySelector('#bookshelf');
 const openBook = document.querySelector('#open-book');
@@ -54,6 +53,50 @@ const bookLocation = document.querySelector('#book-location');
 const previousPage = document.querySelector('[data-book-page="prev"]');
 const nextPage = document.querySelector('[data-book-page="next"]');
 let activeBookCategory = 'all';
+
+// The shelf and the spread share the same room, restored from Canvas 05.
+const readerShell = document.createElement('section');
+readerShell.className = 'reader-shell';
+readerShell.setAttribute('aria-label', '文章阅读');
+readerShell.innerHTML = '<header class="reader-toolbar"><span>灯下阅读</span><button type="button">合上放回书架 ×</button></header>';
+openBook.before(readerShell);
+readerShell.append(openBook);
+let readerOrigin;
+let readerClosing = false;
+function scrollToReader() {
+  let host = window;
+  try { if (window.frameElement) host = parent; } catch {}
+  const frame = window.frameElement?.getBoundingClientRect();
+  const nav = host === window ? 0 : host.document.querySelector('.masthead')?.offsetHeight || 0;
+  const top = host.scrollY + (frame?.top || 0) + readerShell.getBoundingClientRect().top - nav - 12;
+  host.scrollTo({top, behavior:'instant'});
+}
+async function closeReader() {
+  if (readerClosing || !readerShell.open) return;
+  readerClosing = true;
+  ++articleRequest;
+  await window.siteMotion.to(openBook, readerOrigin);
+  readerShell.open = false;
+  readerOrigin?.classList.remove('is-pulling');
+  readerOrigin?.setAttribute('aria-pressed', 'false');
+  openBook.dataset.state = 'closed';
+  openTitle.textContent = '从书架选一篇文章';
+  openSubtitle.textContent = '书会在这里展开';
+  bookCover.hidden = true;
+  bookCopy.innerHTML = '<p>挑一本书，慢慢读。</p>';
+  bookProgress.textContent = '等待选书';
+  bookLocation.textContent = '';
+  previousPage.disabled = nextPage.disabled = true;
+  readerShell.querySelector('button').disabled = true;
+  history.replaceState(null, '', '#article-zone');
+  if (window.parent !== window) window.parent.postMessage({ type: 'coderains-reader-close' }, location.origin);
+  readerOrigin?.focus({ preventScroll: true });
+  readerClosing = false;
+}
+readerShell.querySelector('button').disabled = true;
+readerShell.querySelector('button').addEventListener('click', closeReader);
+window.addEventListener('sceneviewportchange', scheduleBookLayout);
+
 
 function selectFile(index) {
   const file = activeFiles[index];
@@ -169,6 +212,7 @@ function renderFiles(folder) {
 function openFolder(folder) {
   startMenu.hidden = true;
   monitorOsd.hidden = true;
+  const wasHidden = explorer.hidden;
   explorer.hidden = false;
   explorerMinimized = false;
   explorer.classList.remove('minimized');
@@ -184,6 +228,7 @@ function openFolder(folder) {
   document.querySelectorAll('.desktop-icon').forEach((icon) => icon.classList.toggle('selected', icon.dataset.folder === folder));
   renderFiles(folder);
   constrainDesktopWindow(explorer);
+  if (wasHidden) window.siteMotion.from(explorer, document.querySelector('.desktop-icon[data-folder="' + folder + '"]'));
 }
 
 function moveInFolderHistory(direction) {
@@ -237,13 +282,15 @@ document.querySelectorAll('[data-start-folder], [data-open-folder]').forEach((bu
 });
 
 document.querySelectorAll('.window-actions button').forEach((button, index) => {
-  button.addEventListener('click', () => {
+  button.addEventListener('click', async () => {
     if (index === 0) {
+      if (!await window.siteMotion.to(explorer, taskItem)) return;
       explorer.hidden = true;
       explorerMinimized = true;
     } else if (index === 1) {
       toggleDesktopWindow(explorer);
     } else {
+      if (!await window.siteMotion.to(explorer, document.querySelector('.desktop-icon[data-folder]'))) return;
       explorer.hidden = true;
       taskItem.hidden = true;
       explorerMinimized = false;
@@ -251,9 +298,11 @@ document.querySelectorAll('.window-actions button').forEach((button, index) => {
   });
 });
 
-taskItem.addEventListener('click', () => {
+taskItem.addEventListener('click', async () => {
   const restore = explorerMinimized || explorer.hidden;
+  if (!restore && !await window.siteMotion.to(explorer, taskItem)) return;
   explorer.hidden = !restore;
+  if (restore) window.siteMotion.from(explorer, taskItem);
   explorerMinimized = !restore;
   taskItem.classList.toggle('active', restore);
   if (restore) taskWindowList.querySelectorAll('[data-task-app]').forEach((button) => button.classList.remove('active'));
@@ -434,7 +483,7 @@ if (shelfViewport && shelfCabinet) {
     shelfLayoutFrame = requestAnimationFrame(() => {
       const available = shelfViewport.clientWidth;
       if (!available) return;
-      const designWidth = Math.max(1280, available - 12);
+      const designWidth = window.matchMedia('(max-width: 700px)').matches ? 650 : Math.max(1280, available - 12);
       const scale = Math.min(1, available / (designWidth + 12));
       shelfCabinet.style.width = designWidth + 'px';
       shelfCabinet.style.transform = 'scale(' + scale + ')';
@@ -588,7 +637,7 @@ function fitBookPages(blocks, probe, height) {
     const block = pending.shift();
     const candidate = block.cloneNode(true);
     probe.append(candidate);
-    const measuredHeight = probe.getBoundingClientRect().height;
+    const measuredHeight = probe.scrollHeight;
     if (measuredHeight > height && page.length) {
       pages.push(page);
       page = [];
@@ -613,13 +662,13 @@ function fitBookPages(blocks, probe, height) {
 }
 
 async function sizeBookPages() {
-  if (!bookSourcePages.length || !articlePages.length) return;
+  if (!readerShell.open || !bookSourcePages.length || !articlePages.length) return;
   const version = ++bookLayoutVersion;
   const sourcePages = bookSourcePages;
   const pages = makePages(sourcePages.flat());
   const readingOffset = articlePages.slice(0, activePage).flat()
     .reduce((sum, block) => sum + block.textContent.length, 0);
-  const width = bookCopy.getBoundingClientRect().width;
+  const width = bookCopy.clientWidth;
   if (!width) return;
   const probes = pages.map((page) => {
     const probe = bookCopy.cloneNode(false);
@@ -650,11 +699,9 @@ async function sizeBookPages() {
     const pageChrome = [...rightPage.children]
       .filter((child) => child !== bookCopy && !child.hasAttribute('data-book-measure'))
       .reduce((sum, child) => sum + child.getBoundingClientRect().height, 0);
-    const desktop = window.matchMedia('(min-width: 901px)').matches;
-    const height = desktop
-      ? Math.max(180, Math.floor(openBook.getBoundingClientRect().width / 1.6 - pageEdges - pageChrome))
-      : Math.ceil(Math.max(...probes.map((probe) => probe.getBoundingClientRect().height)));
-    articlePages = desktop ? fitBookPages(sourcePages.flat(), probes[0], height) : pages;
+    const copyStyle = getComputedStyle(bookCopy);
+    const height = Math.max(80, bookCopy.clientHeight - parseFloat(copyStyle.paddingTop) - parseFloat(copyStyle.paddingBottom));
+    articlePages = fitBookPages(sourcePages.flat(), probes[0], height);
     openBook.style.setProperty('--reader-copy-height', height + 'px');
     openBook.style.setProperty('--reader-spread-height', Math.ceil(height + pageEdges + pageChrome) + 'px');
     let offset = 0;
@@ -736,46 +783,20 @@ async function openArticle(article, book) {
   if (window.parent !== window) {
     window.parent.postMessage({ type: 'coderains-article-route', hash: routeHash }, location.origin);
   }
+
+
   activePage = 0;
   articlePages = [];
   bookSourcePages = [];
   bookLayoutVersion += 1;
   openBook.style.removeProperty('--reader-copy-height');
   openBook.style.removeProperty('--reader-spread-height');
-  if (activeFlight) activeFlight.cancel();
-  bookshelf.querySelectorAll('.shelf-book').forEach((item) => {
+  readerOrigin?.classList.remove('is-pulling');
+  readerOrigin = book;
+  bookshelf.querySelectorAll('.shelf-book').forEach(item => {
     item.classList.toggle('selected', item === book);
     item.setAttribute('aria-pressed', String(item === book));
   });
-  if (!reducedMotion.matches) {
-    const start = book.getBoundingClientRect();
-    const end = openBook.getBoundingClientRect();
-    const flight = book.cloneNode(true);
-    Object.assign(flight.style, {
-      position: 'fixed', left: start.left + 'px', top: start.top + 'px',
-      width: start.width + 'px', height: start.height + 'px',
-      margin: '0', zIndex: '30', pointerEvents: 'none',
-    });
-    flight.setAttribute('aria-hidden', 'true');
-    document.body.append(flight);
-    book.classList.add('is-pulling');
-    const moveX = end.left + end.width * 0.35 - start.left;
-    const moveY = end.top + 64 - start.top;
-    activeFlight = flight.animate([
-      { transform: 'translate3d(0,0,0) rotateY(0deg) scale(1)', offset: 0 },
-      { transform: 'translate3d(14px,-8px,0) rotateY(-68deg) scale(1.03)', offset: 0.25 },
-      { transform: 'translate3d(' + moveX + 'px,' + moveY + 'px,0) rotateY(-18deg) scale(.46)' },
-    ], { duration: 760, easing: 'cubic-bezier(.2,.72,.24,1)', fill: 'forwards' });
-    try {
-      await activeFlight.finished;
-    } catch {
-      // A newly selected volume replaces the book in flight.
-    }
-    flight.remove();
-    book.classList.remove('is-pulling');
-    activeFlight = undefined;
-    if (request !== articleRequest) return;
-  }
   openTitle.textContent = article.title;
   openSubtitle.textContent = article.subtitle;
   bookCover.hidden = true;
@@ -787,18 +808,17 @@ async function openArticle(article, book) {
     bookCover.hidden = false;
   }
   bookEdition.textContent = article.category.toUpperCase() + ' / ' + article.publishDate.slice(0, 7);
-  openBook.dataset.state = 'opening';
-  if (!reducedMotion.matches) {
-    await openBook.animate([
-      { transform: 'perspective(1800px) rotateX(7deg) scale(.97)', opacity: 0.72 },
-      { transform: 'perspective(1800px) rotateX(0) scale(1)', opacity: 1 },
-    ], { duration: 430, easing: 'cubic-bezier(.2,.72,.24,1)' }).finished;
-  }
-  if (request !== articleRequest) return;
+  readerShell.append(openBook);
   openBook.dataset.state = 'open';
+  readerShell.open = true;
+  readerShell.querySelector('button').disabled = false;
+  scrollToReader();
+  book.classList.add('is-pulling');
+  window.siteMotion.from(openBook, book);
   openBook.setAttribute('aria-label', '阅读《' + article.title + '》');
   try {
     await loadArticle(article, request);
+    if (request === articleRequest) requestAnimationFrame(scrollToReader);
   } catch {
     if (request !== articleRequest) return;
     bookCopy.dataset.state = 'error';
@@ -984,10 +1004,12 @@ function openUtilityApp(name) {
   utilityWindow = utilityWindows.get(name);
   activeUtilityApp = name;
   startMenu.hidden = true;
+  const wasHidden = utilityWindow.hidden;
   utilityWindow.hidden = false;
   utilityWindow.style.zIndex = String(++utilityWindowZ);
   desktop.append(utilityWindow);
   constrainDesktopWindow(utilityWindow);
+  if (wasHidden) window.siteMotion.from(utilityWindow, document.querySelector('.desktop-icon[data-app="' + name + '"]'));
   const taskButton = taskWindowList.querySelector('[data-task-app="' + name + '"]');
   taskButton.hidden = false;
   taskButton.classList.add('active');
@@ -1019,8 +1041,9 @@ function createUtilityWindow(name, app) {
   taskButton.hidden = true;
   taskButton.textContent = app.title;
   taskWindowList.append(taskButton);
-  taskButton.addEventListener('click', () => {
+  taskButton.addEventListener('click', async () => {
     if (!windowElement.hidden && activeUtilityApp === name) {
+      if (!await window.siteMotion.to(windowElement, taskButton)) return;
       windowElement.hidden = true;
       taskButton.classList.remove('active');
       windowIsMinimized = true;
@@ -1028,6 +1051,7 @@ function createUtilityWindow(name, app) {
     }
     windowElement.hidden = false;
     constrainDesktopWindow(windowElement);
+    window.siteMotion.from(windowElement, taskButton);
     activeUtilityApp = name;
     utilityWindow = windowElement;
     windowElement.style.zIndex = String(++utilityWindowZ);
@@ -1047,8 +1071,9 @@ function createUtilityWindow(name, app) {
   body.className = 'utility-body';
   utilityWindow.append(head, body);
   makeDesktopWindowDraggable(windowElement, head);
-  head.querySelectorAll('button').forEach((button, index) => button.addEventListener('click', () => {
+  head.querySelectorAll('button').forEach((button, index) => button.addEventListener('click', async () => {
     if (index === 0) {
+      if (!await window.siteMotion.to(windowElement, taskButton)) return;
       windowElement.hidden = true;
       if (activeUtilityApp === name) windowIsMinimized = true;
     } else if (index === 1) {
@@ -1063,9 +1088,10 @@ function createUtilityWindow(name, app) {
   if (name === 'calculator') buildCalculatorApp(body);
   if (name === 'recycle') buildRecycleApp(body);
 }
-function closeUtilityApp(name = activeUtilityApp) {
+async function closeUtilityApp(name = activeUtilityApp) {
   const windowElement = utilityWindows.get(name);
   if (windowElement) {
+    if (!await window.siteMotion.to(windowElement, document.querySelector('.desktop-icon[data-app="' + name + '"]'))) return;
     windowElement.hidden = true;
     windowElement.classList.remove('maximized');
     const taskButton = taskWindowList.querySelector('[data-task-app="' + name + '"]');
@@ -1221,7 +1247,7 @@ document.querySelectorAll('.start-menu [data-app]').forEach((button) => button.a
   });
   function forward(type,event){
     const rect=frame.getBoundingClientRect();
-    frame.contentWindow?.postMessage({source:'hybrid-lamp-pointer',type,x:event.clientX-rect.left,y:event.clientY-rect.top},location.origin);
+    frame.contentWindow?.postMessage({source:'hybrid-lamp-pointer',type,x:(event.clientX-rect.left)*frame.clientWidth/rect.width,y:(event.clientY-rect.top)*frame.clientHeight/rect.height},location.origin);
   }
   grip.addEventListener('pointerdown',event=>{
     if(event.button!==0)return;

@@ -1,0 +1,118 @@
+/* Each desktop grouping uses the visible screen below the navigation. */
+.interests-screen {
+  width:min(1240px,calc(100% - 64px)); margin:0 auto;
+  height:var(--screen-available); min-height:0;
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr);
+  gap:24px; align-items:center; padding-block:24px;
+}
+.interests-screen .notebook { background:transparent; min-width:0; }
+.interests-screen #anime,.interests-screen #oc {
+  width:100%; min-width:0; min-height:0; height:auto; padding:0; margin:0; display:block;
+}
+.interests-screen #anime > header { margin:0 0 18px; }
+.interests-screen #anime { display:grid; grid-template-columns:170px minmax(0,1fr); gap:28px; align-items:start; }
+.interests-screen #anime h2 { font-size:26px; }
+.interests-screen .watch-seasons ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 22px; margin:0; }
+.interests-screen .watch-seasons h3 { display:none; }
+.interests-screen .season-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+.interests-screen .season-tabs button {
+  min-height:34px; padding:5px 9px; border:1px solid #111; background:#fff; font:12px/1.5 var(--mono);
+}
+.interests-screen .season-tabs button[aria-pressed="true"] { background:#111; color:#fff; }
+.interests-screen .watch-seasons { display:block; margin:0; }
+.interests-screen .watch-seasons a { min-height:34px; font-size:14px; line-height:1.55; }
+.interests-screen .watch-seasons li::before { top:15px; }
+.interests-screen #oc { display:grid; grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr); grid-template-rows:auto auto; column-gap:48px; align-content:center; align-items:start; }
+.interests-screen #oc .chapter-head { grid-column:1; align-self:end; margin:0 0 14px; }
+.interests-screen #oc .oc-intro { grid-column:1; grid-row:2; }
+.interests-screen #oc #wardrobe-view { grid-column:2; grid-row:1 / 3; align-self:center; }
+.interests-screen #oc .oc-intro { font-size:13px; line-height:1.7; margin:0 0 14px; }
+.interests-screen #oc .closet {
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr); gap:20px; align-items:center;
+}
+.interests-screen #oc .closet-stack {
+  width:min(calc(100% - 24px),calc(var(--screen-available) * .34));
+  height:clamp(240px,calc(var(--screen-available) * .5),440px);
+  aspect-ratio:auto; max-height:none; margin:12px auto;
+}
+.interests-screen #oc .closet-description { min-height:0; }
+.interests-screen #oc .closet-description h3 { font-size:22px; line-height:1.5; }
+.interests-screen #oc .closet-description p { font-size:13px; line-height:1.7; }
+.interests-screen #oc .closet-description summary { min-height:34px; font-size:12px; }
+.interests-screen #oc .closet-description details[open] .closet-notes { max-height:140px; overflow:auto; }
+.interests-screen #oc .original-art { min-height:34px; font-size:12px; }
+.closing {
+  position:relative; isolation:isolate; overflow:clip;
+  height:var(--screen-available); min-height:0; display:grid;
+  grid-template-rows:minmax(0,1.13fr) minmax(0,1fr) 50px;
+  padding:22px max(24px,calc((100vw - 1160px)/2)) 0; gap:12px;
+}
+.closing #contact {
+  position:static; width:100%; min-height:0; height:auto; padding:0; display:flex; flex-direction:column; overflow:visible; isolation:auto;
+}
+.closing #contact .chapter-head { position:relative; z-index:1; width:100%; padding:0; margin:0 0 6px; pointer-events:auto; }
+.closing #contact .contact-grid {
+  flex:1 1 0; min-height:0; display:grid; grid-template-columns:minmax(0,1fr); gap:32px; align-items:center;
+}
+.closing #contact .contact-text { position:relative; z-index:1; width:58%; margin:0; padding:0; pointer-events:auto; }
+.closing #contact .contact-text > * { max-width:none; }
+.closing #contact .lead { font-size:clamp(20px,2vw,27px); }
+.closing #contact .contact-text > p:not(.lead) { font-size:13px; line-height:1.6; }
+.closing #contact .mail-line { margin-top:12px; gap:12px; font-size:14px; }
+.closing #contact .mail-line button { min-height:34px; padding:3px 9px; }
+.closing #contact .copy-status { min-height:16px; margin:0; font-size:11px; }
+.closing #contact-links { margin-top:2px; font-size:12px; column-gap:16px; }
+.closing #contact-links a { min-height:32px; }
+.closing #contact .orbit {
+  --system-size:clamp(720px,76vw,1120px);
+  position:absolute; inset:calc(var(--system-size) * -.4) calc(var(--system-size) * -.333) auto auto; width:var(--system-size);
+  aspect-ratio:1; height:auto; min-width:0; max-width:none; margin:0; z-index:0;
+}
+.closing .end-grid {
+  position:relative; z-index:1;
+  width:100%; min-height:0; margin:0; padding:16px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:40px;
+}
+.closing .end-grid h2 { font-size:17px; margin:0 0 8px; }
+.closing .end-grid p { font-size:12px; line-height:1.7; }
+.closing #friends li a { padding:5px 0; font-size:13px; line-height:1.6; min-height:30px; }
+.closing #friends li small { font-size:11px; }
+.closing #guestbook { display:grid; grid-template-columns:minmax(0,1fr) 135px; grid-template-rows:30px auto auto; column-gap:22px; align-content:start; }
+.closing #guestbook h2 { grid-column:1; }
+.closing #guestbook p { grid-column:1; }
+.closing #guestbook > .text-link { grid-column:1; font-size:12px; min-height:32px; }
+.closing #guestbook .guest-globe { grid-column:2; grid-row:1 / 4; width:135px; margin:0; }
+.closing .guest-globe figcaption { font-size:10px; text-align:center; }
+.closing .footer { width:100%; margin:0; padding:0; min-height:0; font-size:12px; }
+.closing .footer a { min-height:32px; }
+@media (max-width:1100px) and (min-width:801px) {
+  .interests-screen { width:calc(100% - 48px); gap:20px; }
+  .interests-screen #anime { grid-template-columns:140px minmax(0,1fr); gap:20px; }
+  .interests-screen #oc { grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr); column-gap:28px; }
+  .interests-screen #oc .closet { gap:16px; }
+  .interests-screen #oc .closet-stack { height:calc(var(--screen-available) * .48); }
+  .interests-screen #oc .closet-controls { margin-bottom:6px; }
+  .interests-screen #oc .closet-description summary { min-height:28px; }
+}
+@media (max-width:800px) {
+  .interests-screen {
+    width:calc(100% - 36px); height:auto; min-height:var(--screen-available); grid-template-columns:1fr; grid-template-rows:auto auto;
+    gap:36px; padding-block:28px;
+  }
+  .interests-screen #anime,.interests-screen #oc { display:block; }
+  .interests-screen #anime .watch-seasons ul { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  .interests-screen #anime .watch-seasons a { min-height:36px; font-size:12px; }
+  .interests-screen #oc .closet { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:16px; }
+  .interests-screen #oc .closet-stack { height:clamp(240px,calc(var(--screen-available) * .5),380px); margin:10px; }
+  .interests-screen #oc .closet-controls { gap:6px; margin-bottom:8px; }
+  .interests-screen #oc .closet-controls button { width:36px; min-height:36px; }
+  .interests-screen #oc .closet-controls output { min-width:40px; }
+  .closing { height:auto; min-height:var(--screen-available); display:flex; flex-direction:column; padding:28px 20px 0; gap:22px; }
+  .closing #contact { flex:none; min-height:auto; }
+  .closing #contact .contact-grid { flex:none; height:auto; min-height:auto; grid-template-columns:1fr; gap:16px; }
+  .closing #contact .contact-text { width:100%; }
+  .closing #contact .orbit { position:relative; inset:auto; width:min(100%,360px); margin:18px auto; }
+  .closing .end-grid { display:grid; grid-template-columns:1fr; padding-top:20px; gap:24px; }
+  .closing #guestbook { grid-template-columns:minmax(0,1fr) 105px; gap:8px 15px; }
+  .closing #guestbook .guest-globe { width:105px; }
+  .closing .footer { padding-block:12px; }
+}

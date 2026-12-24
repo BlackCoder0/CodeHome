@@ -28,9 +28,10 @@ def data_url(path):
     if path.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp'}:
         from PIL import Image
         image = Image.open(io.BytesIO(payload))
-        image.thumbnail((1280, 960))
+        # Inline review assets stay compact as version history accumulates.
+        image.thumbnail((640, 480))
         buffer = io.BytesIO()
-        image.save(buffer, 'WEBP', quality=78)
+        image.save(buffer, 'WEBP', quality=48)
         payload = buffer.getvalue()
         mime = 'image/webp'
     return 'data:' + mime + ';base64,' + base64.b64encode(payload).decode()
@@ -61,6 +62,7 @@ def main():
     parser.add_argument('--version', required=True, help='New immutable group, e.g. 01-baseline')
     parser.add_argument('--parent', default='', help='Previous group, e.g. 01-baseline')
     parser.add_argument('--desktop-only', action='store_true', help='Review only the computer room')
+    parser.add_argument('--reading-only', action='store_true', help='Review the shelf and reader at desktop and mobile sizes')
     args = parser.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9_-]+', args.version + (args.parent or '')):
         raise ValueError('Group names must contain letters, numbers, - or _')
@@ -113,20 +115,31 @@ def main():
     app = app.replace("image.src = '../../public' + file.image;", "image.src = window.__canvasAssets['https://canvas.invalid/public' + file.image];")
     app = app.replace('element.src = image.href;', 'element.src = window.__canvasAssets[image.href] || image.href;')
     app = app.replace("bookCover.src = new URL(thumbnail, new URL('https://canvas.invalid/public/')).href;", "bookCover.src = window.__canvasAssets[new URL(thumbnail, 'https://canvas.invalid/public/').href];")
+    app = app.replace("new URL(thumbnail, new URL('https://canvas.invalid/public/')).href", "window.__canvasAssets[new URL(thumbnail, 'https://canvas.invalid/public/').href]")
     app = app.replace("if (location.hash !== routeHash) history.replaceState(null, '', routeHash);", '')
     app = re.sub(r'  if \(window.parent !== window\) \{.*?\n  \}', '', app, count=1, flags=re.S)
+    app = app.replace("  history.replaceState(null, '', '#article-zone');", '')
+    app = re.sub(r"  if \(window.parent !== window\) window.parent.postMessage\(\{ type: 'coderains-reader-close' \}, location.origin\);", '', app)
     app = app.replace('event.origin!==location.origin||', '').replace(',location.origin)', ',"*")')
     cord = read(SOURCE / 'pull-cord.js').replace('event.origin !== location.origin || ', '').replace(', location.origin)', ', "*")')
-    runtime = script(boot) + script(content) + script(read(SOURCE / 'wall-notes.js')) + script(app) + script(cord)
+    runtime = (script(boot) + script(content) + script(read(ROOT / 'design-samples/shared-motion.js'))
+               + script(read(SOURCE / 'scene-layout.js')) + script(read(SOURCE / 'wall-notes.js')) + script(app) + script(cord))
     frames = [('Desktop', 1440, 960, '.article-zone{display:none!important}', ''),
               ('Reading-desktop', 1440, 1000, '.project-zone{display:none!important}', 'GE'),
               ('Reading-mobile', 390, 844, '.project-zone{display:none!important}', 'GE')]
     if args.desktop_only:
         frames = frames[:1]
+    if args.reading_only:
+        frames = [('Library-desktop', 1440, 1000, '.project-zone{display:none!important}', ''),
+                  ('Library-mobile', 390, 844, '.project-zone{display:none!important}', '')] + frames[1:]
     out.mkdir(parents=True, exist_ok=True)
     for name, width, height, rules, selected in frames:
         title = args.version + ' · ' + name
-        parent = f'<meta name="canvas-parent" content="{args.parent}/{name}.html">' if args.parent else ''
+        parent_group = args.parent
+        parent_name = name.replace('Library-', 'Reading-')
+        if parent_group and not (ROOT / 'prototypes' / parent_group / (parent_name + '.html')).is_file():
+            parent_group = '01-baseline'
+        parent = f'<meta name="canvas-parent" content="{parent_group}/{parent_name}.html">' if parent_group else ''
         metadata = f'<meta name="canvas-width" content="{width}"><meta name="canvas-height" content="{height}">{parent}'
         label = '工作副本 · 基于 ' if dirty else '源码基线 '
         metadata += '<meta name="canvas-description" content="' + label + commit[:7] + '；双击进入交互，Esc 返回画布。">'

@@ -27,6 +27,7 @@ $node = if ($nodeDirectory) { Join-Path $nodeDirectory.FullName 'node.exe' } els
 $python = Get-Command python.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1
 if ($python -like '*WindowsApps*') { $python = $null }
 $cli = Join-Path $projectRoot '.local-tools/html-canvas/bin/html-canvas.mjs'
+$canvasBoard = & (Join-Path $projectRoot 'scripts/canvas-board.ps1') -ProjectRoot $projectRoot
 $siteUrl = 'http://127.0.0.1:4412/design-samples/index-extended/index.html?view=continuous#projects'
 $canvasUrl = 'http://127.0.0.1:4312/'
 $services = @(
@@ -76,7 +77,7 @@ function Test-ConnectionService($Service) {
   foreach ($entry in @(Get-ChildItem -LiteralPath $registryDir -Filter '*.json' -ErrorAction SilentlyContinue)) {
     try {
       $registration = [IO.File]::ReadAllText($entry.FullName) | ConvertFrom-Json
-      if ($registration.root.TrimEnd('\','/') -eq (Join-Path $projectRoot 'prototypes').TrimEnd('\','/') -and
+      if ($registration.root.TrimEnd('\','/') -eq $canvasBoard.TrimEnd('\','/') -and
           $registration.url -eq $Service.Base) { $matched = $true; break }
     } catch {}
   }
@@ -108,7 +109,7 @@ function Start-ConnectionService($Service) {
     $Service.Process = Start-Process -FilePath $python -ArgumentList @('-u','-m','http.server','4412','--bind','127.0.0.1') -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $output -RedirectStandardError $errors
   } else {
     if (-not $node -or -not (Test-Path -LiteralPath $cli)) { throw '当前副本缺少本地 HTML Canvas 或 Node，请查看 prototypes/README.md 中的初始化说明。' }
-    $Service.Process = Start-Process -FilePath $node -ArgumentList @(('"' + $cli + '"'), ('"' + (Join-Path $projectRoot 'prototypes') + '"'), '--reuse','--no-open','--port','4312') -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $output -RedirectStandardError $errors
+    $Service.Process = Start-Process -FilePath $node -ArgumentList @(('"' + $cli + '"'), ('"' + $canvasBoard + '"'), '--reuse','--no-open','--port','4312') -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $output -RedirectStandardError $errors
   }
   Write-ConnectionLog ('正在启动 ' + $Service.Name + '，端口 ' + $Service.Port)
 }

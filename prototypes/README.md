@@ -1,5 +1,7 @@
 # HTML Canvas 改版评审
 
+最新修正为 `10-portrait-outfits`：阵雨立绘卡片收窄为竖向、提高人物显示高度，保留追番在上、阵雨在下的桌面一屏分组。默认活动画布已切到第十版，包含四个分组画框和第九版四个原样对照；第九版完整书本与电脑快照继续保留。下文第九版说明记录上一轮布局基线。
+
 从已推送阶段 `f094b36` / 源码提交 `cd07fce` 开始，后续方案在这里评审。
 
 ## 打开与反馈
@@ -13,6 +15,25 @@ powershell -NoProfile -File scripts/html-canvas.ps1 -Action url
 ```
 
 默认画布：http://127.0.0.1:4312 。原站仍在 http://127.0.0.1:4412/design-samples/index-extended/index.html?view=continuous 。
+
+默认只载入 `active-board.txt` 指定的版本目录，目前为 `09-large-book-stacked`。一键连接窗口和 CLI 共用这项配置，避免一次载入全部历史导致超出 64 MiB 或耗尽内存。第九版目录另存第八版七个原样对照文件，共 14 个画框。原始历史目录及各版本的旧批注完整保留；当前评审产生的批注由 CLI 写入当前版本的 `.html-canvas/`。
+
+用 `-Version 05-screen-transitions` 可单独读取或启动指定历史版本；同时开启时请指定其他端口，例如 `-Port 4313`。下一轮生成新版本后，将 `active-board.txt` 改为新目录名，并只复制需要比较的父版本文件到对应相对路径。
+
+最新评审组为 `09-large-book-stacked`，保留原版书脊与实体翻页书本。书本本体固定为浏览器高度的 80%，压紧书架留白；书房以 1.4 个可用屏高为下限，按内容自然展开，避免挤压书本。正文按可用版心分页，翻页不改变高度。
+
+桌面追番在上、阵雨在下，追番列表横向四列；两者合计一屏。联系、友链、留言簿与页脚继续合计一屏，恒星系沿用已部署旧版的右上角大圆裁切构图，约露出三分之一。手机保留分组，追番两列、阵雨下置，恒星系完整居中展示。第九版包含电脑、桌面/手机阅读、桌面/手机追番与阵雨、桌面/手机联系末屏七个自包含交互画框。
+
+生成本轮画框：
+
+```powershell
+python scripts/create-canvas-baseline.py --version 09-large-book-stacked --parent 08-grouped-original
+python scripts/create-grouped-canvas.py --version 09-large-book-stacked --parent 08-grouped-original
+```
+
+生成器不会覆盖已有组合画框，后续评审须使用新的编号。
+
+Canvas 单画布的原型总上限为 64 MiB。第八版内嵌的预览图压缩到最长 640×480、WebP 品质 48，网站原图与旧评审文件不变；后续继续按版本目录独立评审，避免无限堆入同一画布。
 
 双击画框或使用“逐张看”进入交互，按 Esc 返回画布。使用“采纳 / 保留 / 弃用”和“批注”记录反馈。批注坐标对应画框内容；CLI 会生成 `.html-canvas/feedback.md`，后续修改前先读它。状态文件由工具维护，不手动覆盖。
 

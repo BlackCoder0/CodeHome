@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="continuous.css?v=2">
   <link rel="stylesheet" href="stroll.css">
   <link rel="stylesheet" href="redesign-composite.css">
+  <link rel="stylesheet" href="screen-layout.css?v=1">
+  <link rel="stylesheet" href="grouped-layout.css?v=10">
   <script type="importmap">{"imports":{"three":"../pixel-assets/three/three.module.min.js"}}</script>
   <script src="../pixel-assets/content.js" defer></script>
   <script src="data.js" defer></script>
@@ -24,8 +26,10 @@
   <script src="references/wake-geometry.js" defer></script>
   <script src="references/ocean-renderer.js" defer></script>
   <script src="references/gsap.min.js" defer></script>
-  <script src="continuous.js?v=3" defer></script>
-  <script src="stroll.js?v=2" type="module"></script>
+  <script src="../shared-motion.js?v=1" defer></script>
+  <script src="scene-bridge.js?v=group9" defer></script>
+  <script src="continuous.js?v=group9" defer></script>
+  <script src="stroll.js?v=9" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">跳到正文</a>
@@ -76,8 +80,9 @@
     </section>
     <section class="redesign-composite" id="projects" aria-label="电脑桌面和文章书房">
       <span class="redesign-article-anchor" id="articles" aria-hidden="true"></span>
-      <iframe class="redesign-frame" id="redesign-frame" title="改版实验页面的电脑与文章区" src="../decision-sample/index.html?embed=1&amp;v=notes2" loading="eager"></iframe>
+      <iframe class="redesign-frame" id="redesign-frame" title="改版实验页面的电脑与文章区" src="../decision-sample/index.html?embed=1&amp;v=group9" loading="eager"></iframe>
     </section>
+    <div class="interests-screen">
     <div class="notebook">
       <section class="wrap chapter watching" id="anime" aria-labelledby="anime-title">
         <header class="chapter-head"><h2 id="anime-title">追番记录</h2></header>
@@ -89,6 +94,7 @@
       <p class="oc-intro">阵雨是我给自己画在纸上的另一种可能。白发、蓝瞳，名字沿用本名。不同的衣服也记下了她一点点成形的过程。立绘由 <a href="https://space.bilibili.com/24271342">墨间黑沢</a> 绘制。</p>
       <div id="wardrobe-view"></div>
     </section>
+    </div>
     <div class="closing">
       <section class="wrap chapter contact" id="contact" aria-labelledby="contact-title">
         <header class="chapter-head"><h2 id="contact-title">联系我</h2></header>
@@ -112,98 +118,6 @@
     </div>
   </main>
   <noscript><p class="wrap">请启用 JavaScript 查看项目、文章及立绘。<a href="https://www.coderains.cn/">访问现站</a></p></noscript>
-  <script>
-    // One shared scroll area. The original nav uses #articles for both routing and progress.
-    const scene = document.getElementById('redesign-frame');
-    const articleAnchor = document.getElementById('articles');
-    const mast = document.querySelector('.masthead');
-    function syncLayout() {
-      const doc = scene.contentDocument;
-      const main = doc.querySelector('main');
-      if (!main) return;
-      const routeTarget = location.hash === '#articles'
-        ? articleAnchor
-        : location.hash.startsWith('#article-') ? doc.getElementById('article-zone') : null;
-      const routeTargetTop = routeTarget === articleAnchor
-        ? articleAnchor.getBoundingClientRect().top
-        : routeTarget ? scene.getBoundingClientRect().top + routeTarget.getBoundingClientRect().top : null;
-      const nextHeight = Math.ceil(main.getBoundingClientRect().height);
-      const delta = nextHeight - Math.ceil(scene.getBoundingClientRect().height);
-      const frameBottom = scene.getBoundingClientRect().bottom;
-      if (Math.abs(delta) >= 2) {
-        scene.style.height = nextHeight + 'px';
-        if (!routeTarget && frameBottom <= mast.offsetHeight) window.scrollBy({ top: delta, behavior: 'instant' });
-      }
-      articleAnchor.style.top = doc.getElementById('article-zone').offsetTop + 'px';
-      if (routeTarget && routeTargetTop !== null) {
-        const nextTargetTop = routeTarget === articleAnchor
-          ? articleAnchor.getBoundingClientRect().top
-          : scene.getBoundingClientRect().top + routeTarget.getBoundingClientRect().top;
-        const targetShift = nextTargetTop - routeTargetTop;
-        if (Math.abs(targetShift) >= 2) window.scrollBy({ top: targetShift, behavior: 'instant' });
-      }
-    }
-    function scrollSceneTo(target, instant = false) {
-      const top = scrollY + scene.getBoundingClientRect().top + target.getBoundingClientRect().top
-        - mast.offsetHeight - 12;
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top, behavior: instant || reduced ? 'instant' : 'smooth' });
-    }
-    let articleRouteAttempt = 0;
-    function openLinkedArticle(restart = true) {
-      if (!location.hash.startsWith('#article-')) return;
-      if (restart) articleRouteAttempt = 0;
-      const child = scene.contentWindow;
-      if (child.location.hash !== location.hash) child.history.replaceState(null, '', location.hash);
-      const middle = scene.contentDocument;
-      const id = decodeURIComponent(location.hash.slice('#article-'.length));
-      const article = pixelContent.articles.find(item => item.id === id);
-      if (middle?.querySelector('.hybrid-reading-room')) {
-        const directBook = article && [...middle.querySelectorAll('.legacy-reading-room .shelf-book')]
-          .find(item => item.dataset.articleId === article.id);
-        if (!directBook) {
-          if (articleRouteAttempt++ < 100) window.setTimeout(() => openLinkedArticle(false), 100);
-          return;
-        }
-        if (directBook.getAttribute('aria-pressed') !== 'true') directBook.click();
-        return;
-      }
-      const lamp = middle?.getElementById('lamp-study-frame');
-      const inner = lamp?.contentDocument;
-      const surface = inner?.querySelector('.surface');
-      if (!surface) {
-        if (articleRouteAttempt++ < 100) window.setTimeout(() => openLinkedArticle(false), 100);
-        return;
-      }
-      const book = article && [...inner.querySelectorAll('.shelf-book')]
-        .find(item => item.getAttribute('aria-label') === '翻开《' + article.title + '》');
-      if (!book) return;
-      if (book.getAttribute('aria-pressed') !== 'true') book.click();
-    }
-    scene.addEventListener('load', () => {
-      syncLayout();
-      const doc = scene.contentDocument;
-      new ResizeObserver(syncLayout).observe(doc.querySelector('main'));
-      childRouteHash();
-      scene.contentWindow.addEventListener('hashchange', childRouteHash);
-      function childRouteHash() {
-        const hash = scene.contentWindow.location.hash;
-        if (hash.startsWith('#article-') && hash !== location.hash) history.replaceState(null, '', hash);
-      }
-      window.addEventListener('message', event => {
-        if (event.origin === location.origin && event.source === scene.contentWindow &&
-          event.data?.type === 'coderains-article-route' && /^#article-[\w-]+$/.test(event.data.hash)) {
-          history.replaceState(null, '', event.data.hash);
-        }
-      });
-      if (location.hash === '#articles') articleAnchor.scrollIntoView({ behavior: 'instant' });
-      if (location.hash.startsWith('#article-')) {
-        const articleSection = doc.getElementById('article-zone');
-        if (articleSection) scrollSceneTo(articleSection, true);
-      }
-      openLinkedArticle();
-    });
-    window.addEventListener('hashchange', () => openLinkedArticle());
-  </script>
+
 </body>
 </html>

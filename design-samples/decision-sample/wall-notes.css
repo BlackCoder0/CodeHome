@@ -56,7 +56,7 @@
 }
 .posted-note:focus-visible { z-index: 1; }
 .posted-note:is(:hover, :focus-visible)::before { box-shadow: 5px 6px #000; }
-.posted-note.in-flight, .posted-note.lifting { visibility: hidden; }
+.posted-note.in-flight, .posted-note.lifting, .shared-source-hidden { visibility: hidden; }
 .flying-note {
   position: absolute;
   top: 0;
