@@ -44,7 +44,17 @@ function opening() {
 
   function finish() {
     cancelAnimationFrame(animationId);
+    if (img.naturalWidth && canvas.width && canvas.height) {
+      const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+      const iw = img.naturalWidth * scale;
+      const ih = img.naturalHeight * scale;
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, (canvas.width - iw) / 2, (canvas.height - ih) / 2, iw, ih);
+    }
     frame.classList.remove('is-drawing');
+    frame.classList.add('is-finished');
     document.documentElement.classList.remove('opening-pending');
     playing = false;
     button.textContent = '重播线稿';
@@ -77,10 +87,10 @@ function opening() {
       }
     }
     lines.sort(() => Math.random() - 0.5);
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = '#808080';
     ctx.fillRect(0, 0, width, height);
-    ctx.strokeStyle = '#111';
-    ctx.lineWidth = 0.85;
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 0.4;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     frame.classList.add('is-drawing');
@@ -95,15 +105,32 @@ function opening() {
         ctx.moveTo(x, y);
         for (const [px, py] of points) ctx.lineTo(px, py);
         ctx.stroke();
-        ctx.save();
-        ctx.strokeStyle = 'rgba(0, 0, 0, .12)';
-        ctx.lineWidth = 1.35;
-        ctx.setLineDash([0.45, 2.4]);
-        ctx.lineDashOffset = (drawnIndex % 7) * 0.31;
-        ctx.stroke();
-        ctx.restore();
       }
-      if (drawnIndex >= lines.length) finish();
+      if (drawnIndex >= lines.length) {
+        const sketch = document.createElement('canvas');
+        sketch.width = width;
+        sketch.height = height;
+        sketch.getContext('2d').drawImage(canvas, 0, 0);
+        let began;
+        const dissolve = now => {
+          began ??= now;
+          const progress = Math.min(1, Math.max(0, (now - began - 500) / 2200));
+          const eased = progress * progress * (3 - 2 * progress);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#808080';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(sketch, 0, 0);
+          ctx.globalAlpha = eased;
+          const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+          const iw = img.naturalWidth * scale;
+          const ih = img.naturalHeight * scale;
+          ctx.drawImage(img, (width - iw) / 2, (height - ih) / 2, iw, ih);
+          ctx.globalAlpha = 1;
+          if (progress >= 1) finish();
+          else animationId = requestAnimationFrame(dissolve);
+        };
+        animationId = requestAnimationFrame(dissolve);
+      }
       else animationId = requestAnimationFrame(drawNext);
     }
     animationId = requestAnimationFrame(drawNext);
