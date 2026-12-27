@@ -1,0 +1,68 @@
+:root {
+  --bg: #0b0f18;
+  --ink: #f5f1e8;
+  --soft: #a8a293;
+  --line: rgba(255, 255, 255, .16);
+  --gold: #e9c77c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.7 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  background-image:
+    radial-gradient(70% 50% at 15% 0%, rgba(64, 104, 190, .28), transparent 70%),
+    radial-gradient(60% 45% at 90% 10%, rgba(255, 190, 110, .14), transparent 70%),
+    radial-gradient(50% 40% at 50% 100%, rgba(233, 199, 124, .08), transparent 70%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { width: min(1240px, calc(100% - 44px)); margin-inline: auto; }
+header.top { padding: 70px 0 36px; }
+.kicker { font: 11px/1.5 "Courier New", monospace; letter-spacing: .14em; color: var(--gold); margin: 0; }
+h1 { margin: 16px 0 0; font-size: clamp(42px, 7.6vw, 104px); line-height: .98; letter-spacing: -.045em; font-weight: 900; }
+h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .55); }
+.lead { margin: 22px 0 0; max-width: 72ch; color: #d9d3c5; font-size: 16px; }
+.lead b { color: #fff; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.meta span { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; color: #d6d0c2; background: rgba(255, 255, 255, .04); }
+
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; padding: 10px 0 30px; }
+.card {
+  position: relative; display: flex; flex-direction: column; text-decoration: none;
+  border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+  background: rgba(255, 255, 255, .035);
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1), border-color .2s, box-shadow .25s;
+}
+.card:hover { transform: translateY(-6px); border-color: rgba(255, 255, 255, .5); box-shadow: 0 30px 70px rgba(0, 0, 0, .55); }
+.card .art { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0d1422; }
+.card .art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.card:hover .art img { transform: scale(1.035); }
+.card .art .no { position: absolute; left: 18px; top: 16px; font: 12px/1 "Courier New", monospace; background: rgba(8, 12, 20, .72); border: 1px solid rgba(255, 255, 255, .4); padding: 6px 9px; border-radius: 999px; letter-spacing: .08em; }
+.card .art .howto { position: absolute; right: 16px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #10151f; font-weight: 800; font-size: 13px; padding: 9px 16px; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+.card:hover .art .howto, .card:focus-visible .art .howto { opacity: 1; transform: none; }
+.card .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h2 { margin: 0; font-size: clamp(24px, 2.8vw, 36px); letter-spacing: -.02em; line-height: 1.1; }
+.card h2 span { font-size: 13px; font-weight: 600; color: var(--gold); margin-left: 10px; letter-spacing: .02em; }
+.card p { margin: 0; color: #cdc7ba; font-size: 14px; }
+.card ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; color: #b6b0a3; }
+.card ul b { color: #fff; font-weight: 700; margin-right: 6px; }
+.card .go { margin-top: 12px; font-size: 13px; font-weight: 800; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+.card .go::after { content: '→'; transition: transform .2s; }
+.card:hover .go::after { transform: translateX(4px); }
+
+.notes { margin: 20px 0 40px; padding: 26px 28px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 255, 255, .035); display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+.notes h3 { margin: 0 0 10px; font-size: 20px; }
+.notes p, .notes li { color: #c9c3b6; font-size: 14px; }
+.notes ul { margin: 0; padding-left: 1.1em; }
+.notes li + li { margin-top: 6px; }
+.notes b { color: #fff; }
+footer { padding: 26px 0 50px; color: #8d8779; font-size: 12.5px; border-top: 1px solid var(--line); margin-top: 30px; }
+
+@media (max-width: 860px) {
+  .cards { grid-template-columns: 1fr; gap: 18px; }
+  .notes { grid-template-columns: 1fr; padding: 20px; }
+  header.top { padding-top: 44px; }
+  .card .art .howto { opacity: 1; transform: none; }
+}

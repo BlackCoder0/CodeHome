@@ -1,0 +1,18 @@
+html.in-intro {overflow:hidden;overscroll-behavior:none}
+#top {display:none;position:fixed;inset:0;z-index:99999;overflow:hidden;touch-action:none;user-select:none;perspective:230vw;perspective-origin:0 50%;background:white;color:black}
+.in-intro #top{display:block}
+#top.loaded{background:transparent}
+.paper,#page,.deck,.leaf{position:absolute;inset:0;width:100%;height:100%}
+.paper{background:white;transform-style:preserve-3d;transform-origin:left;will-change:transform}
+#page {cursor:grab}
+#page:active{cursor:grabbing}
+.deck{display:flex;justify-content:space-between;align-items:flex-end;padding:0 2vw max(1.3vh,env(safe-area-inset-bottom));pointer-events:none;opacity:0;visibility:hidden;transition:opacity .32s}
+#top.ready:not(.flipping) .deck{visibility:visible;opacity:1}
+.keys{display:flex;gap:3px}
+#top button{pointer-events:auto;color:black;background:white;border:1.7px solid black;border-radius:0;min-width:clamp(30px,4vh,44px);height:clamp(30px,4.25vh,44px);padding:0 7px;cursor:pointer;font:900 italic clamp(13px,1.95vh,20px)/1 Arial,sans-serif}
+#top button:hover,#top button[aria-pressed="true"],#top #read{background:black;color:white}
+#top button:hover{box-shadow:2px 2px white,3px 3px black;transform:translate(-1px,-1px)}
+#top #read{padding:0 15px;font-style:normal}
+.leaf{pointer-events:none;transform-origin:left center;background:white;backface-visibility:hidden}
+#top.flipping .paper{opacity:0}
+@media(max-width:430px){#top #read{padding:0 8px}.keys{gap:2px}}

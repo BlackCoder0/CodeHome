@@ -57,4 +57,12 @@ next-env.d.ts
 # Local prototype review tools and transient server files
 /.local-tools/
 /prototypes/.html-canvas/*.tmp
+
+# Local Python bytecode
+__pycache__/
+*.py[cod]
+
+# Opening review capture intermediates stay in the local experiment copies
+/design-samples/opening-research/experiments/opening-four-review/video/raw/
+/design-samples/opening-research/experiments/opening-four-review/video/part*.mp4
 *.dae

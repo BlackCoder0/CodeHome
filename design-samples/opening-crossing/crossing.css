@@ -1,0 +1,55 @@
+html.in-intro {overflow:hidden;overscroll-behavior:none}
+#top {display:none;position:fixed;inset:0;z-index:99999;touch-action:none;color:white;font:600 15px/1.4 "Microsoft YaHei",sans-serif;isolation:isolate}
+.in-intro #top {display:block}
+#race-art,.race-ui {position:absolute;inset:0;width:100%;height:100%}
+#race-art {cursor:crosshair;background:transparent}
+.race-ui {pointer-events:none;opacity:0;visibility:hidden;background:linear-gradient(180deg,#04173585,transparent 18%),radial-gradient(ellipse 60% 68% at 0 105%,#041329fa 5%,#061b3bc7 47%,transparent 83%),linear-gradient(0deg,#0816319e,transparent 15%);transition:opacity .45s}
+.ready .race-ui {opacity:1;visibility:visible}
+#top button {pointer-events:auto;background:none;border:0;color:inherit;padding:9px 12px;line-height:1.4;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+#top button:focus-visible {outline:2px solid #7fffff}
+#top button:hover {background:#ffffff24}
+.race-bar,.race-tools,.race-choice,.race-bar strong,.race-bar nav {display:flex;align-items:center}
+.race-bar {position:absolute;top:calc(3.6vh + env(safe-area-inset-top));left:4vw;right:4vw;gap:3vw;text-shadow:0 1px 5px #07193880}
+.race-bar strong {font:italic 1000 clamp(15px,1.75vw,30px)/1 Arial,sans-serif;letter-spacing:-.055em;gap:.52em}
+.race-bar i {width:1.25em;height:.84em;background:repeating-conic-gradient(white 0 25%,transparent 0 50%) 0 0/.84em .84em;transform:skew(-15deg)}
+.race-tools {margin-left:auto;gap:6px}
+#top .race-tools button {padding:0;width:38px;height:38px;background:#081d4270;border:1px solid #d5f4ff70;font:700 19px Arial;border-radius:50%}
+#top .race-tools button:hover {background:white;color:#102e56}
+.race-copy {position:absolute;bottom:9%;left:5%}
+.race-copy h1 {font:1000 clamp(56px,min(8vw,13vh),160px)/1.12 "Microsoft YaHei",sans-serif;transform:skewX(-10deg);letter-spacing:-.08em;text-shadow:0 4px 0 #0e3870}
+.race-copy h1 span {color:#73f3ff;font-family:Arial;margin-left:.05em}
+.race-copy p {margin:1em 0 1.5em;font-size:clamp(14px,1.3vw,21px);line-height:1.65;letter-spacing:.07em;text-shadow:0 1px 8px #001431}
+#top .race-enter {display:flex;align-items:center;gap:2.4em;background:white;color:#0b284e;padding:12px 23px;font-size:16px;font-weight:800;clip-path:polygon(0 0,100% 0,100% 70%,calc(100% - 16px) 100%,0 100%)}
+#top .race-enter span {font:700 24px Arial}
+#top .race-enter:hover {background:#78f1ff;transform:translateX(5px)}
+.race-choice {position:absolute;right:4%;bottom:4.5%;padding:4px;background:#071930de;border:1px solid #d3efff55;border-radius:6px;font-size:13px}
+.race-choice>span {color:#a4c8eb;font-size:11px;margin:0 12px;letter-spacing:.08em}
+#top [aria-pressed=true],#top [aria-pressed=true]:hover {background:#e4faff;color:#0a2140;border-radius:3px}
+.race-hint {position:absolute;left:50%;bottom:5.6%;transform:translateX(-50%);letter-spacing:.08em;text-shadow:0 1px 5px #041129}
+#top.busy .race-ui {pointer-events:none;transition:none}
+#top.busy button {pointer-events:none}
+@media(max-aspect-ratio:6/5),(max-width:950px){
+ .race-ui {background:linear-gradient(#0d285599,transparent 20%,transparent 48%,#071933ba 90%)}
+ .race-choice>span,.race-hint {display:none}
+ .race-copy {bottom:10%}
+}
+@media(max-width:640px){
+ .race-bar {gap:2vw;top:calc(16px + env(safe-area-inset-top))}
+ .race-bar strong {font-size:14px}
+ #top .race-tools button {width:30px;height:30px;font-size:15px}
+ #top nav button {font-size:12px;padding:8px 5px}
+ .race-choice {bottom:calc(18px + env(safe-area-inset-bottom));right:5%;font-size:12px}
+ #top .race-choice button {padding:7px 10px}
+ .race-copy {bottom:calc(80px + env(safe-area-inset-bottom))}
+ .race-copy p {margin:8px 0 16px}
+ #top .race-enter {padding:7px 17px;gap:1.8em;font-size:14px}
+}
+@media(max-width:360px){.race-bar i{display:none}.race-bar strong{font-size:12px}}
+@media(max-height:520px){.race-copy h1{font-size:38px}.race-copy p{font-size:12px;margin:.5em 0}.race-copy{bottom:5%}.race-hint{display:none}#top .race-enter{padding:5px 15px}.race-choice>span{display:none}}
+@media(prefers-reduced-motion:reduce){#top *{transition:none}}
+
+#top:not(.loaded) {background:#f5f9ff}
+#top:not(.loaded) .race-ui {display:none}
+#top.busy .race-ui {visibility:visible}
+.race-bar nav {text-shadow:0 1px 5px #082449}
+.race-bar nav button {text-shadow:inherit}

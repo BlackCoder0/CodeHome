@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeRains 四版评审</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8e7e2;color:#292d35;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}header{padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #c9c9c2}h1{font-size:21px;font-weight:600;letter-spacing:-.7px;margin:0}header p{font-size:12px;color:#686d75;margin:4px 0 0}.actions{display:flex;gap:7px;flex-wrap:wrap}button,a{color:inherit;font:inherit;cursor:pointer;background:transparent;border:1px solid #b5b7b7;border-radius:4px;padding:7px 12px;text-decoration:none}button:hover,a:hover{background:#fff8}button[aria-pressed=true]{background:#293849;color:white;border-color:#293849}button:focus-visible,a:focus-visible{outline:2px solid #427bb2;outline-offset:3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #ccc}
+main{padding:14px 24px 24px}.panel{display:none;background:#d3d5d7;border:1px solid #bcbfbf}.panel.active{display:block}.panelbar{padding:9px 13px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f8f8f4;font-size:13px}.panelbar strong{font-weight:600}.panelbar a{font-size:11px;padding:3px 8px}iframe{display:block;width:100%;height:calc(100svh - 246px);min-height:440px;border:0;background:#e6e5e0}.note{font-size:12px;padding:8px 13px;background:#f5f4ef;color:#616772;margin:0}
+body.grid main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}body.grid .panel{display:block}body.grid iframe{height:calc((100svh - 280px)/2);min-height:310px}
+body.grid .tabs{display:none}.footer{padding:0 24px 20px;font-size:12px;color:#6b7074}
+@media(max-width:700px){header{display:block;padding:14px}.actions{margin-top:12px}.tabs{padding:10px 14px}.tabs button{font-size:12px;padding:7px 9px}main{padding:10px 10px 18px}iframe{min-height:500px;height:calc(100svh - 300px)}body.grid main{grid-template-columns:1fr}body.grid iframe{height:440px}.panelbar{font-size:12px}.footer{padding:0 14px 16px}}
+</style>
+<body><header><div><h1>CodeRains 四版对照</h1><p>单版看完整构图，并排比较材质、描线节奏和成图后的交互。</p></div><div class="actions"><button id="solo" aria-pressed="true">单版放大</button><button id="grid" aria-pressed="false">四版并排</button><button id="replay">重播当前</button><button id="all">四版同时重播</button></div></header>
+<div class="tabs"></div><main></main><p class="footer">第四版是新增的悬空长幅提案。第三版中的正文沿用穿镜实验的预览内容。此页与各演示均为独立副本。</p>
+<script>
+const versions=[
+['金线显影','原有版本，保留金色描线、自动翻面与全息色纸交互。'],
+['厚纸装裱 / 白底黑线','沿用第一版节奏和交互，改成哑光白纸、黑色线稿、宽纸边与厚纸侧边。'],
+['破风 + 穿镜','破风版描线和彩稿演出，接穿镜的上拖预览、点击进入正文与返回首屏。'],
+['悬空长幅','新方向，将线稿和全息彩面放大为横向长幅，在空间中整体旋转、悬浮和翻面。']
+]
+let current=0
+const tabs=document.querySelector('.tabs'),main=document.querySelector('main')
+versions.forEach(([name,note],i)=>{
+const button=document.createElement('button');button.textContent=(i+1)+'　'+name;button.onclick=()=>choose(i);tabs.append(button)
+const p=document.createElement('section');p.className='panel';p.innerHTML='<div class="panelbar"><strong>'+(i+1)+'　'+name+'</strong><a href="v'+(i+1)+'/index.html" target="_blank" rel="noopener">单独打开 ↗</a></div><iframe title="'+name+'" src="about:blank" allow="fullscreen"></iframe><p class="note">'+note+'</p>';main.append(p)
+})
+const panels=[...document.querySelectorAll('.panel')],frames=panels.map(p=>p.querySelector('iframe'))
+function load(i,force=false){if(force||frames[i].getAttribute('src')==='about:blank')frames[i].src='v'+(i+1)+'/index.html'}
+function choose(i){current=i;panels.forEach((p,j)=>p.classList.toggle('active',i===j));[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));load(i);history.replaceState(null,'','#'+(i+1))}
+function layout(grid){document.body.classList.toggle('grid',grid);document.querySelector('#grid').setAttribute('aria-pressed',grid);document.querySelector('#solo').setAttribute('aria-pressed',!grid);if(grid)frames.forEach((_,i)=>load(i))}
+document.querySelector('#grid').onclick=()=>layout(true)
+document.querySelector('#solo').onclick=()=>layout(false)
+document.querySelector('#replay').onclick=()=>load(current,true)
+document.querySelector('#all').onclick=()=>{layout(true);frames.forEach((_,i)=>load(i,true))}
+choose(Math.max(0,Math.min(3,(Number(location.hash.slice(1))||1)-1)))
+</script></body></html>

@@ -30,10 +30,19 @@ $cli = Join-Path $projectRoot '.local-tools/html-canvas/bin/html-canvas.mjs'
 $canvasBoard = & (Join-Path $projectRoot 'scripts/canvas-board.ps1') -ProjectRoot $projectRoot
 $siteUrl = 'http://127.0.0.1:4412/design-samples/index-extended/index.html?view=continuous#projects'
 $canvasUrl = 'http://127.0.0.1:4312/'
+$extraBoards = @(
+  @{ Name = '开屏原版画板'; Port = 4313; Version = '11-opening-crossing' },
+  @{ Name = '黑白漫画画板'; Port = 4314; Version = '16-ink-run' }
+)
 $services = @(
   @{ Name = '网站预览'; Port = 4412; Base = 'http://127.0.0.1:4412'; Ready = $false; RetryAt = [datetime]::MinValue; Process = $null; Detail = '' },
   @{ Name = 'HTML Canvas'; Port = 4312; Base = 'http://127.0.0.1:4312'; Ready = $false; RetryAt = [datetime]::MinValue; Process = $null; Detail = '' }
-)
+ )
+$services[1].Board = $canvasBoard
+foreach ($boardSetting in $extraBoards) {
+  $boardPath = & (Join-Path $projectRoot 'scripts/canvas-board.ps1') -ProjectRoot $projectRoot -Version $boardSetting.Version
+  $services += @{ Name = $boardSetting.Name; Port = $boardSetting.Port; Base = ('http://127.0.0.1:' + $boardSetting.Port); Board = $boardPath; Ready = $false; RetryAt = [datetime]::MinValue; Process = $null; Detail = '' }
+}
 $script:autoOpen = $true
 $script:checking = $false
 
@@ -77,13 +86,14 @@ function Test-ConnectionService($Service) {
   foreach ($entry in @(Get-ChildItem -LiteralPath $registryDir -Filter '*.json' -ErrorAction SilentlyContinue)) {
     try {
       $registration = [IO.File]::ReadAllText($entry.FullName) | ConvertFrom-Json
-      if ($registration.root.TrimEnd('\','/') -eq $canvasBoard.TrimEnd('\','/') -and
+      if ($registration.root.TrimEnd('\','/') -eq $Service.Board.TrimEnd('\','/') -and
           $registration.url -eq $Service.Base) { $matched = $true; break }
     } catch {}
   }
   if (-not $matched) { return $false }
-  $html = Read-LocalResponse ($Service.Base + '/')
-  return ($null -ne $html -and $html.Contains('<title>HTML 画布</title>'))
+  $boardReply = Read-LocalResponse ($Service.Base + '/api/board')
+  if (-not $boardReply) { return $false }
+  try { return (($boardReply | ConvertFrom-Json).name -eq (Split-Path -Leaf $Service.Board)) } catch { return $false }
 }
 
 function Test-LocalPort([int]$Port) {
@@ -109,7 +119,7 @@ function Start-ConnectionService($Service) {
     $Service.Process = Start-Process -FilePath $python -ArgumentList @('-u','-m','http.server','4412','--bind','127.0.0.1') -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $output -RedirectStandardError $errors
   } else {
     if (-not $node -or -not (Test-Path -LiteralPath $cli)) { throw '当前副本缺少本地 HTML Canvas 或 Node，请查看 prototypes/README.md 中的初始化说明。' }
-    $Service.Process = Start-Process -FilePath $node -ArgumentList @(('"' + $cli + '"'), ('"' + $canvasBoard + '"'), '--reuse','--no-open','--port','4312') -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $output -RedirectStandardError $errors
+    $Service.Process = Start-Process -FilePath $node -ArgumentList @(('"' + $cli + '"'), ('"' + $Service.Board + '"'), '--reuse','--no-open','--port',$Service.Port.ToString()) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $output -RedirectStandardError $errors
   }
   Write-ConnectionLog ('正在启动 ' + $Service.Name + '，端口 ' + $Service.Port)
 }
@@ -141,12 +151,16 @@ function Update-Connections {
     $allReady = @($services | Where-Object { -not $_.Ready }).Count -eq 0
     $openSite.Enabled = $services[0].Ready
     $openCanvas.Enabled = $services[1].Ready
+    $openOriginal.Enabled = $services[2].Ready
+    $openManga.Enabled = $services[3].Ready
     if ($allReady) {
       $headline.Text = '连接就绪，可以开始了'
       if ($script:autoOpen -and -not $SelfTest) {
         $script:autoOpen = $false
         Start-Process $siteUrl
         Start-Process $canvasUrl
+        Start-Process $services[2].Base
+        Start-Process $services[3].Base
       }
     } else { $headline.Text = '正在为你建立本地连接' }
   } finally { $script:checking = $false }
@@ -154,8 +168,8 @@ function Update-Connections {
 
 $form = New-Object Windows.Forms.Form
 $form.Text = 'CodeHome · 一键连接'
-$form.ClientSize = New-Object Drawing.Size(670, 470)
-$form.MinimumSize = New-Object Drawing.Size(610, 480)
+$form.ClientSize = New-Object Drawing.Size(670, 590)
+$form.MinimumSize = New-Object Drawing.Size(610, 620)
 $form.StartPosition = 'CenterScreen'
 $form.Font = New-Object Drawing.Font('Microsoft YaHei UI', 10)
 $form.BackColor = [Drawing.Color]::FromArgb(245,247,250)
@@ -169,7 +183,7 @@ $hint = New-Object Windows.Forms.Label
 $hint.SetBounds(28,65,610,42)
 $hint.Text = "保持此窗口打开，服务退出后会自动补启动。" + [Environment]::NewLine + "关闭窗口后，已启动的服务仍可使用。重启电脑后再次双击即可。"
 $form.Controls.Add($hint)
-for ($index = 0; $index -lt 2; $index++) {
+for ($index = 0; $index -lt $services.Count; $index++) {
   $label = New-Object Windows.Forms.Label
   $label.SetBounds(28,120 + 38*$index,610,34)
   $label.AutoEllipsis = $true
@@ -179,7 +193,7 @@ for ($index = 0; $index -lt 2; $index++) {
 }
 function New-ConnectionButton([string]$Text, [int]$Left, [int]$Width) {
   $button = New-Object Windows.Forms.Button
-  $button.SetBounds($Left,205,$Width,40)
+  $button.SetBounds($Left,285,$Width,40)
   $button.Text = $Text
   $button.FlatStyle = 'Flat'
   $button.BackColor = [Drawing.Color]::White
@@ -191,6 +205,14 @@ $connect.BackColor = [Drawing.Color]::FromArgb(30,65,100)
 $connect.ForeColor = [Drawing.Color]::White
 $openSite = New-ConnectionButton '打开网站' 220 125
 $openCanvas = New-ConnectionButton '打开画布' 357 125
+$openOriginal = New-ConnectionButton '打开 4313 画板' 28 180
+$openOriginal.Top = 335
+$openManga = New-ConnectionButton '打开 4314 画板' 220 180
+$openManga.Top = 335
+$openOriginal.Enabled = $false
+$openManga.Enabled = $false
+$openOriginal.Add_Click({ Start-Process $services[2].Base })
+$openManga.Add_Click({ Start-Process $services[3].Base })
 $logs = New-ConnectionButton '查看日志' 494 135
 $openSite.Enabled = $false
 $openCanvas.Enabled = $false
@@ -203,7 +225,7 @@ $openSite.Add_Click({ Start-Process $siteUrl })
 $openCanvas.Add_Click({ Start-Process $canvasUrl })
 $logs.Add_Click({ Start-Process explorer.exe -ArgumentList ('"' + $runtimeDir + '"') })
 $script:history = New-Object Windows.Forms.TextBox
-$script:history.SetBounds(28,262,601,142)
+$script:history.SetBounds(28,389,601,135)
 $script:history.Multiline = $true
 $script:history.ReadOnly = $true
 $script:history.ScrollBars = 'Vertical'
@@ -211,7 +233,7 @@ $script:history.BackColor = [Drawing.Color]::White
 $script:history.Anchor = 'Top, Bottom, Left, Right'
 $form.Controls.Add($script:history)
 $locationLabel = New-Object Windows.Forms.Label
-$locationLabel.SetBounds(28,421,605,25)
+$locationLabel.SetBounds(28,547,605,25)
 $locationLabel.Text = '当前独立副本  ' + (Split-Path -Leaf $projectRoot)
 $locationLabel.AutoEllipsis = $true
 $locationLabel.Anchor = 'Bottom, Left, Right'
@@ -221,7 +243,7 @@ $timer.Interval = 3000
 $timer.Add_Tick({ Update-Connections })
 $form.Add_Shown({ Update-Connections; $timer.Start() })
 $form.Add_FormClosed({ $timer.Stop(); $timer.Dispose() })
-Write-ConnectionLog '连接窗口已打开。网站 4412 / 画布 4312'
+Write-ConnectionLog '连接窗口已打开。网站 4412 / 画布 4312、4313、4314'
 if ($SelfTest) {
   try {
     for ($attempt = 0; $attempt -lt 20; $attempt++) {

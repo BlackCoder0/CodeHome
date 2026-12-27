@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeRains 纸面静态研究</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6e5e2;color:#292b2e;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}button{font:inherit;cursor:pointer}header{padding:50px 5vw 25px;max-width:1600px;margin:auto}h1{font-size:clamp(28px,4vw,48px);font-weight:550;letter-spacing:-.05em;margin:0 0 12px}header p{max-width:680px;color:#62646a;margin:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}button{border:1px solid #b5b5b2;background:transparent;color:inherit;padding:8px 17px;border-radius:4px}button[aria-pressed=true]{background:#292b2e;color:white;border-color:#292b2e}button:focus-visible{outline:3px solid #3475ce;outline-offset:3px}
+.gallery{max-width:1600px;padding:0 5vw 60px;margin:auto}.study{margin:20px 0 38px}.study header{padding:22px 0 16px;display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid #bfc0bd}h2{font-size:21px;font-weight:600;letter-spacing:-.03em;margin:0}.study header p{font-size:12px;max-width:480px}.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.view{margin:0;min-width:0}.stage{height:clamp(270px,34vw,470px);position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#f3f2ef,#d4d5d4);perspective:1400px;isolation:isolate}
+.grey .stage{background:radial-gradient(ellipse at 50% 23%,#d1d2d3,#b7b9bb)}.paper{position:relative;width:59%;aspect-ratio:4/5;background:var(--paper);color:var(--ink);box-shadow:0 1px 1px #0004,0 12px 26px #30333b29;transform-style:preserve-3d}
+.white{--paper:#f8f7f2;--ink:#272a2e;--edge:#dad8ce}.grey{--paper:#7d8187;--ink:#fcfcf7;--edge:#c4c6c8}
+.paper:before{content:"";position:absolute;inset:0;background:url(assets/grain.png);background-size:190px;mix-blend-mode:multiply;opacity:.5;pointer-events:none;z-index:3}
+.paper:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff42;pointer-events:none;z-index:5}
+.drawing{position:absolute;inset:0;width:100%;height:100%;padding:5%;z-index:2;filter:url(#pencil)}
+.turned{transform:rotateX(8deg) rotateY(-36deg) rotateZ(-9deg);box-shadow:3px 1px var(--edge),5px 2px var(--edge),20px 30px 28px #24272b38}
+.portrait{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;filter:saturate(.87);z-index:1}
+.micro{position:absolute;bottom:1.6%;left:5%;right:5%;display:flex;justify-content:space-between;font:7px/1.2 Arial;letter-spacing:.08em;opacity:.75;z-index:4}
+.museum .paper{padding:9%;box-shadow:0 1px 0 #fff8,0 3px 2px #0003,0 15px 26px #252a3030}
+.museum .drawing{inset:9%;width:82%;height:82%;padding:0;background:var(--paper);box-shadow:inset 0 0 0 1px #8883}
+.museum .portrait{inset:9%;width:82%;height:82%}
+.museum .paper:after{inset:8.5%;box-shadow:0 -1px 1px #0003,inset 0 1px 2px #0002}
+.museum .turned{box-shadow:4px 2px var(--edge),7px 4px var(--edge),21px 30px 25px #24272b38}
+.selective .paper{border-radius:8px}
+.selective .paper:after{inset:2.5%;border:1px solid #ffffff99;border-radius:5px;box-shadow:0 0 0 1px #5552}
+.selective .reflection{position:absolute;inset:0;border-radius:8px;background:linear-gradient(116deg,transparent 32%,#fff0 38%,#fff8 40%,#fff2 41%,transparent 46%);opacity:.28;pointer-events:none;z-index:4}
+.selective .turned .reflection{opacity:.7}
+.selective .color .reflection{background:linear-gradient(116deg,transparent 22%,#8fe3ff55 31%,#f0abff44 36%,#fff5b866 41%,transparent 49%);opacity:.6;mix-blend-mode:screen}
+figcaption{padding:12px 12px 5px;color:#575c60;font-size:12px;display:flex;justify-content:space-between;gap:8px}
+.note{margin-top:12px;font-size:13px;color:#5d6266;max-width:850px}.bottom{padding:20px 0;border-top:1px solid #bfc0bd;color:#5d6266;font-size:12px}
+dialog{border:0;padding:0;background:#ddd;max-width:96vw;max-height:96vh;box-shadow:0 15px 80px #0006}dialog::backdrop{background:#24272bd9}dialog .stage{width:min(80vw,780px);height:min(84vh,900px)}dialog .close{position:absolute;top:10px;right:10px;z-index:8;background:#fffd;border:0;border-radius:30px;font-size:18px}dialog .paper{width:min(61%,52vh)}.stage[tabindex]{cursor:zoom-in}.stage:focus-visible{outline:3px solid #3475ce;outline-offset:-3px}
+@media(max-width:700px){header{padding:30px 5vw 18px}.study header{display:block}.study header p{margin-top:8px}.stage{height:40vw;min-height:180px}.paper{width:72%}.views{gap:1px}figcaption{display:block;padding:9px 3px;font-size:10px}figcaption span{display:block}.micro{font-size:4px}.study{margin-bottom:28px}.note{font-size:12px}}
+</style>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="12" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<header><h1>让线稿留在纸上。</h1><p>灰底白线和白底黑线，各自比较三种材质。每组展示正视纸面、斜视厚度，以及同一物件完成彩色显影后的样子。点击任意画面放大查看。</p><nav aria-label="纸面筛选"><button aria-pressed="true" data-filter="all">全部对照</button><button aria-pressed="false" data-filter="grey">灰底白线</button><button aria-pressed="false" data-filter="white">白底黑线</button></nav></header>
+<main class="gallery"></main>
+<dialog><button class="close" aria-label="关闭放大">×</button><div class="detail"></div></dialog>
+<script src="strokes.js"></script><script>
+const plans=[
+{id:'raw',name:'原纸',description:'保留纤维、薄纸边缘和完整留白，彩稿像印在同一张纸上。',note:'适合让线稿原位显影成彩稿，再加入轻微漂浮。这里的彩面保持哑光，纸张本身承担全部存在感。'},
+{id:'museum',name:'厚纸装裱',description:'用宽纸边与浅压痕托住画面，斜看时能感到厚度。',note:'适合接近硬纸的立体翻面。白线与黑线都先被安放在同一块纸板上，翻到彩面时依然保留纸边。'},
+{id:'selective',name:'局部覆膜',description:'纸面保持哑光，只在斜视或彩面出现一条克制的反射。',note:'最接近 foil.html 的结合方向。线稿阶段保留纸感，成图后再让局部覆膜接住随倾角变化的光。'}
+]
+const svg=()=>'<svg class="drawing" viewBox="0 0 1200 1500" aria-label="阵雨纸上轮廓线稿"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" opacity=".91">'+strokes.map(p=>'<path d="M'+p.slice(0,2).join(' ')+p.slice(2).reduce((s,n,i)=>s+(i%2?' ': ' L')+n,'')+'"/>').join('')+'</g></svg>'
+const line=svg()
+for(const plan of plans)for(const tone of ['grey','white']){
+const article=document.createElement('article');article.className='study '+tone+' '+plan.id;article.dataset.tone=tone
+article.innerHTML='<header><h2>'+plan.name+' / '+(tone==='grey'?'灰底白线':'白底黑线')+'</h2><p>'+plan.description+'</p></header><div class="views">'+['正视纸面','斜视纸面','彩面参照'].map((label,i)=>'<figure class="view"><div class="stage" tabindex="0" role="button" aria-label="放大'+label+'"><div class="paper '+(i===1?'turned ':'')+(i===2?'color':'')+'">'+(i===2?'<img class="portrait" src="assets/portrait.jpg" alt="阵雨赛车服彩稿">':line)+'<div class="reflection"></div><div class="micro"><span>CodeRains</span><span>阵雨</span></div></div></div><figcaption>'+label+'<span>'+(i===0?'无镜面反光':i===1?'观察边缘与投影':'观察显影前后的一致性')+'</span></figcaption></figure>').join('')+'</div><p class="note">'+plan.note+'</p>'
+document.querySelector('.gallery').append(article)
+}
+document.querySelector('.gallery').insertAdjacentHTML('beforeend','<p class="bottom">静态材质研究，页面内没有自动动画。轮廓线由现有约稿提取，用于判断配色与材质，最终描线顺序和手绘笔触仍需单独打磨。</p>')
+document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+document.querySelectorAll('.study').forEach(s=>s.hidden=button.dataset.filter!=='all'&&s.dataset.tone!==button.dataset.filter)
+})
+const modal=document.querySelector('dialog'),detail=document.querySelector('.detail')
+document.querySelectorAll('.view .stage').forEach(stage=>{
+const open=()=>{detail.className='detail '+stage.closest('article').className;detail.innerHTML=stage.outerHTML;detail.firstChild.removeAttribute('tabindex');detail.firstChild.removeAttribute('role');modal.showModal()}
+stage.onclick=open;stage.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+})
+document.querySelector('.close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+</script>
+</body></html>

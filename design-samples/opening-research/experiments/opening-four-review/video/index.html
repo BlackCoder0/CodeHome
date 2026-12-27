@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeRains 三版交互视频</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#111b2b;color:#f1f3f5;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1600px;margin:auto;padding:25px}h1{font-size:23px;margin:0 0 7px;font-weight:600}p{color:#bac5d2;font-size:13px;margin:0 0 20px}video{display:block;width:100%;max-height:77vh;background:#050a12;border-radius:4px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}button,a{font:inherit;color:#f1f3f5;border:1px solid #6c7f95;padding:7px 14px;background:none;border-radius:4px;cursor:pointer;text-decoration:none}button:hover,a:hover{background:#ffffff17}</style>
+<main><h1>CodeRains 三版交互对比</h1><p>完整开场、快速拖动与翻面、穿镜进入正文。1920 × 1080，无声。前两版的操作片段已加速。</p>
+<video controls playsinline preload="metadata" poster="预览.jpg" src="CodeRains-三版交互对比.mp4"></video>
+<nav><button data-time="0">金线显影</button><button data-time="18.82">厚纸装裱 / 白底黑线</button><button data-time="37.5">破风 + 穿镜</button><a href="CodeRains-三版交互对比.mp4" download>保存 MP4</a></nav></main>
+<script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=document.querySelector('video');v.currentTime=+b.dataset.time;v.play()})</script></html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>墨水扩散开屏 - CodeRains</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+      background: #f5f5f0;
+      cursor: none;
+    }
+
+    #custom-cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+
+    #opening-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      background: #f5f5f0;
+      transition: opacity 0.8s ease;
+    }
+
+    #opening-container.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #ink-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #timeline {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 280px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 10;
+    }
+
+    #timeline.show {
+      opacity: 1;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .timeline-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      background: #2563eb;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 5.5px;
+      top: 18px;
+      width: 1px;
+      height: calc(100% + 20px);
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .timeline-item:last-child::after {
+      display: none;
+    }
+
+    .timeline-year {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0a0a0a;
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.1);
+      }
+    }
+
+    #enter-button {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 16px 48px;
+      background: rgba(10, 10, 10, 0.95);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 100;
+      letter-spacing: 0.5px;
+    }
+
+    #enter-button.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #enter-button:hover {
+      background: #0a0a0a;
+      transform: translateX(-50%) translateY(-4px);
+      box-shadow: 0 10px 30px rgba(10, 10, 10, 0.3);
+    }
+
+    #website-content {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fafafa;
+      color: #0a0a0a;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      z-index: 50;
+    }
+
+    #website-content.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .content-wrapper {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .content-wrapper h1 {
+      font-size: clamp(32px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .content-wrapper p {
+      font-size: clamp(16px, 2.5vw, 24px);
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .replay-btn {
+      padding: 12px 32px;
+      background: #0a0a0a;
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .replay-btn:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      #timeline {
+        right: 5%;
+        width: 200px;
+      }
+
+      .timeline-title {
+        font-size: 13px;
+      }
+
+      .timeline-desc {
+        font-size: 11px;
+      }
+
+      #enter-button {
+        bottom: 40px;
+        padding: 14px 40px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 自定义光标 -->
+  <div id="custom-cursor"></div>
+
+  <!-- 开屏容器 -->
+  <div id="opening-container">
+    <canvas id="ink-canvas"></canvas>
+
+    <!-- 时间轴 -->
+    <div id="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">个人网站改版</div>
+        <div class="timeline-desc">全新设计，Canvas 交互</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-title">魔法少女小圆工具站</div>
+        <div class="timeline-desc">Vue 3 + 符文生成器</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-title">明日方舟粒子特效</div>
+        <div class="timeline-desc">10w+ 浏览量</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-title">你的名字日记 App</div>
+        <div class="timeline-desc">Android 原生开发</div>
+      </div>
+    </div>
+
+    <button id="enter-button">进入网站</button>
+  </div>
+
+  <!-- 网站内容（模拟） -->
+  <div id="website-content">
+    <div class="content-wrapper">
+      <h1>CodeRains · 晓雨</h1>
+      <p>写代码，做网页，也记下一些喜欢的事</p>
+      <button class="replay-btn" onclick="replayOpening()">重播开屏</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== 自定义光标 =====
+    const cursor = document.getElementById('custom-cursor');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let cursorX = mouseX;
+    let cursorY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function updateCursor() {
+      cursorX += (mouseX - cursorX) * 0.2;
+      cursorY += (mouseY - cursorY) * 0.2;
+      cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+      requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+
+    // ===== 墨水扩散开屏 =====
+    const canvas = document.getElementById('ink-canvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('opening-container');
+    const timeline = document.getElementById('timeline');
+    const enterButton = document.getElementById('enter-button');
+    const websiteContent = document.getElementById('website-content');
+
+    let img = null;
+    let canvasWidth, canvasHeight;
+    let inkParticles = [];
+    let edgeLines = [];
+    let animationState = 'loading'; // loading, spreading, coloring, complete
+    let spreadProgress = 0;
+    let colorOpacity = 0;
+    let centerX, centerY;
+
+    // 初始化
+    function init() {
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      img = new Image();
+      img.onload = () => {
+        processImage();
+        startAnimation();
+      };
+      img.src = 'bg_big2.webp';
+
+      canvas.addEventListener('click', handleCanvasClick);
+      enterButton.addEventListener('click', enterWebsite);
+    }
+
+    function resizeCanvas() {
+      canvasWidth = window.innerWidth;
+      canvasHeight = window.innerHeight;
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
+
+      // 角色大致在画面中央偏左
+      centerX = canvasWidth * 0.35;
+      centerY = canvasHeight * 0.5;
+    }
+
+    function processImage() {
+      if (!img) return;
+
+      // 创建临时画布提取边缘
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = canvasWidth;
+      tempCanvas.height = canvasHeight;
+      const tempCtx = tempCanvas.getContext('2d');
+
+      // 以 cover 方式绘制图像
+      const imgAspect = img.width / img.height;
+      const canvasAspect = canvasWidth / canvasHeight;
+      let sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
+
+      if (imgAspect > canvasAspect) {
+        sWidth = img.height * canvasAspect;
+        sx = (img.width - sWidth) / 2;
+      } else {
+        sHeight = img.width / canvasAspect;
+        sy = (img.height - sHeight) / 2;
+      }
+
+      tempCtx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, canvasWidth, canvasHeight);
+      const imageData = tempCtx.getImageData(0, 0, canvasWidth, canvasHeight);
+      const data = imageData.data;
+
+      // 提取边缘
+      edgeLines = extractEdges(data, canvasWidth, canvasHeight);
+
+      // 创建墨水粒子
+      createInkParticles();
+    }
+
+    function extractEdges(data, width, height) {
+      const lines = [];
+      const threshold = 30;
+      const visited = new Set();
+
+      const getGray = (x, y) => {
+        const i = (y * width + x) * 4;
+        return data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+      };
+
+      for (let y = 1; y < height - 1; y += 2) {
+        for (let x = 1; x < width - 1; x += 2) {
+          const g = getGray(x, y);
+          const dx = getGray(x + 1, y) - g;
+          const dy = getGray(x, y + 1) - g;
+          const mag = Math.sqrt(dx * dx + dy * dy);
+
+          if (mag > threshold) {
+            const key = `${x},${y}`;
+            if (!visited.has(key)) {
+              const line = [];
+              traceLine(x, y, visited, line, width, height, data, threshold);
+              if (line.length >= 3) {
+                lines.push(line);
+              }
+            }
+          }
+        }
+      }
+
+      return lines;
+    }
+
+    function traceLine(x, y, visited, line, width, height, data, threshold) {
+      const stack = [[x, y]];
+      const getGray = (x, y) => {
+        const i = (y * width + x) * 4;
+        return data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+      };
+
+      while (stack.length && line.length < 40) {
+        const [cx, cy] = stack.pop();
+        const key = `${cx},${cy}`;
+
+        if (visited.has(key)) continue;
+
+        visited.add(key);
+        line.push([cx, cy]);
+
+        for (let dx = -1; dx <= 1; dx++) {
+          for (let dy = -1; dy <= 1; dy++) {
+            const nx = cx + dx;
+            const ny = cy + dy;
+            if (nx < 1 || nx >= width - 1 || ny < 1 || ny >= height - 1) continue;
+
+            const g = getGray(nx, ny);
+            const dX = getGray(nx + 1, ny) - g;
+            const dY = getGray(nx, ny + 1) - g;
+            const mag = Math.sqrt(dX * dX + dY * dY);
+
+            if (mag > threshold && !visited.has(`${nx},${ny}`)) {
+              stack.push([nx, ny]);
+            }
+          }
+        }
+      }
+    }
+
+    function createInkParticles() {
+      const particleCount = 300;
+      for (let i = 0; i < particleCount; i++) {
+        const angle = (Math.PI * 2 * i) / particleCount;
+        inkParticles.push({
+          angle,
+          distance: 0,
+          maxDistance: Math.max(canvasWidth, canvasHeight) * 0.8,
+          speed: 2 + Math.random() * 1.5,
+          size: 20 + Math.random() * 30
+        });
+      }
+    }
+
+    // 动画循环
+    function startAnimation() {
+      function animate() {
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        // 绘制纸张纹理背景
+        ctx.fillStyle = '#f5f5f0';
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        if (animationState === 'spreading') {
+          drawInkSpread();
+          drawEdgesInSpread();
+          updateSpread();
+        } else if (animationState === 'coloring') {
+          drawColorOverlay();
+          drawInkTexture();
+        } else if (animationState === 'complete') {
+          drawColorOverlay();
+          drawInkTexture();
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      setTimeout(() => {
+        animationState = 'spreading';
+      }, 300);
+    }
+
+    function updateSpread() {
+      let allComplete = true;
+      inkParticles.forEach(p => {
+        if (p.distance < p.maxDistance) {
+          p.distance += p.speed;
+          allComplete = false;
+        }
+      });
+
+      spreadProgress = Math.min(1, inkParticles[0].distance / inkParticles[0].maxDistance);
+
+      if (allComplete && animationState === 'spreading') {
+        setTimeout(() => {
+          animationState = 'coloring';
+          startColoring();
+        }, 500);
+      }
+    }
+
+    function drawInkSpread() {
+      inkParticles.forEach(p => {
+        const x = centerX + Math.cos(p.angle) * p.distance;
+        const y = centerY + Math.sin(p.angle) * p.distance;
+
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, p.size);
+        gradient.addColorStop(0, 'rgba(10, 10, 10, 0.4)');
+        gradient.addColorStop(0.5, 'rgba(10, 10, 10, 0.15)');
+        gradient.addColorStop(1, 'rgba(10, 10, 10, 0)');
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawEdgesInSpread() {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 1;
+      ctx.lineCap = 'round';
+
+      const maxRadius = spreadProgress * Math.max(canvasWidth, canvasHeight);
+
+      edgeLines.forEach(line => {
+        ctx.beginPath();
+        let started = false;
+        line.forEach(point => {
+          const dist = Math.hypot(point[0] - centerX, point[1] - centerY);
+          if (dist <= maxRadius) {
+            if (!started) {
+              ctx.moveTo(point[0], point[1]);
+              started = true;
+            } else {
+              ctx.lineTo(point[0], point[1]);
+            }
+          }
+        });
+        if (started) ctx.stroke();
+      });
+    }
+
+    function startColoring() {
+      function fadeInColor() {
+        colorOpacity += 0.02;
+
+        if (colorOpacity >= 1) {
+          colorOpacity = 1;
+          animationState = 'complete';
+          showTimeline();
+        } else {
+          requestAnimationFrame(fadeInColor);
+        }
+      }
+      fadeInColor();
+    }
+
+    function drawColorOverlay() {
+      if (!img || colorOpacity <= 0) return;
+
+      ctx.globalAlpha = colorOpacity;
+
+      const imgAspect = img.width / img.height;
+      const canvasAspect = canvasWidth / canvasHeight;
+      let sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
+
+      if (imgAspect > canvasAspect) {
+        sWidth = img.height * canvasAspect;
+        sx = (img.width - sWidth) / 2;
+      } else {
+        sHeight = img.width / canvasAspect;
+        sy = (img.height - sHeight) / 2;
+      }
+
+      ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, canvasWidth, canvasHeight);
+      ctx.globalAlpha = 1;
+    }
+
+    function drawInkTexture() {
+      // 添加水渍效果
+      ctx.globalAlpha = 0.03;
+      for (let i = 0; i < 50; i++) {
+        const x = Math.random() * canvasWidth;
+        const y = Math.random() * canvasHeight;
+        const size = 20 + Math.random() * 60;
+
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, size);
+        gradient.addColorStop(0, 'rgba(0, 0, 0, 0.1)');
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function showTimeline() {
+      timeline.classList.add('show');
+
+      const items = document.querySelectorAll('.timeline-item');
+      items.forEach((item, index) => {
+        setTimeout(() => {
+          item.classList.add('show');
+          if (index === items.length - 1) {
+            setTimeout(() => {
+              enterButton.classList.add('show');
+            }, 300);
+          }
+        }, index * 200);
+      });
+    }
+
+    function handleCanvasClick(e) {
+      if (animationState !== 'complete') return;
+
+      // 从点击位置重新扩散
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      const tempParticles = [];
+      for (let i = 0; i < 50; i++) {
+        const angle = (Math.PI * 2 * i) / 50;
+        tempParticles.push({
+          x: clickX,
+          y: clickY,
+          angle,
+          distance: 0,
+          maxDistance: 150,
+          speed: 3
+        });
+      }
+
+      function animateTempInk() {
+        let allDone = true;
+        tempParticles.forEach(p => {
+          if (p.distance < p.maxDistance) {
+            p.distance += p.speed;
+            allDone = false;
+
+            const x = p.x + Math.cos(p.angle) * p.distance;
+            const y = p.y + Math.sin(p.angle) * p.distance;
+            const opacity = 1 - p.distance / p.maxDistance;
+
+            const gradient = ctx.createRadialGradient(x, y, 0, x, y, 15);
+            gradient.addColorStop(0, `rgba(37, 99, 235, ${opacity * 0.3})`);
+            gradient.addColorStop(1, 'rgba(37, 99, 235, 0)');
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(x, y, 15, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        if (!allDone) requestAnimationFrame(animateTempInk);
+      }
+      animateTempInk();
+    }
+
+    function enterWebsite() {
+      // 墨水收缩效果
+      const shrinkDuration = 800;
+      const startTime = Date.now();
+
+      function shrinkInk() {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(1, elapsed / shrinkDuration);
+        const easeProgress = 1 - Math.pow(1 - progress, 3);
+
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+        ctx.fillStyle = '#f5f5f0';
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        // 绘制收缩的图像
+        ctx.globalAlpha = 1 - progress;
+        const scale = 1 - easeProgress * 0.5;
+        const imgW = canvasWidth * scale;
+        const imgH = canvasHeight * scale;
+        const imgX = (canvasWidth - imgW) / 2;
+        const imgY = (canvasHeight - imgH) / 2;
+
+        const imgAspect = img.width / img.height;
+        const canvasAspect = canvasWidth / canvasHeight;
+        let sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
+
+        if (imgAspect > canvasAspect) {
+          sWidth = img.height * canvasAspect;
+          sx = (img.width - sWidth) / 2;
+        } else {
+          sHeight = img.width / canvasAspect;
+          sy = (img.height - sHeight) / 2;
+        }
+
+        ctx.drawImage(img, sx, sy, sWidth, sHeight, imgX, imgY, imgW, imgH);
+        ctx.globalAlpha = 1;
+
+        if (progress < 1) {
+          requestAnimationFrame(shrinkInk);
+        } else {
+          container.classList.add('fade-out');
+          setTimeout(() => {
+            websiteContent.classList.add('show');
+          }, 400);
+        }
+      }
+
+      shrinkInk();
+    }
+
+    function replayOpening() {
+      websiteContent.classList.remove('show');
+      container.classList.remove('fade-out');
+      timeline.classList.remove('show');
+      enterButton.classList.remove('show');
+
+      document.querySelectorAll('.timeline-item').forEach(item => {
+        item.classList.remove('show');
+      });
+
+      setTimeout(() => {
+        spreadProgress = 0;
+        colorOpacity = 0;
+        inkParticles.forEach(p => p.distance = 0);
+        animationState = 'spreading';
+      }, 100);
+    }
+
+    // 启动
+    init();
+  </script>
+</body>
+</html>

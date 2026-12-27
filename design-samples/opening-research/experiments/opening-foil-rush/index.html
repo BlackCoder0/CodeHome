@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阵雨 · CodeRains</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px Arial,"Microsoft YaHei",sans-serif;background:#0a1732;color:white;overflow:hidden}
+main,section,.full{position:absolute;inset:0;overflow:hidden}main{touch-action:none;user-select:none;cursor:grab}main:active{cursor:grabbing}section{display:none;isolation:isolate}section.active{display:block}
+header,footer{position:absolute;left:4vw;right:4vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:4vh}footer{bottom:4vh}button,a{cursor:pointer;background:none;color:inherit;font:inherit;border:0;text-decoration:none;padding:10px;pointer-events:auto}
+button:hover,a:hover{opacity:.7}header strong{font:italic 1000 23px Arial;letter-spacing:-1.6px}header strong:before{content:"";display:inline-block;width:28px;height:16px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 9px);transform:skew(-22deg);margin-right:5px}
+nav{display:flex;gap:4px;padding:4px;background:#071731e8;color:white;border:1px solid #ffffff59;border-radius:32px;pointer-events:auto}
+nav button{border-radius:30px;font-weight:bold;padding:11px 20px}button.on{color:#122954;background:white}
+#hint{font-size:13px;font-weight:600;letter-spacing:1px}#again{font-size:22px}header a{border:1px solid;border-radius:32px;padding:9px 18px;font-weight:bold}
+#one{background:linear-gradient(155deg,#1444bc,#347af2 55%,#86d8ff);perspective:1500px}
+.track{position:absolute;top:50%;width:150%;left:-25%;height:34vh;transform:translateY(-50%) rotate(-12deg);background:#091d49;border-bottom:1vh solid #8ccaff;box-shadow:0 1vh #091d49,0 1.6vh #8ccaff,0 2vh #091d49}
+.track:before,.checker{content:"";position:absolute;bottom:100%;width:100%;height:6vh;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/6vh 6vh}
+.type{position:absolute;top:50%;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;transform:translateY(-50%) rotate(-12deg) skew(-12deg);font:italic 1000 13vw/.8 Arial;letter-spacing:-.08em}
+.type b{font-size:19vw;letter-spacing:-.1em}.type div{font-size:7vw;text-align:right}.type small{display:block;font: bold 1.15vw/3 monospace;letter-spacing:.24em;color:#a0e3ff}
+.holder{position:absolute;left:50%;top:49%;width:min(54vh,54vw);aspect-ratio:4/5;transform-style:preserve-3d}
+.face{backface-visibility:hidden;border-radius:2%;overflow:hidden;position:absolute;inset:0;box-shadow:0 3vh 6vh #03102b70,0 0 0 2px #cde7ff,0 0 0 4px #182959}
+.back{background:url(art/foil_back.jpg) center/cover;transform:rotateY(180deg)}
+.front{background:url(art/foil_front.jpg) center/cover}
+.front:before{content:"";position:absolute;inset:2.4%;border:1px solid #ffffffad;border-radius:1%}
+.signature{position:absolute;bottom:0;padding:16% 6% 6%;width:100%;background:linear-gradient(transparent,#071732ee);font:italic 1000 min(6vh,6vw)/1 Arial;letter-spacing:-.07em}
+.signature span{display:block;font: bold 12px/2 monospace;letter-spacing:.16em}
+.foil:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#fff8,transparent 29%),repeating-linear-gradient(116deg,#4efaff44,#8397ff99 8%,#ff7bde88 14%,#fff5b3bb 19%,#54ffde55 27%,transparent 39%,transparent 54%);background-size:100% 100%,260% 100%;background-position:center,var(--x) center;mix-blend-mode:color-dodge;opacity:.64;mask-image:repeating-linear-gradient(135deg,#000 0 1px,#0007 1px 3px)}
+canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#two{background:radial-gradient(ellipse at 63% 45%,#1d3768,#070f25 76%)}
+.plate{position:absolute;inset:0;background:url(art/gold.webp) 60% center/auto 100% no-repeat}
+.art{background:linear-gradient(137deg,#bcecff,#377aff 48%,#0043c3)}
+.art:before{content:"";position:absolute;inset:0;background:url(art/race.webp) center/cover;opacity:0}
+.art .track{top:53%;height:26vh}.rider{background:url(art/rider.webp) 60% center/auto 100% no-repeat}
+#two h1{position:absolute;left:4%;top:34%;transform:translateY(-50%) skewY(-11deg);font:italic 1000 10vw/.76 Arial;letter-spacing:-.09em;margin:0;color:#ffdf91}
+#two .art h1{color:white}
+#two h1 i{display:block;font:italic bold 1.3vw/4 monospace;letter-spacing:.2em}
+#two:after{content:"";position:absolute;inset:0;background:linear-gradient(#03153660,transparent 16%,transparent 79%,#031536ad);pointer-events:none}
+#three{background:radial-gradient(ellipse at 40% 40%,#fffef9,#ded9cd);color:#112658}
+body.disc{color:#112658}
+.album{position:absolute;top:49%;left:50%;width:min(68vh,52vw);aspect-ratio:1;transform:translate(-80%,-50%) rotate(-5deg)}
+.sleeve{background:#1543b8;box-shadow:1vh 3vh 5vh #1a233751,0 2px 3px #0006}
+.sleeve img{width:100%;height:100%;object-fit:cover;position:absolute;object-position:55%}
+.sleeve img:nth-child(2){mix-blend-mode:screen}
+.sleeve strong{position:absolute;top:3%;left:4%;color:white;font:italic 1000 min(10vh,7.6vw)/.95 Arial;letter-spacing:-.1em}
+.sleeve .checker{bottom:0;height:4%;background-size:4% 100%}
+.sleeve em{position:absolute;bottom:6%;right:5%;color:white;font:bold min(2vh,1.6vw) monospace;letter-spacing:.25em}
+.vinyl{position:absolute;inset:1%;border-radius:50%;background:#08183d;box-shadow:0 2vh 4vh #07133270,inset 0 0 0 3px #060e22;overflow:hidden}
+.grooves{border-radius:50%;background:repeating-radial-gradient(transparent 0 2px,#d1ecff44 2.4px,transparent 3px),conic-gradient(#071432,#4076d6,#e4fcff,#a28cfc,#12235c,#041330,#030c24,#265ccc,#8bfbff,#ffbde8,#151d52,#071432)}
+.label{position:absolute;inset:32%;border-radius:50%;border:4px solid #e6e9ff;background:#15234a url(art/gold.webp) 61% center/cover}
+.label:before{content:"";position:absolute;inset:45%;background:#efebe1;border-radius:50%;box-shadow:0 0 0 2px #111}
+@media(max-aspect-ratio:1/1){
+footer{flex-direction:column-reverse;gap:13px;bottom:3vh}nav button{padding:10px 15px}
+.holder{width:min(76vw,49vh);top:47%}.type{top:22%;font-size:20vw}.type b{font-size:28vw}.type div{font-size:10vw}.type small{display:none}
+.plate,.rider{background-size:auto 100%;background-position:54% center}
+#two h1{top:21%;font-size:21vw}#two h1 i{font-size:2.5vw}
+.album{width:min(75vw,51vh);transform:translate(-50%,-26%) rotate(-6deg);top:45%}
+.sleeve strong{font-size:min(11vw,7.5vh)}.sleeve em{font-size:2.3vw}
+header strong{font-size:19px}header a{font-size:12px;padding:8px 12px}
+}
+</style>
+<body>
+<main>
+<section id="one"><div class="track"></div><canvas></canvas><div class="type"><b>07</b><div>FULL<br>BOOST<small>CODERAINS RACING</small></div></div>
+<div class="holder"><div class="face back foil"></div><div class="face front foil"><div class="signature">CodeRains<span>阵雨　 /　 RACING EDITION　 07</span></div></div></div></section>
+<section id="two">
+<div class="plate foil"></div><h1>07<i>阵雨</i></h1>
+<div class="art full"><div class="track"></div><h1>07<i>阵雨</i></h1><div class="rider full foil"></div></div><canvas></canvas></section>
+<section id="three"><div class="album"><div class="vinyl"><div class="grooves full"></div><div class="label"></div></div><div class="sleeve full foil"><img src="art/race.webp"><img src="art/gold.webp"><strong>Rush<br>Hour.</strong><em>07 / 阵雨</em><div class="checker"></div></div></div></section>
+</main>
+<header><strong>CodeRains</strong><div><button id="again" aria-label="重播" title="重播">↻</button><a href="../../../index-extended/index.html">进入主页 ↗</a></div></header>
+<footer><nav><button>赛道烫印</button><button>光栅变奏</button><button>转速七号</button></nav><span id="hint"></span></footer>
+<script src="paths.js"></script><script src="motion.js"></script>
+</body></html>

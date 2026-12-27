@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>测试 - 图片加载</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: sans-serif;
+      background: #1a1a1a;
+      color: white;
+    }
+    #status {
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #333;
+      border-radius: 4px;
+    }
+    img {
+      max-width: 100%;
+      border: 2px solid #666;
+    }
+  </style>
+</head>
+<body>
+  <div id="status">正在加载图片...</div>
+
+  <h3>测试路径 1: ../index-extended/references/cover-night.webp</h3>
+  <img id="img1" src="../index-extended/references/cover-night.webp" alt="cover-night">
+
+  <h3>测试路径 2: ../../重要参考/原站组件/线稿转彩色开屏/assets/bg_big2.webp</h3>
+  <img id="img2" src="../../重要参考/原站组件/线稿转彩色开屏/assets/bg_big2.webp" alt="bg_big2">
+
+  <script>
+    const img1 = document.getElementById('img1');
+    const img2 = document.getElementById('img2');
+    const status = document.getElementById('status');
+
+    let loaded = 0;
+    let errors = 0;
+
+    function checkComplete() {
+      if (loaded + errors === 2) {
+        status.innerHTML = `加载完成: ${loaded} 成功, ${errors} 失败`;
+        status.style.background = loaded === 2 ? '#2d5' : '#d52';
+      }
+    }
+
+    img1.onload = function() {
+      loaded++;
+      this.parentElement.innerHTML += '<p style="color:#2d5">✓ 加载成功</p>';
+      checkComplete();
+    };
+
+    img1.onerror = function() {
+      errors++;
+      this.parentElement.innerHTML += '<p style="color:#d52">✗ 加载失败</p>';
+      checkComplete();
+    };
+
+    img2.onload = function() {
+      loaded++;
+      this.parentElement.innerHTML += '<p style="color:#2d5">✓ 加载成功</p>';
+      checkComplete();
+    };
+
+    img2.onerror = function() {
+      errors++;
+      this.parentElement.innerHTML += '<p style="color:#d52">✗ 加载失败</p>';
+      checkComplete();
+    };
+  </script>
+</body>
+</html>

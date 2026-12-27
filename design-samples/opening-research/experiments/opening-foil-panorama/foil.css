@@ -1,0 +1,17 @@
+    .sheen, .holo, .gloss { position: absolute; inset: -20%; pointer-events: none; }
+    .sheen {
+      background: linear-gradient(112deg, transparent 43%, rgba(255, 255, 255, 0) 47.5%, rgba(255, 255, 255, .26) 49%, rgba(255, 255, 255, .72) 50%, rgba(255, 255, 255, .26) 51%, rgba(255, 255, 255, 0) 52.5%, transparent 57%);
+      background-size: 300% 300%; background-position: var(--sx, 50%) var(--sy, 50%);
+      mix-blend-mode: screen; opacity: var(--sheenO, .2);
+    }
+    .holo {
+      background: repeating-linear-gradient(112deg, #ff7ad9 0 9%, #7af0ff 9% 18%, #ffe97a 18% 27%, #8cff9e 27% 36%, #b48cff 36% 45%);
+      background-size: 320% 320%; background-position: var(--hx, 50%) var(--hy, 50%);
+      mix-blend-mode: color-dodge; opacity: var(--holoO, .06);
+      -webkit-mask-image: var(--film); mask-image: var(--film);
+      -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    }
+    .gloss {
+      background: radial-gradient(70% 55% at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 70%);
+      mix-blend-mode: screen; opacity: calc(0.08 + var(--sheenO, .2) * 0.35);
+    }

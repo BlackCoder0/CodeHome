@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10203a">
+<title>破风 · 阵雨</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#fff}
+body{font:14px "Microsoft YaHei","Segoe UI",sans-serif}
+canvas,.fallback{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+canvas{cursor:crosshair}
+.fallback{display:none;object-fit:cover}
+body.failed canvas{display:none}
+body.failed .fallback{display:block}
+nav{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border:1px solid #ffffff35;border-radius:30px;background:#111d32e8;color:#fff;white-space:nowrap;box-shadow:0 7px 30px #09132738;opacity:0;visibility:hidden;transition:opacity .5s ease .2s,visibility 0s linear .7s}
+body.ready nav{opacity:1;visibility:visible;transition-delay:.3s,0s}
+nav span{font-size:12px;font-weight:700;letter-spacing:.08em;color:#dceaff}
+nav small{margin:0 12px;color:#eaf4ffbd;font-size:11px}
+button{min-height:38px;padding:0 12px;border:1px solid #ffffff42;border-radius:22px;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer}
+button:hover{background:#ffffff20}
+button:focus-visible{outline:2px solid #a8d8ff;outline-offset:3px}
+@media(max-width:700px){nav{bottom:max(17px,env(safe-area-inset-bottom));gap:4px;padding-left:11px}nav small{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);margin:0;color:white;text-shadow:0 1px 8px #10203a;font-size:10px}nav span{font-size:11px}button{min-height:36px;padding:0 9px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+</style>
+</head>
+<body>
+<canvas aria-label="蓝色赛车海报，描线后显影为彩色约稿插画"></canvas>
+<img class="fallback" alt="阵雨的全彩赛车服约稿图">
+<nav aria-label="海报交互">
+<span>破风 / 07</span>
+<small>按住提速 · 移动改变风向</small>
+<button id="again" type="button">↻ 重看开场</button>
+<button id="pause" type="button">暂停动态</button>
+</nav>
+<script type="module" src="./show.js?v=10"></script>
+</body>
+</html>

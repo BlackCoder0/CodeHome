@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>01 起风 · CodeRains 开屏实验室</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { background: #e7eef7; }
+    .wind-wash {
+      position: fixed; inset: 0; z-index: 5; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(8, 26, 56, .34) 0%, rgba(8, 26, 56, 0) 34%),
+        radial-gradient(120% 90% at 32% 22%, rgba(255, 255, 255, 0) 52%, rgba(8, 24, 52, .30) 100%);
+      opacity: 0; transition: opacity .9s ease;
+    }
+    .wind-wash.is-on { opacity: 1; }
+    #btn-gust { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <canvas id="cv" class="stage-canvas" aria-label="起风：线稿随风散开，露出底下的彩色插画"></canvas>
+  <div class="wind-wash" id="wash" aria-hidden="true"></div>
+
+  <header class="lab-hud">
+    <div class="lab-badge"><span class="lab-no">01</span><span class="lab-name">起风</span><span class="lab-sub">LINES IN THE WIND</span></div>
+    <nav class="lab-actions">
+      <button id="btn-replay" class="lab-btn" type="button">重播</button>
+      <button id="btn-enter" class="lab-btn lab-btn--primary" type="button">进入站点 ↓</button>
+      <a class="lab-btn" href="index.html">全部方案</a>
+    </nav>
+  </header>
+
+  <div class="hero-title" id="heroTitle" aria-hidden="true">
+    <p class="kicker">CODERAINS · 01 起风</p>
+    <h1>CodeRains <span>晓雨</span></h1>
+    <p>写代码，做网页，也记下一些喜欢的事。</p>
+  </div>
+
+  <button class="lab-cta" id="btn-gust" type="button">起风 · 吹开线稿<small>OR SWEEP THE SCREEN</small></button>
+  <p class="lab-hint" id="hint">在画面上<b>挥手 / 拖动</b>把线稿扫开，或者点「起风」</p>
+
+  <script src="shared.js"></script>
+  <script src="wind.js"></script>
+</body>
+</html>

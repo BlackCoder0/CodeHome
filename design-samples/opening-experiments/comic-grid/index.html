@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漫画分格开屏 - CodeRains</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+      background: #000;
+      cursor: none;
+    }
+
+    #custom-cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+
+    #opening-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      transition: opacity 0.8s ease;
+    }
+
+    #opening-container.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #comic-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    #enter-button {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #000;
+      border: none;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 100;
+      letter-spacing: 0.5px;
+    }
+
+    #enter-button.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #enter-button:hover {
+      background: #fff;
+      transform: translateX(-50%) translateY(-4px);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+    }
+
+    #website-content {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fafafa;
+      color: #0a0a0a;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      z-index: 50;
+    }
+
+    #website-content.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .content-wrapper {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .content-wrapper h1 {
+      font-size: clamp(32px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #0a0a0a 0%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .content-wrapper p {
+      font-size: clamp(16px, 2.5vw, 24px);
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .replay-btn {
+      padding: 12px 32px;
+      background: #0a0a0a;
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .replay-btn:hover {
+      background: #3b82f6;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      #enter-button {
+        bottom: 40px;
+        padding: 14px 40px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 自定义光标 -->
+  <div id="custom-cursor"></div>
+
+  <!-- 开屏容器 -->
+  <div id="opening-container">
+    <canvas id="comic-canvas"></canvas>
+    <button id="enter-button">进入网站</button>
+  </div>
+
+  <!-- 网站内容（模拟） -->
+  <div id="website-content">
+    <div class="content-wrapper">
+      <h1>CodeRains · 晓雨</h1>
+      <p>写代码，做网页，也记下一些喜欢的事</p>
+      <button class="replay-btn" onclick="replayOpening()">重播开屏</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== 自定义光标 =====
+    const cursor = document.getElementById('custom-cursor');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let cursorX = mouseX;
+    let cursorY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function updateCursor() {
+      cursorX += (mouseX - cursorX) * 0.2;
+      cursorY += (mouseY - cursorY) * 0.2;
+      cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+      requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+
+    // ===== 漫画分格开屏 =====
+    const canvas = document.getElementById('comic-canvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('opening-container');
+    const enterButton = document.getElementById('enter-button');
+    const websiteContent = document.getElementById('website-content');
+
+    let img = null;
+    let canvasWidth, canvasHeight;
+    let gridCols = 3;
+    let gridRows = 3;
+    let cells = [];
+    let currentCell = 0;
+    let edgeLines = [];
+    let animationState = 'loading'; // loading, drawing, coloring, complete, interactive
+    let colorOpacity = 0;
+    let gridLineOpacity = 0.3;
+    let hoveredCell = null;
+
+    // 初始化
+    function init() {
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      img = new Image();
+      img.onload = () => {
+        processImage();
+        startAnimation();
+      };
+      img.src = 'bg_big2.webp';
+
+      // 交互事件
+      canvas.addEventListener('click', handleCanvasClick);
+      canvas.addEventListener('mousemove', handleCanvasHover);
+      enterButton.addEventListener('click', enterWebsite);
+    }
+
+    function resizeCanvas() {
+      const ratio = 16 / 9;
+      const windowRatio = window.innerWidth / window.innerHeight;
+
+      if (windowRatio > ratio) {
+        canvasHeight = window.innerHeight * 0.9;
+        canvasWidth = canvasHeight * ratio;
+      } else {
+        canvasWidth = window.innerWidth * 0.9;
+        canvasHeight = canvasWidth / ratio;
+      }
+
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
+
+      // 计算格子
+      const cellWidth = canvasWidth / gridCols;
+      const cellHeight = canvasHeight / gridRows;
+      cells = [];
+      for (let row = 0; row < gridRows; row++) {
+        for (let col = 0; col < gridCols; col++) {
+          cells.push({
+            row,
+            col,
+            x: col * cellWidth,
+            y: row * cellHeight,
+            width: cellWidth,
+            height: cellHeight,
+            lines: [],
+            drawnLines: 0,
+            colored: false,
+            colorOpacity: 0
+          });
+        }
+      }
+    }
+
+    function processImage() {
+      if (!img) return;
+
+      // 创建临时画布提取边缘
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = canvasWidth;
+      tempCanvas.height = canvasHeight;
+      const tempCtx = tempCanvas.getContext('2d');
+
+      // 以 cover 方式绘制图像
+      const imgAspect = img.width / img.height;
+      const canvasAspect = canvasWidth / canvasHeight;
+      let sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
+
+      if (imgAspect > canvasAspect) {
+        sWidth = img.height * canvasAspect;
+        sx = (img.width - sWidth) / 2;
+      } else {
+        sHeight = img.width / canvasAspect;
+        sy = (img.height - sHeight) / 2;
+      }
+
+      tempCtx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, canvasWidth, canvasHeight);
+      const imageData = tempCtx.getImageData(0, 0, canvasWidth, canvasHeight);
+      const data = imageData.data;
+
+      // 为每个格子提取边缘线
+      cells.forEach(cell => {
+        cell.lines = extractEdgesInCell(data, cell, canvasWidth, canvasHeight);
+      });
+    }
+
+    function extractEdgesInCell(data, cell, width, height) {
+      const lines = [];
+      const threshold = 30;
+      const visited = new Set();
+
+      const getGray = (x, y) => {
+        const i = (y * width + x) * 4;
+        return data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+      };
+
+      // 只在当前格子范围内提取边缘
+      for (let y = Math.floor(cell.y) + 1; y < Math.min(Math.floor(cell.y + cell.height) - 1, height - 1); y++) {
+        for (let x = Math.floor(cell.x) + 1; x < Math.min(Math.floor(cell.x + cell.width) - 1, width - 1); x++) {
+          const g = getGray(x, y);
+          const dx = getGray(x + 1, y) - g;
+          const dy = getGray(x, y + 1) - g;
+          const mag = Math.sqrt(dx * dx + dy * dy);
+
+          if (mag > threshold) {
+            const key = `${x},${y}`;
+            if (!visited.has(key)) {
+              const line = [];
+              traceLine(x, y, visited, line, width, height, data, threshold, cell);
+              if (line.length >= 3) {
+                lines.push(line);
+              }
+            }
+          }
+        }
+      }
+
+      return lines.sort(() => Math.random() - 0.5); // 随机顺序
+    }
+
+    function traceLine(x, y, visited, line, width, height, data, threshold, cell) {
+      const stack = [[x, y]];
+      const getGray = (x, y) => {
+        const i = (y * width + x) * 4;
+        return data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+      };
+
+      while (stack.length && line.length < 50) {
+        const [cx, cy] = stack.pop();
+        const key = `${cx},${cy}`;
+
+        if (visited.has(key)) continue;
+        // 确保点在格子内
+        if (cx < cell.x || cx >= cell.x + cell.width || cy < cell.y || cy >= cell.y + cell.height) continue;
+
+        visited.add(key);
+        line.push([cx, cy]);
+
+        for (let dx = -1; dx <= 1; dx++) {
+          for (let dy = -1; dy <= 1; dy++) {
+            const nx = cx + dx;
+            const ny = cy + dy;
+            if (nx < 1 || nx >= width - 1 || ny < 1 || ny >= height - 1) continue;
+
+            const g = getGray(nx, ny);
+            const dX = getGray(nx + 1, ny) - g;
+            const dY = getGray(nx, ny + 1) - g;
+            const mag = Math.sqrt(dX * dX + dY * dY);
+
+            if (mag > threshold && !visited.has(`${nx},${ny}`)) {
+              stack.push([nx, ny]);
+            }
+          }
+        }
+      }
+    }
+
+    // 动画循环
+    function startAnimation() {
+      function animate() {
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        // 绘制黑色背景
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        if (animationState === 'drawing') {
+          drawGridLines();
+          drawCurrentCells();
+        } else if (animationState === 'coloring') {
+          drawGridLines();
+          drawAllLines();
+          drawColorOverlay();
+        } else if (animationState === 'complete' || animationState === 'interactive') {
+          drawColorOverlay();
+          drawGridLines();
+          if (hoveredCell !== null) {
+            drawCellLineHover(hoveredCell);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+      startDrawingSequence();
+    }
+
+    function startDrawingSequence() {
+      animationState = 'drawing';
+      currentCell = 0;
+      drawNextCell();
+    }
+
+    function drawNextCell() {
+      if (currentCell >= cells.length) {
+        // 所有格子绘制完成，开始上色
+        setTimeout(() => {
+          animationState = 'coloring';
+          startColoring();
+        }, 300);
+        return;
+      }
+
+      const cell = cells[currentCell];
+      const linesPerFrame = 2;
+
+      function drawLines() {
+        for (let i = 0; i < linesPerFrame && cell.drawnLines < cell.lines.length; i++) {
+          cell.drawnLines++;
+        }
+
+        if (cell.drawnLines >= cell.lines.length) {
+          currentCell++;
+          setTimeout(drawNextCell, 150); // 间隔进入下一格
+        } else {
+          requestAnimationFrame(drawLines);
+        }
+      }
+
+      drawLines();
+    }
+
+    function startColoring() {
+      function fadeInColor() {
+        colorOpacity += 0.015;
+
+        // 同时淡化格线
+        gridLineOpacity = Math.max(0.05, 0.3 - colorOpacity * 0.25);
+
+        if (colorOpacity >= 1) {
+          colorOpacity = 1;
+          gridLineOpacity = 0.08;
+          animationState = 'complete';
+          setTimeout(() => {
+            animationState = 'interactive';
+            enterButton.classList.add('show');
+          }, 500);
+        } else {
+          requestAnimationFrame(fadeInColor);
+        }
+      }
+      fadeInColor();
+    }
+
+    function drawGridLines() {
+      ctx.strokeStyle = `rgba(255, 255, 255, ${gridLineOpacity})`;
+      ctx.lineWidth = 2;
+
+      // 绘制格子边框
+      cells.forEach(cell => {
+        ctx.strokeRect(cell.x, cell.y, cell.width, cell.height);
+      });
+    }
+
+    function drawCurrentCells() {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 1;
+      ctx.lineCap = 'round';
+
+      for (let i = 0; i <= currentCell && i < cells.length; i++) {
+        const cell = cells[i];
+        const linesToDraw = i === currentCell ? cell.drawnLines : cell.lines.length;
+
+        for (let j = 0; j < linesToDraw && j < cell.lines.length; j++) {
+          const line = cell.lines[j];
+          ctx.beginPath();
+          line.forEach((point, idx) => {
+            if (idx === 0) ctx.moveTo(point[0], point[1]);
+            else ctx.lineTo(point[0], point[1]);
+          });
+          ctx.stroke();
+        }
+      }
+    }
+
+    function drawAllLines() {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 1;
+      ctx.lineCap = 'round';
+
+      cells.forEach(cell => {
+        cell.lines.forEach(line => {
+          ctx.beginPath();
+          line.forEach((point, idx) => {
+            if (idx === 0) ctx.moveTo(point[0], point[1]);
+            else ctx.lineTo(point[0], point[1]);
+          });
+          ctx.stroke();
+        });
+      });
+    }
+
+    function drawColorOverlay() {
+      if (!img || colorOpacity <= 0) return;
+
+      ctx.globalAlpha = colorOpacity;
+
+      const imgAspect = img.width / img.height;
+      const canvasAspect = canvasWidth / canvasHeight;
+      let sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
+
+      if (imgAspect > canvasAspect) {
+        sWidth = img.height * canvasAspect;
+        sx = (img.width - sWidth) / 2;
+      } else {
+        sHeight = img.width / canvasAspect;
+        sy = (img.height - sHeight) / 2;
+      }
+
+      ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, canvasWidth, canvasHeight);
+      ctx.globalAlpha = 1;
+    }
+
+    function drawCellLineHover(cellIndex) {
+      if (cellIndex < 0 || cellIndex >= cells.length) return;
+
+      const cell = cells[cellIndex];
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = 'round';
+
+      cell.lines.forEach(line => {
+        ctx.beginPath();
+        line.forEach((point, idx) => {
+          if (idx === 0) ctx.moveTo(point[0], point[1]);
+          else ctx.lineTo(point[0], point[1]);
+        });
+        ctx.stroke();
+      });
+    }
+
+    // 交互处理
+    function handleCanvasClick(e) {
+      if (animationState !== 'interactive') return;
+
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvasWidth / rect.width);
+      const y = (e.clientY - rect.top) * (canvasHeight / rect.height);
+
+      const cellIndex = findCellAtPosition(x, y);
+      if (cellIndex !== -1) {
+        redrawCell(cellIndex);
+      }
+    }
+
+    function handleCanvasHover(e) {
+      if (animationState !== 'interactive') return;
+
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvasWidth / rect.width);
+      const y = (e.clientY - rect.top) * (canvasHeight / rect.height);
+
+      hoveredCell = findCellAtPosition(x, y);
+    }
+
+    function findCellAtPosition(x, y) {
+      return cells.findIndex(cell =>
+        x >= cell.x && x < cell.x + cell.width &&
+        y >= cell.y && y < cell.y + cell.height
+      );
+    }
+
+    function redrawCell(cellIndex) {
+      const cell = cells[cellIndex];
+      cell.drawnLines = 0;
+
+      const linesPerFrame = 3;
+      function animate() {
+        cell.drawnLines += linesPerFrame;
+        if (cell.drawnLines < cell.lines.length) {
+          requestAnimationFrame(animate);
+        }
+      }
+      animate();
+    }
+
+    function enterWebsite() {
+      container.classList.add('fade-out');
+      setTimeout(() => {
+        websiteContent.classList.add('show');
+      }, 400);
+    }
+
+    function replayOpening() {
+      websiteContent.classList.remove('show');
+      container.classList.remove('fade-out');
+      enterButton.classList.remove('show');
+
+      setTimeout(() => {
+        currentCell = 0;
+        colorOpacity = 0;
+        gridLineOpacity = 0.3;
+        cells.forEach(cell => {
+          cell.drawnLines = 0;
+        });
+        startDrawingSequence();
+      }, 100);
+    }
+
+    // 启动
+    init();
+  </script>
+</body>
+</html>

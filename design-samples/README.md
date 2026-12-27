@@ -1,5 +1,7 @@
 # 网站改版阶段成果
 
+最新开屏探索已整理到 [开屏研究归档](opening-research/index.html)，包含 [四版评审](opening-research/experiments/opening-four-review/index.html) 与 [三版交互视频](opening-research/experiments/opening-four-review/video/index.html)。实验独立保存，尚未选定替换网站基线的最终方案。
+
 当前评审入口：[index-extended/index.html?view=continuous](index-extended/index.html?view=continuous)。
 本次阶段基线包含连续首页、可拖拽电脑窗口、黑白像素应用图标、回收站彩蛋、响应式书架、文章封面与稳定高度分页、暖光吊灯。
 

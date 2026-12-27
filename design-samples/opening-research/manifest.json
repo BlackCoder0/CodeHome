@@ -1,0 +1,60 @@
+{
+  "experiments": [
+    {
+      "directory": "opening-bold-lab-20261227",
+      "files": 31,
+      "bytes": 7694114,
+      "source": "opening-bold-lab-20261227"
+    },
+    {
+      "directory": "opening-foil-rush",
+      "files": 15,
+      "bytes": 2439217,
+      "source": "opening-foil-rush"
+    },
+    {
+      "directory": "opening-foil-rush-ink",
+      "files": 10,
+      "bytes": 3297024,
+      "source": "opening-foil-rush-ink"
+    },
+    {
+      "directory": "opening-paper-studies",
+      "files": 5,
+      "bytes": 763637,
+      "source": "opening-paper-studies"
+    },
+    {
+      "directory": "opening-paper-worlds",
+      "files": 8,
+      "bytes": 989441,
+      "source": "opening-paper-worlds"
+    },
+    {
+      "directory": "opening-paper-light",
+      "files": 5,
+      "bytes": 584934,
+      "source": "opening-paper-light"
+    },
+    {
+      "directory": "opening-foil-panorama",
+      "files": 12,
+      "bytes": 2030674,
+      "source": "opening-foil-panorama"
+    },
+    {
+      "directory": "opening-four-review",
+      "files": 47,
+      "bytes": 31832140,
+      "source": "opening-four-review"
+    }
+  ],
+  "video": "experiments/opening-four-review/video/CodeRains-三版交互对比.mp4",
+  "excluded": [
+    "raw recordings",
+    "encoding intermediates",
+    "zip exports",
+    "temporary screenshots",
+    "scratch files"
+  ]
+}

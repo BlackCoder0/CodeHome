@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeRains · 全息大画幅</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="mask.css"><link rel="stylesheet" href="foil.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;user-select:none;background:#0c1930;color:white;font:14px "Microsoft YaHei",sans-serif;--paper:#777c81;--ink:#fdfcf9}
+body.white{--paper:#f8f6ef;--ink:#22242a}
+#stage,#scene,#dust,.bg{position:fixed;inset:0;width:100%;height:100%}
+.bg{background:radial-gradient(ellipse at 50% 44%,#446592,#0b1a33 70%,#050c19)}
+#scene{display:grid;place-items:center;perspective:max(1500px,135vw);touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+.float,#card,.object{transform-style:preserve-3d}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(-7px)}50%{transform:translateY(9px)}}
+#card{position:relative;width:var(--w);height:var(--h);transform:rotateY(180deg);will-change:transform}
+.object,.face,.image,.ink,.foil,.rim,.type,.portrait,.cloud{position:absolute;inset:0;pointer-events:none}
+.face,.portrait,.type,.rim,.foil{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face,.portrait,.foil,.rim{overflow:hidden}
+.face{box-shadow:0 24px 66px #020a1f88,0 0 0 1px #fff9}
+.back{transform:rotateY(180deg);background:var(--paper)}
+.ink{width:100%;height:100%;background:var(--paper)}
+.back:after{content:"";position:absolute;inset:0;background:url(art/grain.png);opacity:.42;mix-blend-mode:multiply}
+.image{background:url(art/color.webp) center/cover}
+.foil{isolation:auto}
+.foil .holo{inset:0;mask-size:cover;mask-position:center}
+.foil .sheen{opacity:var(--sheenO)}
+#floorShadow{position:absolute;top:77%;left:50%;width:78vw;height:9vh;background:radial-gradient(ellipse,#030b1f8a,transparent 68%)}
+.type,.portrait,.rim,.cloud{display:none}
+body[data-mode="1"] .bg{background:radial-gradient(ellipse at 45% 42%,#fffcf3,#cdcdd2 70%,#aaaeb9)}
+body[data-mode="1"] .bg:before{content:"";position:absolute;inset:0;background:linear-gradient(165deg,transparent 39%,#243e90 39% 40%,transparent 40% 41%,#234da5 41% 62%,transparent 62% 63%,#345eaf 63% 63.6%,transparent 63.6%)}
+body[data-mode="1"] .bg:after{content:"07";position:absolute;left:1%;top:43%;transform:translateY(-50%) rotate(-15deg);font:italic 1000 39vw/.9 Arial;letter-spacing:-.12em;color:#faf9f2;text-shadow:0 0 1px #101d45}
+body[data-mode="1"] .face,body[data-mode="1"] .rim{mask:var(--cut) center/cover;box-shadow:none}
+body[data-mode="1"] .rim{display:block;background:#f8f6ef;transform:translateZ(-2px)}
+body[data-mode="1"] .image{mask:var(--sil) center/cover}
+body[data-mode="1"] .front{background:#fffdf6}
+body[data-mode="1"] .front .foil{mask:var(--sil) center/cover}
+body[data-mode="1"] .object{filter:drop-shadow(0 19px 17px #061a3850)}
+body[data-mode="2"] .bg{background:radial-gradient(ellipse at 50% 44%,#526e92,#152947 62%,#09182b)}
+body[data-mode="2"] .front .image{background:linear-gradient(148deg,#0c4193,#559ee5 54%,#bee4ff)}
+body[data-mode="2"] .front{transform:translateZ(-1px)}
+body[data-mode="2"] .back{transform:rotateY(180deg) translateZ(2px)}
+body[data-mode="2"] .type{display:flex;justify-content:center;align-items:center;transform:translateZ(3.5vmin) rotate(-10deg);color:#ebf7ff;font:italic 1000 16vw/.8 Arial;letter-spacing:-.086em;text-shadow:0 2vh 4vh #10286155}
+body[data-mode="2"] .portrait{display:block;transform:translateZ(8vmin);mask:var(--sil) center/cover}
+body[data-mode="2"] .cloud{display:block;transform:translateZ(11vmin);backface-visibility:hidden;background:linear-gradient(165deg,transparent 72%,#f5fbff 72% 72.7%,transparent 72.7% 74%,#cbeaff 74% 74.3%,transparent 74.3%);mask-image:linear-gradient(90deg,#000,transparent 35% 65%,#000)}
+body[data-mode="2"] .front .foil{opacity:.55}
+body[data-mode="2"] .portrait .foil{opacity:1}
+header,footer{position:fixed;z-index:8;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;pointer-events:none;transition:opacity .4s}
+header{top:max(20px,env(safe-area-inset-top))}footer{bottom:max(22px,env(safe-area-inset-bottom))}
+strong{font:italic 1000 26px Arial;letter-spacing:-1.5px;text-shadow:0 1px 12px #0b193b7d}
+body[data-mode="1"] strong,body[data-mode="0"].white:not(.color) strong{color:#172f5b;text-shadow:0 1px 9px #fff9}
+nav,.tools,#hint{pointer-events:auto;display:flex;align-items:center;gap:2px;background:#102039e8;border:1px solid #ffffff50;padding:4px;border-radius:40px;box-shadow:0 3px 20px #10213e1c}
+#hint{font-size:12px;padding:10px 16px;pointer-events:none}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;border-radius:34px;padding:10px 17px}
+button:hover{background:#ffffff26}button:focus-visible{outline:2px solid #98ccff}
+button[aria-pressed=true]{background:#f7f7f4;color:#182a48;font-weight:bold}
+.tools button{font-size:13px;padding:8px 12px}
+body.drawing :is(header,footer),body.clean :is(header,footer){visibility:hidden;opacity:0}
+#restore{display:none;position:fixed;right:12px;bottom:12px;background:#11234248;padding:6px 11px}
+body.clean #restore{display:block}
+@media(max-width:740px){
+strong{font-size:18px}.tools button{font-size:12px;padding:7px 8px}footer{flex-direction:column-reverse;gap:8px}#hint{font-size:11px;padding:7px 12px}nav button{font-size:13px;padding:10px 14px}
+body[data-mode="1"] .bg:after{font-size:74vw;top:31%}
+body[data-mode="2"] .type{font-size:20vw}
+}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+</style>
+<body class="drawing" data-mode="0">
+<div id="stage">
+<div class="bg"></div><canvas id="dust"></canvas>
+<div id="scene">
+<div id="floorShadow"></div>
+<div class="float"><div id="card">
+<div class="rim"></div>
+<div class="face front" id="frontFace"><div class="image"></div><div class="foil"><div class="sheen"></div><div class="holo"></div><div class="gloss"></div></div></div>
+<div class="type">CodeRains</div>
+<div class="portrait"><div class="image"></div><div class="foil"><div class="sheen"></div><div class="holo"></div><div class="gloss"></div></div></div>
+<div class="cloud"></div>
+<div class="face back"><canvas class="ink"></canvas></div>
+</div></div></div></div>
+<header><strong>CodeRains</strong><div class="tools"><button id="tone">白纸黑线</button><button id="btn-flip">翻面</button><button id="btn-replay">重播</button><button id="hide">净屏</button></div></header>
+<footer><nav><button>无边画纸</button><button>纸后有风</button><button>折入空间</button></nav><span id="hint">轻点翻面　横拖旋转　竖拖倾斜</span></footer>
+<button id="restore" aria-label="恢复界面">•••</button>
+<script src="lines.js"></script><script src="foil.js"></script>
+</body></html>

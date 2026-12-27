@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阵雨 · 三场试映</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;font:14px "Microsoft YaHei",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+nav{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:white;display:flex;align-items:center;white-space:nowrap;background:#080c19dc;padding:5px;border-radius:30px;box-shadow:0 3px 20px #0003;transition:opacity .55s}
+button{color:inherit;background:none;border:0;font:inherit;padding:10px 15px;border-radius:22px;cursor:pointer}
+button:hover{background:#ffffff26}button[aria-pressed=true]{background:white;color:#141421}
+small{margin:0 14px;color:#eee}body:not(.ready) nav{opacity:0;visibility:hidden;transition:none}
+@media(max-width:730px){button{font-size:12px;padding:10px 9px}small{position:absolute;bottom:110%;left:50%;transform:translateX(-50%);text-shadow:0 1px 4px #000,0 0 6px #000;color:white}}
+</style>
+<canvas aria-label="阵雨赛车服约稿互动海报"></canvas>
+<nav aria-label="选择开屏效果">
+<button>破风</button><button>星潮</button><button>套色</button>
+<small></small><button id="again">↻ 重播</button><button id="pause">暂停</button>
+</nav>
+<script type="module" src="./show.js?v=10"></script>
+</html>

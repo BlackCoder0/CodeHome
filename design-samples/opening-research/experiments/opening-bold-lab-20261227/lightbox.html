@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>02 追光 · CodeRains 开屏实验室</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { background: #120d08; }
+    .vignette-frame {
+      position: fixed; inset: 0; z-index: 4; pointer-events: none;
+      box-shadow: inset 0 0 110px rgba(6, 4, 2, .75), inset 0 0 0 1px rgba(255, 226, 170, .06);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cv" class="stage-canvas" aria-label="追光：纸雕灯箱，灯光照亮的地方才显出彩色"></canvas>
+  <div class="vignette-frame" aria-hidden="true"></div>
+
+  <header class="lab-hud">
+    <div class="lab-badge"><span class="lab-no">02</span><span class="lab-name">追光</span><span class="lab-sub">PAPER LIGHTBOX</span></div>
+    <nav class="lab-actions">
+      <button id="btn-full" class="lab-btn" type="button">满灯</button>
+      <button id="btn-replay" class="lab-btn" type="button">重新走一遍</button>
+      <button id="btn-enter" class="lab-btn lab-btn--primary" type="button">进入站点 ↓</button>
+      <a class="lab-btn" href="index.html">全部方案</a>
+    </nav>
+  </header>
+
+  <div class="hero-title" id="heroTitle" aria-hidden="true">
+    <p class="kicker">CODERAINS · 02 追光</p>
+    <h1>CodeRains <span>晓雨</span></h1>
+    <p>写代码，做网页，也记下一些喜欢的事。</p>
+  </div>
+
+  <p class="lab-hint" id="hint">移动指针 / 拖动手指 <b>提着灯走</b>：光到哪里，颜色才亮到哪里；点「满灯」一次全亮</p>
+
+  <script src="shared.js"></script>
+  <script src="lightbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeRains · 视觉实验室</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #0a0a0a;
+      --paper: #fafafa;
+      --accent: #2563eb;
+      --glow: rgba(37, 99, 235, 0.3);
+      --grid: rgba(10, 10, 10, 0.08);
+    }
+
+    body {
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* 自定义光标 */
+    #custom-cursor {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  opacity 0.15s ease;
+      mix-blend-mode: difference;
+    }
+
+    #custom-cursor.active {
+      transform: scale(1.5);
+      background: var(--accent);
+      opacity: 0.5;
+    }
+
+    #custom-cursor-trail {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* 网格背景 */
+    .grid-background {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 主容器 */
+    .container {
+      position: relative;
+      min-height: 100vh;
+      z-index: 1;
+    }
+
+    /* 导航栏 */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(250, 250, 250, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(10, 10, 10, 0.1);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* 英雄区域 */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 5%;
+    }
+
+    .hero-title {
+      font-size: clamp(48px, 8vw, 120px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--ink) 0%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 2.5vw, 28px);
+      color: rgba(10, 10, 10, 0.6);
+      font-weight: 400;
+      margin-bottom: 48px;
+      animation: fadeInUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s backwards;
+    }
+
+    /* Canvas 区域 */
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    /* 交互卡片区域 */
+    .interactive-section {
+      position: relative;
+      padding: 120px 5%;
+      background: var(--paper);
+    }
+
+    .section-title {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 64px;
+      text-align: center;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(10, 10, 10, 0.1);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(10, 10, 10, 0.12);
+    }
+
+    .card-canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .card-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.98), transparent);
+      backdrop-filter: blur(10px);
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .card:hover .card-info {
+      transform: translateY(0);
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-description {
+      font-size: 14px;
+      color: rgba(10, 10, 10, 0.6);
+    }
+
+    /* 波形可视化区域 */
+    .waveform-section {
+      position: relative;
+      padding: 120px 5%;
+      background: var(--ink);
+      color: var(--paper);
+      overflow: hidden;
+    }
+
+    #waveform-canvas {
+      width: 100%;
+      height: 400px;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .waveform-controls {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: 2px solid var(--paper);
+      background: transparent;
+      color: var(--paper);
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    /* 3D 文字区域 */
+    .text-3d-section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      overflow: hidden;
+    }
+
+    .text-3d-container {
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .text-3d {
+      font-size: clamp(48px, 10vw, 160px);
+      font-weight: 900;
+      color: #fff;
+      text-shadow:
+        0 1px 0 #ccc,
+        0 2px 0 #c9c9c9,
+        0 3px 0 #bbb,
+        0 4px 0 #b9b9b9,
+        0 5px 0 #aaa,
+        0 6px 1px rgba(0,0,0,.1),
+        0 0 5px rgba(0,0,0,.1),
+        0 1px 3px rgba(0,0,0,.3),
+        0 3px 5px rgba(0,0,0,.2),
+        0 5px 10px rgba(0,0,0,.25),
+        0 10px 10px rgba(0,0,0,.2),
+        0 20px 20px rgba(0,0,0,.15);
+      letter-spacing: -0.04em;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* 粒子流区域 */
+    .particle-flow-section {
+      position: relative;
+      height: 100vh;
+      background: #000;
+      overflow: hidden;
+    }
+
+    #flow-canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .flow-title {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(32px, 6vw, 80px);
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+      pointer-events: none;
+      z-index: 2;
+      mix-blend-mode: difference;
+    }
+
+    /* 页脚 */
+    footer {
+      position: relative;
+      padding: 80px 5%;
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .footer-subtitle {
+      font-size: 16px;
+      color: rgba(250, 250, 250, 0.6);
+      margin-bottom: 32px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .social-link {
+      width: 48px;
+      height: 48px;
+      border: 2px solid rgba(250, 250, 250, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--paper);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    /* 动画 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotateX(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotateX(5deg);
+      }
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .waveform-controls {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* 加载动画 */
+    .loading {
+      position: fixed;
+      inset: 0;
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10001;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(10, 10, 10, 0.1);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 加载动画 -->
+  <div class="loading" id="loading">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- 自定义光标 -->
+  <div id="custom-cursor"></div>
+  <div id="custom-cursor-trail"></div>
+
+  <!-- 网格背景 -->
+  <div class="grid-background"></div>
+
+  <!-- 导航栏 -->
+  <nav>
+    <div class="logo">CodeRains</div>
+    <ul class="nav-links">
+      <li><a href="#hero">首页</a></li>
+      <li><a href="#interactive">交互</a></li>
+      <li><a href="#visual">视觉</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </nav>
+
+  <!-- 主容器 -->
+  <div class="container">
+    <!-- 英雄区域 -->
+    <section class="hero" id="hero">
+      <canvas id="particle-canvas"></canvas>
+      <div class="hero-content">
+        <h1 class="hero-title">CodeRains<br>视觉实验室</h1>
+        <p class="hero-subtitle">探索代码与艺术的交汇点</p>
+      </div>
+    </section>
+
+    <!-- 交互卡片区域 -->
+    <section class="interactive-section" id="interactive">
+      <h2 class="section-title">交互画布</h2>
+      <div class="cards-grid">
+        <div class="card" data-type="ripple">
+          <canvas class="card-canvas"></canvas>
+          <div class="card-info">
+            <h3 class="card-title">涟漪效应</h3>
+            <p class="card-description">点击创造水波纹扩散</p>
+          </div>
+        </div>
+        <div class="card" data-type="constellation">
+          <canvas class="card-canvas"></canvas>
+          <div class="card-info">
+            <h3 class="card-title">星座连线</h3>
+            <p class="card-description">移动鼠标观察星点连接</p>
+          </div>
+        </div>
+        <div class="card" data-type="fluid">
+          <canvas class="card-canvas"></canvas>
+          <div class="card-info">
+            <h3 class="card-title">流体模拟</h3>
+            <p class="card-description">拖拽产生流体轨迹</p>
+          </div>
+        </div>
+        <div class="card" data-type="fractal">
+          <canvas class="card-canvas"></canvas>
+          <div class="card-info">
+            <h3 class="card-title">分形树</h3>
+            <p class="card-description">观察递归生成的分形图案</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 波形可视化区域 -->
+    <section class="waveform-section" id="visual">
+      <h2 class="section-title">声波可视化</h2>
+      <canvas id="waveform-canvas"></canvas>
+      <div class="waveform-controls">
+        <button class="btn" onclick="changeWaveform('sine')">正弦波</button>
+        <button class="btn" onclick="changeWaveform('square')">方波</button>
+        <button class="btn" onclick="changeWaveform('triangle')">三角波</button>
+        <button class="btn" onclick="changeWaveform('random')">随机</button>
+      </div>
+    </section>
+
+    <!-- 3D 文字区域 -->
+    <section class="text-3d-section">
+      <div class="text-3d-container">
+        <div class="text-3d" id="text3d">晓雨</div>
+      </div>
+    </section>
+
+    <!-- 粒子流区域 -->
+    <section class="particle-flow-section">
+      <canvas id="flow-canvas"></canvas>
+      <div class="flow-title">追随鼠标的<br>光之轨迹</div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+      <div class="footer-content">
+        <h3 class="footer-title">CodeRains · 晓雨</h3>
+        <p class="footer-subtitle">写代码，做网页，也记下一些喜欢的事</p>
+        <div class="social-links">
+          <a href="https://github.com/BlackCoder0" class="social-link" target="_blank">G</a>
+          <a href="https://space.bilibili.com" class="social-link" target="_blank">B</a>
+          <a href="mailto:2943984952@qq.com" class="social-link">@</a>
+        </div>
+        <p style="font-size: 14px; color: rgba(250, 250, 250, 0.4);">
+          © 2025 CodeRains. Visual Lab Experiment.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ===== 工具函数 =====
+    function lerp(start, end, t) {
+      return start + (end - start) * t;
+    }
+
+    function distance(x1, y1, x2, y2) {
+      return Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+    }
+
+    // ===== 自定义光标 =====
+    const cursor = document.getElementById('custom-cursor');
+    const cursorTrail = document.getElementById('custom-cursor-trail');
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+    let trailX = 0, trailY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    document.addEventListener('mousedown', () => {
+      cursor.classList.add('active');
+    });
+
+    document.addEventListener('mouseup', () => {
+      cursor.classList.remove('active');
+    });
+
+    function updateCursor() {
+      cursorX = lerp(cursorX, mouseX, 0.15);
+      cursorY = lerp(cursorY, mouseY, 0.15);
+      trailX = lerp(trailX, mouseX, 0.08);
+      trailY = lerp(trailY, mouseY, 0.08);
+
+      cursor.style.transform = `translate(${cursorX - 12}px, ${cursorY - 12}px)`;
+      cursorTrail.style.transform = `translate(${trailX - 4}px, ${trailY - 4}px)`;
+
+      requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+
+    // ===== 英雄区粒子系统 =====
+    const heroCanvas = document.getElementById('particle-canvas');
+    const heroCtx = heroCanvas.getContext('2d');
+    let heroParticles = [];
+
+    function resizeHeroCanvas() {
+      heroCanvas.width = window.innerWidth;
+      heroCanvas.height = window.innerHeight;
+    }
+    resizeHeroCanvas();
+    window.addEventListener('resize', resizeHeroCanvas);
+
+    class HeroParticle {
+      constructor() {
+        this.x = Math.random() * heroCanvas.width;
+        this.y = Math.random() * heroCanvas.height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.radius = Math.random() * 2 + 1;
+        this.opacity = Math.random() * 0.5 + 0.3;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > heroCanvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > heroCanvas.height) this.vy *= -1;
+
+        // 鼠标交互
+        const dist = distance(this.x, this.y, mouseX, mouseY);
+        if (dist < 100) {
+          const angle = Math.atan2(this.y - mouseY, this.x - mouseX);
+          this.vx += Math.cos(angle) * 0.1;
+          this.vy += Math.sin(angle) * 0.1;
+        }
+
+        // 阻尼
+        this.vx *= 0.99;
+        this.vy *= 0.99;
+      }
+
+      draw() {
+        heroCtx.beginPath();
+        heroCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        heroCtx.fillStyle = `rgba(37, 99, 235, ${this.opacity})`;
+        heroCtx.fill();
+      }
+    }
+
+    // 初始化粒子
+    for (let i = 0; i < 100; i++) {
+      heroParticles.push(new HeroParticle());
+    }
+
+    function animateHeroParticles() {
+      heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+
+      heroParticles.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+
+      // 绘制连线
+      for (let i = 0; i < heroParticles.length; i++) {
+        for (let j = i + 1; j < heroParticles.length; j++) {
+          const dist = distance(
+            heroParticles[i].x, heroParticles[i].y,
+            heroParticles[j].x, heroParticles[j].y
+          );
+
+          if (dist < 150) {
+            heroCtx.beginPath();
+            heroCtx.moveTo(heroParticles[i].x, heroParticles[i].y);
+            heroCtx.lineTo(heroParticles[j].x, heroParticles[j].y);
+            heroCtx.strokeStyle = `rgba(37, 99, 235, ${(1 - dist / 150) * 0.2})`;
+            heroCtx.lineWidth = 1;
+            heroCtx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateHeroParticles);
+    }
+    animateHeroParticles();
+
+    // ===== 交互卡片系统 =====
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+      const canvas = card.querySelector('.card-canvas');
+      const ctx = canvas.getContext('2d');
+      const type = card.dataset.type;
+      let cardMouseX = 0, cardMouseY = 0;
+      let isHovering = false;
+
+      function resizeCardCanvas() {
+        canvas.width = card.offsetWidth;
+        canvas.height = card.offsetHeight;
+      }
+      resizeCardCanvas();
+      window.addEventListener('resize', resizeCardCanvas);
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        cardMouseX = e.clientX - rect.left;
+        cardMouseY = e.clientY - rect.top;
+        isHovering = true;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        isHovering = false;
+      });
+
+      // 涟漪效应
+      if (type === 'ripple') {
+        const ripples = [];
+
+        card.addEventListener('click', (e) => {
+          const rect = card.getBoundingClientRect();
+          ripples.push({
+            x: e.clientX - rect.left,
+            y: e.clientY - rect.top,
+            radius: 0,
+            maxRadius: Math.max(canvas.width, canvas.height),
+            opacity: 1
+          });
+        });
+
+        function animateRipple() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          ripples.forEach((ripple, index) => {
+            ripple.radius += 3;
+            ripple.opacity -= 0.01;
+
+            if (ripple.opacity <= 0) {
+              ripples.splice(index, 1);
+              return;
+            }
+
+            ctx.beginPath();
+            ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(37, 99, 235, ${ripple.opacity})`;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          });
+
+          requestAnimationFrame(animateRipple);
+        }
+        animateRipple();
+      }
+
+      // 星座连线
+      if (type === 'constellation') {
+        const stars = [];
+        for (let i = 0; i < 50; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3,
+            radius: Math.random() * 2 + 1
+          });
+        }
+
+        function animateConstellation() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          stars.forEach(star => {
+            star.x += star.vx;
+            star.y += star.vy;
+
+            if (star.x < 0 || star.x > canvas.width) star.vx *= -1;
+            if (star.y < 0 || star.y > canvas.height) star.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#2563eb';
+            ctx.fill();
+
+            if (isHovering) {
+              const dist = distance(star.x, star.y, cardMouseX, cardMouseY);
+              if (dist < 100) {
+                ctx.beginPath();
+                ctx.moveTo(star.x, star.y);
+                ctx.lineTo(cardMouseX, cardMouseY);
+                ctx.strokeStyle = `rgba(37, 99, 235, ${1 - dist / 100})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          });
+
+          requestAnimationFrame(animateConstellation);
+        }
+        animateConstellation();
+      }
+
+      // 流体模拟
+      if (type === 'fluid') {
+        const trail = [];
+        let isDragging = false;
+
+        card.addEventListener('mousedown', () => {
+          isDragging = true;
+          trail.length = 0;
+        });
+
+        card.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+
+        card.addEventListener('mousemove', (e) => {
+          if (isDragging) {
+            const rect = card.getBoundingClientRect();
+            trail.push({
+              x: e.clientX - rect.left,
+              y: e.clientY - rect.top,
+              life: 60
+            });
+
+            if (trail.length > 100) trail.shift();
+          }
+        });
+
+        function animateFluid() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          trail.forEach((point, index) => {
+            point.life--;
+            if (point.life <= 0) {
+              trail.splice(index, 1);
+              return;
+            }
+
+            const opacity = point.life / 60;
+            const radius = 20 * opacity;
+
+            const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius);
+            gradient.addColorStop(0, `rgba(37, 99, 235, ${opacity * 0.8})`);
+            gradient.addColorStop(1, `rgba(37, 99, 235, 0)`);
+
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+          });
+
+          requestAnimationFrame(animateFluid);
+        }
+        animateFluid();
+      }
+
+      // 分形树
+      if (type === 'fractal') {
+        function drawBranch(x, y, length, angle, depth) {
+          if (depth === 0) return;
+
+          const endX = x + length * Math.cos(angle);
+          const endY = y + length * Math.sin(angle);
+
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(endX, endY);
+          ctx.strokeStyle = `hsl(${200 + depth * 10}, 70%, 50%)`;
+          ctx.lineWidth = depth / 2;
+          ctx.stroke();
+
+          drawBranch(endX, endY, length * 0.7, angle - 0.5, depth - 1);
+          drawBranch(endX, endY, length * 0.7, angle + 0.5, depth - 1);
+        }
+
+        function animateFractal() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const time = Date.now() * 0.001;
+          const angle = -Math.PI / 2 + Math.sin(time) * 0.1;
+          drawBranch(canvas.width / 2, canvas.height, 80, angle, 10);
+          requestAnimationFrame(animateFractal);
+        }
+        animateFractal();
+      }
+    });
+
+    // ===== 波形可视化 =====
+    const waveCanvas = document.getElementById('waveform-canvas');
+    const waveCtx = waveCanvas.getContext('2d');
+    let waveType = 'sine';
+    let waveTime = 0;
+
+    function resizeWaveCanvas() {
+      waveCanvas.width = waveCanvas.offsetWidth;
+      waveCanvas.height = waveCanvas.offsetHeight;
+    }
+    resizeWaveCanvas();
+    window.addEventListener('resize', resizeWaveCanvas);
+
+    function changeWaveform(type) {
+      waveType = type;
+    }
+
+    function drawWaveform() {
+      waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
+      waveTime += 0.02;
+
+      const centerY = waveCanvas.height / 2;
+      const amplitude = waveCanvas.height / 3;
+
+      waveCtx.beginPath();
+      waveCtx.moveTo(0, centerY);
+
+      for (let x = 0; x < waveCanvas.width; x++) {
+        let y;
+        const freq = (x / waveCanvas.width) * Math.PI * 4 + waveTime;
+
+        switch (waveType) {
+          case 'sine':
+            y = Math.sin(freq) * amplitude;
+            break;
+          case 'square':
+            y = Math.sign(Math.sin(freq)) * amplitude;
+            break;
+          case 'triangle':
+            y = (Math.asin(Math.sin(freq)) / (Math.PI / 2)) * amplitude;
+            break;
+          case 'random':
+            y = (Math.random() - 0.5) * amplitude * 2;
+            break;
+        }
+
+        waveCtx.lineTo(x, centerY + y);
+      }
+
+      waveCtx.strokeStyle = '#fafafa';
+      waveCtx.lineWidth = 3;
+      waveCtx.stroke();
+
+      // 添加发光效果
+      waveCtx.shadowBlur = 20;
+      waveCtx.shadowColor = '#fafafa';
+      waveCtx.stroke();
+      waveCtx.shadowBlur = 0;
+
+      requestAnimationFrame(drawWaveform);
+    }
+    drawWaveform();
+
+    // ===== 3D 文字交互 =====
+    const text3d = document.getElementById('text3d');
+    let text3dRotateX = 0;
+    let text3dRotateY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      const rect = text3d.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      text3dRotateY = (e.clientX - centerX) / window.innerWidth * 30;
+      text3dRotateX = -(e.clientY - centerY) / window.innerHeight * 30;
+    });
+
+    function animate3DText() {
+      text3d.style.transform = `rotateX(${text3dRotateX}deg) rotateY(${text3dRotateY}deg)`;
+      requestAnimationFrame(animate3DText);
+    }
+    animate3DText();
+
+    // ===== 粒子流效果 =====
+    const flowCanvas = document.getElementById('flow-canvas');
+    const flowCtx = flowCanvas.getContext('2d');
+    const flowParticles = [];
+
+    function resizeFlowCanvas() {
+      flowCanvas.width = window.innerWidth;
+      flowCanvas.height = window.innerHeight;
+    }
+    resizeFlowCanvas();
+    window.addEventListener('resize', resizeFlowCanvas);
+
+    class FlowParticle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * flowCanvas.height;
+      }
+
+      reset() {
+        this.x = Math.random() * flowCanvas.width;
+        this.y = 0;
+        this.speed = Math.random() * 2 + 1;
+        this.size = Math.random() * 3 + 1;
+        this.hue = Math.random() * 60 + 180;
+      }
+
+      update() {
+        // 追随鼠标
+        const dx = mouseX - this.x;
+        const dy = mouseY - this.y;
+        const dist = distance(this.x, this.y, mouseX, mouseY);
+
+        if (dist < 200) {
+          this.x += dx * 0.03;
+          this.y += dy * 0.03;
+        }
+
+        this.y += this.speed;
+
+        if (this.y > flowCanvas.height) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        flowCtx.beginPath();
+        flowCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+
+        const gradient = flowCtx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2);
+        gradient.addColorStop(0, `hsla(${this.hue}, 100%, 70%, 1)`);
+        gradient.addColorStop(1, `hsla(${this.hue}, 100%, 50%, 0)`);
+
+        flowCtx.fillStyle = gradient;
+        flowCtx.fill();
+      }
+    }
+
+    for (let i = 0; i < 200; i++) {
+      flowParticles.push(new FlowParticle());
+    }
+
+    function animateFlowParticles() {
+      flowCtx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      flowCtx.fillRect(0, 0, flowCanvas.width, flowCanvas.height);
+
+      flowParticles.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+
+      requestAnimationFrame(animateFlowParticles);
+    }
+    animateFlowParticles();
+
+    // ===== 页面加载完成 =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+      }, 500);
+    });
+
+    // ===== 平滑滚动 =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开屏实验索引</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 18px;
+      margin-bottom: 48px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-number {
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 48px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #0a0a0a;
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .card-features {
+      font-size: 13px;
+      color: #999;
+      line-height: 1.5;
+    }
+
+    .instructions {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 24px;
+      color: white;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .instructions h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .instructions code {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .warning {
+      background: rgba(255, 200, 0, 0.2);
+      border: 1px solid rgba(255, 200, 0, 0.5);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+      color: white;
+      font-size: 14px;
+    }
+
+    .warning strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CodeRains 开屏实验</h1>
+    <p class="subtitle">四个不同风格的开屏动画方案</p>
+
+    <div class="warning">
+      <strong>⚠️ 重要提示</strong>
+      这些开屏需要通过 HTTP 服务器访问才能正常运行。请双击 <code>启动服务器.cmd</code> 启动本地服务器，然后访问 <code>http://127.0.0.1:4315</code>
+    </div>
+
+    <div class="cards">
+      <a href="comic-grid/" class="card">
+        <div class="card-number">1</div>
+        <div class="card-title">漫画分格开屏</div>
+        <div class="card-desc">3×3 分格逐步展开，像阅读漫画一样揭示画面</div>
+        <div class="card-features">
+          ✦ 格子逐个展开<br>
+          ✦ 点击格子重绘<br>
+          ✦ 格线呼吸效果
+        </div>
+      </a>
+
+      <a href="ink-diffusion/" class="card">
+        <div class="card-number">2</div>
+        <div class="card-title">墨水扩散开屏</div>
+        <div class="card-desc">从中心点放射扩散，配合右侧时间轴展示作品历程</div>
+        <div class="card-features">
+          ✦ 墨点放射扩散<br>
+          ✦ 点击触发扩散<br>
+          ✦ 作品时间轴
+        </div>
+      </a>
+
+      <a href="puzzle-assembly/" class="card">
+        <div class="card-number">3</div>
+        <div class="card-title">拼图重组开屏</div>
+        <div class="card-desc">60 个碎片从散落状态飞回原位，可拖拽交互</div>
+        <div class="card-features">
+          ✦ 碎片飞回归位<br>
+          ✦ 拖拽碎片回弹<br>
+          ✦ 网格呼吸效果
+        </div>
+      </a>
+
+      <a href="album-flip/" class="card">
+        <div class="card-number">4</div>
+        <div class="card-title">相册翻页开屏</div>
+        <div class="card-desc">封面翻开，线稿页翻至彩色页，模拟相册阅读体验</div>
+        <div class="card-features">
+          ✦ 3D 翻页效果<br>
+          ✦ 左右翻页切换<br>
+          ✦ 纸张纹理质感
+        </div>
+      </a>
+    </div>
+
+    <div class="instructions">
+      <h2>🚀 如何运行</h2>
+      <p>
+        1. 双击 <code>启动服务器.cmd</code> (Windows) 或 <code>启动服务器.sh</code> (Mac/Linux)<br>
+        2. 访问 <code>http://127.0.0.1:4315</code><br>
+        3. 点击上方卡片查看各个开屏方案
+      </p>
+    </div>
+  </div>
+</body>
+</html>

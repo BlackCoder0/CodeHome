@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阵雨 / 开屏对照</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0b1423;min-height:100%}
+body{margin:0;padding:5vw 3vw;background:#0b1423;color:#e9f4ff;font:14px/1.7 "Microsoft YaHei",sans-serif}
+header,h2{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #334154;margin-bottom:3vw}
+h1{font-size:clamp(19px,3vw,34px)}
+button{border:1px solid #699dd5;border-radius:24px;background:#153457;color:white;padding:9px 15px;cursor:pointer}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+h2{font-size:16px;border-top:3px solid var(--tone);padding-top:12px}
+a{color:#afd4ff;font-size:12px;text-decoration:none}
+p{color:#aec0d4}
+div{position:relative;contain:strict;isolation:isolate;aspect-ratio:16/9;overflow:hidden;background:white}
+iframe{display:block;border:0;width:1280px;height:720px;}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>阵雨　/　开屏对照</h1><button>一起重播 ↻</button></header>
+<main>
+<section style="--tone:#ff4022"><h2>01　红色破风 <a target="_blank" href="../opening-lab-race-original-sketch/index.html#race">单独看 ↗</a></h2><div></div><p>归档配色的试映副本，描线已采用旧站的全画面随机分布。<a href="../opening-lab-race-v1-archive/index.html#race" target="_blank">原始归档 ↗</a></p></section>
+<section style="--tone:#59afff"><h2>02　蓝色破风 <a target="_blank" href="./index.html#race">单独看 ↗</a></h2><div></div><p>与红色试映版共用旧站描线方式，每次重播重新打散。保留人物显色与斜切转场。</p></section>
+<section style="--tone:#a1adbd"><h2>03　线上旧站 <a target="_blank" href="https://www.coderains.cn/">单独看 ↗</a></h2><div></div><p>直接展示已部署的 coderains.cn，包含灰底白线开屏与旧版首页。此栏需要联网。</p></section>
+</main>
+<script>
+const panels = document.querySelectorAll('section');
+const size = new ResizeObserver(entries => {
+  for (const entry of entries) entry.target.firstChild.style.zoom=entry.contentRect.width/1280;
+});
+function play(){
+  for(const panel of panels){
+    const frame=document.createElement('iframe');
+    frame.title=panel.querySelector('h2').textContent;
+    frame.src=panel.querySelector('a').href;
+    const box=panel.querySelector('div');
+    frame.style.zoom=box.clientWidth/1280;
+    box.replaceChildren(frame);
+    size.observe(box);
+  }
+}
+document.querySelector('button').onclick=play;
+play();
+</script></html>

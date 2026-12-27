@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>04 沙下 · CodeRains 开屏实验室</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { background: #e9dfcb; }
+    .sand-edge {
+      position: fixed; inset: 0; z-index: 5; pointer-events: none;
+      box-shadow: inset 0 0 120px rgba(70, 48, 18, .28);
+      transition: opacity 1s ease;
+    }
+    .sand-edge.is-on { opacity: 0; }
+  </style>
+</head>
+<body class="theme-light">
+  <canvas id="cv" class="stage-canvas" aria-label="沙下：沙面上刻着线稿，推开沙子露出底下的彩色插画"></canvas>
+  <div class="sand-edge" id="edge" aria-hidden="true"></div>
+
+  <header class="lab-hud">
+    <div class="lab-badge"><span class="lab-no">04</span><span class="lab-name">沙下</span><span class="lab-sub">UNDER THE SAND</span></div>
+    <nav class="lab-actions">
+      <button id="btn-replay" class="lab-btn" type="button">重新盖上</button>
+      <button id="btn-enter" class="lab-btn lab-btn--primary" type="button">进入站点 ↓</button>
+      <a class="lab-btn" href="index.html">全部方案</a>
+    </nav>
+  </header>
+
+  <div class="hero-title" id="heroTitle" aria-hidden="true">
+    <p class="kicker">CODERAINS · 04 沙下</p>
+    <h1>CodeRains <span>晓雨</span></h1>
+    <p>写代码，做网页，也记下一些喜欢的事。</p>
+  </div>
+
+  <button class="lab-cta" id="btn-sweep" type="button">扫开沙面<small>OR PUSH IT WITH YOUR HAND</small></button>
+  <p class="lab-hint" id="hint">抹开沙子，或<b>按住拖动</b>推着沙粒走；底下藏着一幅彩色的画</p>
+
+  <script src="shared.js"></script>
+  <script src="sand.js"></script>
+</body>
+</html>

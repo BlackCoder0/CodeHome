@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相册翻页开屏 - CodeRains</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+      background: #2a2520;
+      cursor: none;
+      perspective: 1500px;
+    }
+
+    #custom-cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+
+    #opening-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #2a2520;
+      transition: opacity 0.8s ease;
+    }
+
+    #opening-container.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #album-wrapper {
+      position: relative;
+      width: 90vw;
+      max-width: 1200px;
+      aspect-ratio: 16 / 10;
+      transform-style: preserve-3d;
+    }
+
+    #album-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .page-indicator {
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .page-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .page-dot.active {
+      background: rgba(255, 255, 255, 0.9);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 20;
+    }
+
+    .nav-button.show {
+      opacity: 1;
+    }
+
+    .nav-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .nav-prev {
+      left: -70px;
+    }
+
+    .nav-next {
+      right: -70px;
+    }
+
+    #enter-button {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #000;
+      border: none;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 100;
+      letter-spacing: 0.5px;
+    }
+
+    #enter-button.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #enter-button:hover {
+      background: #fff;
+      transform: translateX(-50%) translateY(-4px);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+    }
+
+    #website-content {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fafafa;
+      color: #0a0a0a;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      z-index: 50;
+    }
+
+    #website-content.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .content-wrapper {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .content-wrapper h1 {
+      font-size: clamp(32px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #0a0a0a 0%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .content-wrapper p {
+      font-size: clamp(16px, 2.5vw, 24px);
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .replay-btn {
+      padding: 12px 32px;
+      background: #0a0a0a;
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .replay-btn:hover {
+      background: #3b82f6;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .nav-button {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      .nav-prev {
+        left: 10px;
+      }
+
+      .nav-next {
+        right: 10px;
+      }
+
+      #enter-button {
+        bottom: 40px;
+        padding: 14px 40px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 自定义光标 -->
+  <div id="custom-cursor"></div>
+
+  <!-- 开屏容器 -->
+  <div id="opening-container">
+    <div id="album-wrapper">
+      <canvas id="album-canvas"></canvas>
+
+      <button class="nav-button nav-prev" onclick="previousPage()">‹</button>
+      <button class="nav-button nav-next" onclick="nextPage()">›</button>
+
+      <div class="page-indicator">
+        <div class="page-dot active"></div>
+        <div class="page-dot"></div>
+        <div class="page-dot"></div>
+      </div>
+    </div>
+
+    <button id="enter-button">开始阅读</button>
+  </div>
+
+  <!-- 网站内容（模拟） -->
+  <div id="website-content">
+    <div class="content-wrapper">
+      <h1>CodeRains · 晓雨</h1>
+      <p>写代码，做网页，也记下一些喜欢的事</p>
+      <button class="replay-btn" onclick="replayOpening()">重播开屏</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== 自定义光标 =====
+    const cursor = document.getElementById('custom-cursor');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let cursorX = mouseX;
+    let cursorY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function updateCursor() {
+      cursorX += (mouseX - cursorX) * 0.2;
+      cursorY += (mouseY - cursorY) * 0.2;
+      cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+      requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+
+    // ===== 相册翻页开屏 =====
+    const canvas = document.getElementById('album-canvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('opening-container');
+    const wrapper = document.getElementById('album-wrapper');
+    const enterButton = document.getElementById('enter-button');
+    const websiteContent = document.getElementById('website-content');
+    const navButtons = document.querySelectorAll('.nav-button');
+    const pageDots = document.querySelectorAll('.page-dot');
+
+    let mainImg = null;
+    let canvasWidth, canvasHeight;
+    let currentPage = 0;
+    let totalPages = 3;
+    let animationState = 'loading'; // loading, cover, drawing, flipping, browsing
+    let edgeLines = [];
+    let drawnLines = 0;
+    let colorOpacity = 0;
+    let pageFlipProgress = 0;
+    let isFlipping = false;
+
+    // 相册页面配置
+    const pages = [
+      { type: 'cover', title: 'CodeRains', subtitle: '晓雨的作品集' },
+      { type: 'sketch', image: 'bg_big2.webp' },
+      { type: 'color', image: 'bg_big2.webp' }
+    ];
+
+    // 初始化
+    function init() {
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      mainImg = new Image();
+      mainImg.onload = () => {
+        processImage();
+        startAnimation();
+      };
+      mainImg.src = 'bg_big2.webp';
+
+      enterButton.addEventListener('click', enterWebsite);
+
+      // 触摸支持
+      let touchStartX = 0;
+      wrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+      });
+      wrapper.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].clientX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) nextPage();
+          else previousPage();
+        }
+      });
+    }
+
+    function resizeCanvas() {
+      const rect = wrapper.getBoundingClientRect();
+      canvasWidth = rect.width;
+      canvasHeight = rect.height;
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
+    }
+
+    function processImage() {
+      if (!mainImg) return;
+
+      // 创建临时画布提取边缘
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = canvasWidth;
+      tempCanvas.height = canvasHeight;
+      const tempCtx = tempCanvas.getContext('2d');
+
+      const imgAspect = mainImg.width / mainImg.height;
+      const canvasAspect = canvasWidth / canvasHeight;
+      let sx = 0, sy = 0, sWidth = mainImg.width, sHeight = mainImg.height;
+
+      if (imgAspect > canvasAspect) {
+        sWidth = mainImg.height * canvasAspect;
+        sx = (mainImg.width - sWidth) / 2;
+      } else {
+        sHeight = mainImg.width / canvasAspect;
+        sy = (mainImg.height - sHeight) / 2;
+      }
+
+      tempCtx.drawImage(mainImg, sx, sy, sWidth, sHeight, 0, 0, canvasWidth, canvasHeight);
+      const imageData = tempCtx.getImageData(0, 0, canvasWidth, canvasHeight);
+      const data = imageData.data;
+
+      edgeLines = extractEdges(data, canvasWidth, canvasHeight);
+    }
+
+    function extractEdges(data, width, height) {
+      const lines = [];
+      const threshold = 30;
+      const visited = new Set();
+
+      const getGray = (x, y) => {
+        const i = (y * width + x) * 4;
+        return data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+      };
+
+      for (let y = 1; y < height - 1; y += 2) {
+        for (let x = 1; x < width - 1; x += 2) {
+          const g = getGray(x, y);
+          const dx = getGray(x + 1, y) - g;
+          const dy = getGray(x, y + 1) - g;
+          const mag = Math.sqrt(dx * dx + dy * dy);
+
+          if (mag > threshold) {
+            const key = `${x},${y}`;
+            if (!visited.has(key)) {
+              const line = [];
+              traceLine(x, y, visited, line, width, height, data, threshold);
+              if (line.length >= 3) {
+                lines.push(line);
+              }
+            }
+          }
+        }
+      }
+
+      return lines.sort(() => Math.random() - 0.5);
+    }
+
+    function traceLine(x, y, visited, line, width, height, data, threshold) {
+      const stack = [[x, y]];
+      const getGray = (x, y) => {
+        const i = (y * width + x) * 4;
+        return data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+      };
+
+      while (stack.length && line.length < 50) {
+        const [cx, cy] = stack.pop();
+        const key = `${cx},${cy}`;
+
+        if (visited.has(key)) continue;
+
+        visited.add(key);
+        line.push([cx, cy]);
+
+        for (let dx = -1; dx <= 1; dx++) {
+          for (let dy = -1; dy <= 1; dy++) {
+            const nx = cx + dx;
+            const ny = cy + dy;
+            if (nx < 1 || nx >= width - 1 || ny < 1 || ny >= height - 1) continue;
+
+            const g = getGray(nx, ny);
+            const dX = getGray(nx + 1, ny) - g;
+            const dY = getGray(nx, ny + 1) - g;
+            const mag = Math.sqrt(dX * dX + dY * dY);
+
+            if (mag > threshold && !visited.has(`${nx},${ny}`)) {
+              stack.push([nx, ny]);
+            }
+          }
+        }
+      }
+    }
+
+    // 动画循环
+    function startAnimation() {
+      function animate() {
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        if (animationState === 'cover') {
+          drawCover();
+        } else if (animationState === 'drawing') {
+          drawSketchPage();
+          updateDrawing();
+        } else if (animationState === 'flipping') {
+          drawPageFlip();
+        } else if (animationState === 'browsing') {
+          drawCurrentPage();
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      setTimeout(() => {
+        animationState = 'cover';
+        setTimeout(() => {
+          startCoverFlip();
+        }, 1500);
+      }, 300);
+    }
+
+    function drawCover() {
+      // 绘制相册封面
+      ctx.fillStyle = '#8b7355';
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+      // 纹理效果
+      for (let i = 0; i < 100; i++) {
+        const x = Math.random() * canvasWidth;
+        const y = Math.random() * canvasHeight;
+        const size = Math.random() * 2;
+        ctx.fillStyle = `rgba(0, 0, 0, ${Math.random() * 0.1})`;
+        ctx.fillRect(x, y, size, size);
+      }
+
+      // 标题
+      ctx.fillStyle = '#f5f5dc';
+      ctx.font = `${canvasHeight * 0.08}px serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText('CodeRains', canvasWidth / 2, canvasHeight / 2 - canvasHeight * 0.05);
+
+      ctx.font = `${canvasHeight * 0.04}px sans-serif`;
+      ctx.fillText('晓雨的作品集', canvasWidth / 2, canvasHeight / 2 + canvasHeight * 0.05);
+
+      // 装饰边框
+      ctx.strokeStyle = '#f5f5dc';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(canvasWidth * 0.1, canvasHeight * 0.15, canvasWidth * 0.8, canvasHeight * 0.7);
+    }
+
+    function startCoverFlip() {
+      isFlipping = true;
+      pageFlipProgress = 0;
+
+      function flipCover() {
+        pageFlipProgress += 0.015;
+
+        if (pageFlipProgress >= 1) {
+          pageFlipProgress = 1;
+          isFlipping = false;
+          currentPage = 1;
+          animationState = 'drawing';
+          drawnLines = 0;
+        } else {
+          requestAnimationFrame(flipCover);
+        }
+      }
+      flipCover();
+    }
+
+    function drawPageFlip() {
+      // 简化的翻页效果
+      const angle = pageFlipProgress * Math.PI;
+
+      ctx.save();
+      ctx.translate(canvasWidth / 2, 0);
+      ctx.scale(Math.cos(angle), 1);
+      ctx.translate(-canvasWidth / 2, 0);
+
+      if (angle < Math.PI / 2) {
+        drawCover();
+      } else {
+        drawPaperBackground();
+        ctx.globalAlpha = 0.3;
+        drawSketchLines();
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.restore();
+    }
+
+    function updateDrawing() {
+      drawnLines += 3;
+
+      if (drawnLines >= edgeLines.length) {
+        drawnLines = edgeLines.length;
+        setTimeout(() => {
+          startColoring();
+        }, 500);
+      }
+    }
+
+    function startColoring() {
+      function fadeInColor() {
+        colorOpacity += 0.02;
+
+        if (colorOpacity >= 1) {
+          colorOpacity = 1;
+          animationState = 'browsing';
+          currentPage = 2;
+          updatePageIndicator();
+          navButtons.forEach(btn => btn.classList.add('show'));
+          enterButton.classList.add('show');
+        } else {
+          requestAnimationFrame(fadeInColor);
+        }
+      }
+      fadeInColor();
+    }
+
+    function drawSketchPage() {
+      drawPaperBackground();
+      drawSketchLines();
+      drawPageBorder();
+    }
+
+    function drawPaperBackground() {
+      // 纸张背景
+      ctx.fillStyle = '#f9f7f1';
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+      // 纸张纹理
+      ctx.globalAlpha = 0.03;
+      for (let i = 0; i < 200; i++) {
+        const x = Math.random() * canvasWidth;
+        const y = Math.random() * canvasHeight;
+        const size = Math.random() * 1.5;
+        ctx.fillStyle = `rgba(100, 80, 60, 1)`;
+        ctx.fillRect(x, y, size, size);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawSketchLines() {
+      ctx.strokeStyle = 'rgba(60, 60, 60, 0.9)';
+      ctx.lineWidth = 1;
+      ctx.lineCap = 'round';
+
+      for (let i = 0; i < drawnLines && i < edgeLines.length; i++) {
+        const line = edgeLines[i];
+        ctx.beginPath();
+        line.forEach((point, idx) => {
+          if (idx === 0) ctx.moveTo(point[0], point[1]);
+          else ctx.lineTo(point[0], point[1]);
+        });
+        ctx.stroke();
+      }
+    }
+
+    function drawPageBorder() {
+      // 相册页边框
+      ctx.strokeStyle = 'rgba(139, 115, 85, 0.3)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(canvasWidth * 0.05, canvasHeight * 0.05, canvasWidth * 0.9, canvasHeight * 0.9);
+    }
+
+    function drawCurrentPage() {
+      drawPaperBackground();
+
+      if (currentPage === 1) {
+        drawSketchLines();
+      } else if (currentPage === 2) {
+        // 绘制彩色图像
+        if (mainImg) {
+          ctx.globalAlpha = colorOpacity;
+
+          const imgAspect = mainImg.width / mainImg.height;
+          const canvasAspect = canvasWidth / canvasHeight;
+          let sx = 0, sy = 0, sWidth = mainImg.width, sHeight = mainImg.height;
+
+          if (imgAspect > canvasAspect) {
+            sWidth = mainImg.height * canvasAspect;
+            sx = (mainImg.width - sWidth) / 2;
+          } else {
+            sHeight = mainImg.width / canvasAspect;
+            sy = (mainImg.height - sHeight) / 2;
+          }
+
+          ctx.drawImage(mainImg, sx, sy, sWidth, sHeight, 0, 0, canvasWidth, canvasHeight);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      drawPageBorder();
+
+      // 添加页面标注
+      ctx.fillStyle = 'rgba(100, 80, 60, 0.6)';
+      ctx.font = `${canvasHeight * 0.025}px serif`;
+      ctx.textAlign = 'center';
+      const labels = ['', '线稿', '赛车服 · 2024'];
+      ctx.fillText(labels[currentPage] || '', canvasWidth / 2, canvasHeight * 0.95);
+    }
+
+    function updatePageIndicator() {
+      pageDots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentPage);
+      });
+    }
+
+    function previousPage() {
+      if (currentPage > 0 && !isFlipping && animationState === 'browsing') {
+        currentPage--;
+        updatePageIndicator();
+      }
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages - 1 && !isFlipping && animationState === 'browsing') {
+        currentPage++;
+        updatePageIndicator();
+      }
+    }
+
+    function enterWebsite() {
+      // 翻页进入网站
+      isFlipping = true;
+      let flipProgress = 0;
+
+      function flipToWebsite() {
+        flipProgress += 0.02;
+        const angle = flipProgress * Math.PI;
+
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        ctx.save();
+        ctx.translate(canvasWidth / 2, 0);
+        ctx.scale(Math.cos(angle), 1);
+        ctx.translate(-canvasWidth / 2, 0);
+
+        if (angle < Math.PI / 2) {
+          ctx.globalAlpha = 1 - flipProgress;
+          drawCurrentPage();
+        } else {
+          ctx.fillStyle = '#fafafa';
+          ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+          ctx.fillStyle = '#0a0a0a';
+          ctx.font = `${canvasHeight * 0.08}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText('CodeRains', canvasWidth / 2, canvasHeight / 2);
+        }
+
+        ctx.restore();
+
+        if (flipProgress < 1) {
+          requestAnimationFrame(flipToWebsite);
+        } else {
+          container.classList.add('fade-out');
+          setTimeout(() => {
+            websiteContent.classList.add('show');
+          }, 400);
+        }
+      }
+
+      flipToWebsite();
+    }
+
+    function replayOpening() {
+      websiteContent.classList.remove('show');
+      container.classList.remove('fade-out');
+      enterButton.classList.remove('show');
+      navButtons.forEach(btn => btn.classList.remove('show'));
+
+      setTimeout(() => {
+        currentPage = 0;
+        drawnLines = 0;
+        colorOpacity = 0;
+        pageFlipProgress = 0;
+        isFlipping = false;
+        updatePageIndicator();
+
+        animationState = 'cover';
+        setTimeout(() => {
+          startCoverFlip();
+        }, 1500);
+      }, 100);
+    }
+
+    // 启动
+    init();
+  </script>
+</body>
+</html>
