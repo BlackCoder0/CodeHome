@@ -1,5 +1,7 @@
 # 晓雨 - CodeRains
 
+所有页面与副本从 [项目总索引](design-samples/project-index/index.html) 查找。附 [盘点报告](design-samples/project-index/REPORT.md)，区分完整阶段成果、当前独立开屏、历史实验、参考和构建产物。
+
 改版阶段成果：[当前预览入口](design-samples/index-extended/index.html?view=continuous) · [实验工作台](design-samples/index.html) · [目录与维护约定](design-samples/README.md)
 
 > 大家好，欢迎来到晓雨 | CodeRains，一个纯前端的个人网站，也是我的小小休憩之处。

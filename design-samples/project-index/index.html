@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeRains 项目总索引</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="index.css">
+<body>
+<header class="top"><a href="#home" class="brand">CodeRains <span>项目总索引</span></a><a href="../index-extended/index.html?view=continuous">完整阶段页 ↗</a></header>
+<main id="home">
+<section class="intro"><p class="eyebrow">页面、实验与副本清单</p><h1>先知道在哪，再继续做。</h1><p>完整网站、当前开屏、历史实验和说明文档分开查找。内容相同的文件可以合并查看，原文件仍按原路径保存。</p><div id="stats"></div><small id="scan"></small></section>
+<section aria-labelledby="entry-title"><div class="sectionhead"><h2 id="entry-title">常用入口</h2><p>“独立试验”尚未接入完整网站。</p></div><div class="pins" id="pins"></div></section>
+<section class="map" aria-labelledby="map-title"><h2 id="map-title">这些目录分别装了什么</h2><div class="mapgrid">
+<article><h3>完整网站与旧站</h3><p><code>src/</code> 是旧站 Next.js 源码，<code>docs/</code> 是静态构建产物。<code>design-samples/index-extended/</code> 是目前完整改版阶段页，使用旧站风格开屏。</p></article>
+<article><h3>当前开屏与评审</h3><p><code>opening-pixel-crossing/</code> 是正在修改的四阶灰穿镜副本。<code>opening-research/</code> 收纳四版评审、视频与八组开屏研究，并不表示最终采用。</p></article>
+<article><h3>组件与早期原型</h3><p><code>decision-sample/</code> 内的电脑、书本、吊灯被阶段页实际引用。<code>CODEX升级</code>、<code>CODEX升级2</code>、<code>CLAUDE升级</code>、<code>DS升级</code> 保存海洋、潜艇、字符、角色与联系区等方向。</p></article>
+<article><h3>Canvas 与独立副本</h3><p><code>prototypes/01–16</code> 是按轮次保留的评审快照。仓库旁的 <code>CodeHome-independent-replicas/</code> 含工作副本和独立实验。主仓库、worktree、独立文件可能保存相同内容。</p></article>
+</div></section>
+<section id="browse" aria-labelledby="browse-title"><div class="sectionhead"><h2 id="browse-title">全部内容</h2><button id="reset">清空筛选</button></div>
+<div class="controls"><label class="search">搜索<input id="search" type="search" placeholder="标题、路径、内容说明，例如 便签、穿镜、潜艇" autocomplete="off"></label>
+<div class="filters"><label>内容类型<select id="category"><option value="">全部类型</option></select></label><label>保存位置<select id="workspace"><option value="">全部位置</option></select></label><label>状态<select id="state"><option value="">全部状态</option></select></label><label>目录组<select id="group"><option value="">全部目录</option></select></label></div>
+<div class="options"><label><input id="dedup" type="checkbox" checked> 合并字节完全相同的副本</label><label><input id="aux" type="checkbox"> 包含参考、许可与旧站构建输出</label></div></div>
+<p id="count" aria-live="polite"></p><div id="list"></div><div class="pages"><button id="prev">上一页</button><span id="paging"></span><button id="next">下一页</button></div>
+</section>
+<details class="notes"><summary>盘点范围与使用说明</summary><p>盘点了桌面下主项目、独立副本总目录和旧集成工作区的 HTML、Markdown、最终评审 MP4 及 Next.js 页面源码。跳过依赖、工具缓存、构建脚本内部文件和录屏原片。文件说明依据标题、目录及会话中已明确的用途，不能据此推断历史方案已采用。</p><p>“完全相同”按文件内容 SHA-256 判断，仅合并字节一致的文件。标题相同但内容不同的文件继续单列。相同文件旁的“查看副本”可列出全部保存位置。</p><p>HTTP 模式可直接打开 4412 当前工作副本中的页面。主仓库其他目录及仓库外文件请使用本地索引，或复制路径到浏览器。为保留原服务的访问范围，本次未开放额外文件目录。</p><p>文件清单是一次盘点快照。新增方案后，从主项目运行 <code>python scripts/build-project-catalog.py</code> 更新数据。脚本同时同步运行工作副本中的索引文件。</p><p><a id="local-index">打开本地索引</a>　<a href="REPORT.md">盘点说明</a>　<a href="inventory.json" download>下载完整文件清单</a></p><div id="roots"></div></details>
+<footer>本次仅建立目录与入口，不移动、删除或替换现有实验。<span id="toast" role="status"></span></footer>
+</main>
+<dialog id="detail"><div class="dialoghead"><h2 id="detail-title">文件详情</h2><button id="close" aria-label="关闭详情">×</button></div><div id="detail-content"></div></dialog>
+<script src="catalog.js"></script><script src="index.js"></script>
+</body></html>
