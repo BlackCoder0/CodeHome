@@ -27,11 +27,9 @@ function links(r){
 const active=records.filter(r=>r.path.includes('/'+(data.activeWorkspaceName||'hybrid-4411-desktop-4401-books-4397-lamp-4411')+'/'))
 const find=s=>active.find(r=>r.path.endsWith(s))||records.find(r=>r.path.endsWith(s))
 const pinData=[
-['描线四版临时比较','固定快照比较初版、首次接入、局部补线，以及初版逻辑加炭笔补发。','/opening-line-compare/index.html','临时描线评审'],
-['完整新版阶段成果','包含开屏、电脑与便签墙、书架阅读、追番、角色、联系与留言。','/design-samples/index-extended/index.html','完整阶段基线'],
-['当前四阶灰开屏','去噪人物与新黑白背景，保留穿镜。它保留为独立试验，完整阶段页已另行接入。','/design-samples/opening-pixel-crossing/index.html','已另行接入整站'],
-['四版开屏评审','金线、白纸厚裱、破风加穿镜、悬空长幅。','/opening-four-review/index.html','对照评审'],
-['三版操作视频','约 57 秒，完整开场、快速交互、穿镜进入正文。','/opening-four-review/video/index.html','1080p 无声视频'],
+['完整新版阶段成果','已接入当前第四版四阶灰破风与穿镜，包含电脑、便签墙、书架阅读及其余整站内容。','/design-samples/index-extended/index.html','当前使用'],
+['当前开屏来源快照','原站逻辑、炭笔补发、眼部清理，07 保持原样。完整网站请从阶段成果进入。','/opening-line-compare/snapshots/v4.html','已接入阶段成果'],
+['开屏与比较页历史归档','旧比较页、视频、独立实验和接入备份按用途集中收纳，原地址继续有效。','/opening-history/index.html','历史入口']
 ]
 for(const [title,desc,suffix,state] of pinData){
  const r=find(suffix),url=r?target(r):null

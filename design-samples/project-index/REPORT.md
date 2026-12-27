@@ -1,16 +1,17 @@
 # CodeRains 页面与副本盘点
 
-盘点时间为 2026-12-27T21:45:18+08:00。本次保存现有文件与路径，未选择新方案覆盖阶段成果。
+盘点时间为 2026-12-27T22:44:01+08:00。本次保存现有文件与路径，当前第四版已接入完整阶段成果。其余开屏按历史对照与备份整理。
 
-共收录 1053 个实体文件，按 SHA-256 区分为 450 组内容，另有 603 份字节相同副本。标题相同、内容不同的文件不合并。
+共收录 1063 个实体文件，按 SHA-256 区分为 457 组内容，另有 606 份字节相同副本。标题相同、内容不同的文件不合并。
 
 ## 当前应从哪里进入
 
 | 用途 | 位置 | 内容与边界 |
 | --- | --- | --- |
 | 全部入口 | [总索引](index.html) | 搜索全部清单并查看相同内容的保存位置 |
-| 完整阶段成果 | [index-extended](../index-extended/index.html?view=continuous) | 当前完整网站改版，电脑、便签、书本、角色与联系等全页面，保留旧站风格开屏 |
-| 当前独立开屏 | [四阶灰穿镜](../opening-pixel-crossing/index.html) | 仅存在工作副本的未提交试验，尚未接入完整网站 |
+| 完整阶段成果 | [index-extended](../index-extended/index.html?view=continuous) | 当前完整网站改版，电脑、便签、书本、角色与联系等全页面，已接入第四版四阶灰破风与穿镜 |
+| 当前开屏来源 | [第四版来源快照](../opening-line-compare/snapshots/v4.html) | 已接入完整阶段页，独立页用于参照 |
+| 历史集中入口 | [开屏与比较页归档](../opening-history/index.html) | 其余实验、对照、视频与备份，原 URL 保留 |
 | 先前开屏 | [网点版备份](../opening-pixel-crossing-dither/index.html) | 先前像素化版本，人物带规则网点 |
 | 四版对比 | [四版评审](../opening-research/experiments/opening-four-review/index.html) | 金线显影、白纸厚裱、破风加穿镜、悬空长幅 |
 | 视频 | [三版交互视频](../opening-research/experiments/opening-four-review/video/index.html) | 前三版开场与操作视频 |
@@ -19,7 +20,7 @@
 ## 仓库与独立副本的关系
 
 - D:/桌面/CodeHome 是主 Git 工作区，当前分支 dev/ocean-redesign。
-- CodeHome-independent-replicas/hybrid-4411-desktop-4401-books-4397-lamp-4411 是运行中的开发 worktree，4412 当前从此处提供网站页面。最近两轮四阶灰开屏修改位于这里。
+- CodeHome-independent-replicas/hybrid-4411-desktop-4401-books-4397-lamp-4411 是运行中的开发 worktree，4412 当前从此处提供网站页面。当前阶段页和开屏在主项目与此工作副本同步保存。
 - CodeHome-integration-dev-ocean 是更早的集成 worktree，内容保留作历史，不能据目录名判断为最新。
 - CodeHome-independent-replicas 下 opening-* 目录是独立文件副本。部分已复制进 opening-research/experiments，原路径继续保留。
 - full-redesign-preview、full-redesign-experiment、V1-project-preview-options 是更早的整站或项目区副本，采用状态待确认。
@@ -28,11 +29,11 @@
 
 | 分类 | 文件数 |
 | --- | --- |
-| 其他页面 | 97 |
-| 说明与总结 | 191 |
+| 其他页面 | 99 |
+| 说明与总结 | 195 |
 | 模块与专题实验 | 123 |
 | 参考与许可 | 233 |
-| 开屏实验 | 121 |
+| 开屏实验 | 125 |
 | 整站与布局 | 68 |
 | 视频 | 3 |
 | 旧站构建输出 | 30 |
@@ -67,9 +68,9 @@
 
 ## 按保存位置统计
 
-- 主项目共 382 个文件。
+- 主项目共 389 个文件。
 - 独立副本共 107 个文件。
-- 工作副本共 353 个文件。
+- 工作副本共 356 个文件。
 - 旧集成工作区共 211 个文件。
 
 ## 查看限制与更新
@@ -82,4 +83,4 @@ HTTP 页面只提供 4412 当前工作副本的既有可访问入口。其他目
 
 扫描跳过 node_modules、.next、_next、.git、.local-tools、临时下载、自动化配置模板、scratch、录屏原片等目录。包含 docs 中的 HTML，但跳过其中的 _next 运行资源。未纳入 MP4 参考影片，只纳入本轮评审最终视频。
 
-在主项目运行 python scripts/build-project-catalog.py 重新生成数据。本次仅建立索引和说明，没有删除、合并或移动原文件，也没有执行 Git 提交和推送。
+在主项目运行 python scripts/build-project-catalog.py 重新生成数据。本次接入当前第四版开屏，并按用途整理历史入口与说明。原实验文件和路径保留，本轮尚未提交 Git。

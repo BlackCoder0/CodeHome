@@ -5,7 +5,7 @@
 @media(max-width:900px){main{grid-template-columns:1fr}.screen{height:350px;min-height:0}.bar{min-height:0}.note{min-height:0}.solo .screen{min-height:550px}header{padding:15px}.tabs{padding:12px 15px 0}main{padding:12px 15px}.history{margin-inline:15px}}
 </style>
 <body>
-<header><a href="../project-index/index.html">返回项目总索引</a><h1>四阶灰开屏 · 描线临时比较</h1><p>四份独立快照，比较绘制顺序、笔宽、颗粒和局部补线。并排模式以同一桌面尺寸缩放，单版模式按当前窗口尺寸重排。</p><div class="toolbar"><button id="grid" aria-pressed="true">四版并排</button><button id="solo" aria-pressed="false">单版放大</button><button id="replay">同时重播四版</button><button id="current">重播所选版</button></div></header>
+<header><a href="../project-index/index.html">返回项目总索引</a><h1>描线历史对照 · 已归档</h1><p><a href="../index-extended/index.html?view=continuous">打开当前完整阶段成果</a>　<a href="../opening-history/index.html">返回开屏实验归档</a></p><p>四份独立快照，比较绘制顺序、笔宽、颗粒和局部补线。并排模式以同一桌面尺寸缩放，单版模式按当前窗口尺寸重排。</p><div class="toolbar"><button id="grid" aria-pressed="true">四版并排</button><button id="solo" aria-pressed="false">单版放大</button><button id="replay">同时重播四版</button><button id="current">重播所选版</button></div></header>
 <div class="toolbar" style="padding:0 24px"><button id="freeze">暂停四版</button><button id="play">继续四版</button><button id="step">前进 0.3%</button><label style="display:flex;align-items:center;gap:12px;flex:1;min-width:250px">描线进度 <input id="scrub" aria-label="描线完成比例" type="range" min="0" max="1000" value="0" style="flex:1"><output id="percent" style="min-width:50px">0%</output></label></div>
 <nav class="tabs" aria-label="选择版本"></nav><main></main>
 <p class="hint">拖动进度条会让四版停在同一描线完成比例，100% 为完整线稿。暂停可定格当前演出，继续会从当前位置播放。进度条按笔画数量计算，各版所需时间不同。每次重播会重新随机排序。</p>
@@ -15,12 +15,12 @@ const versions=[
 ['最初独立版','完全打散笔画，原笔宽，无炭笔颗粒；成图切为四阶灰。'],
 ['首次整站接入版','完全随机顺序，提速、加粗并加入炭笔颗粒。'],
 ['当前局部补线版','旧站采样与排序，每帧三笔、偶尔四笔，仅补脸左侧头发。'],
-['原站逻辑 · 炭笔补发','对照指定 LoadingCanvas 源码，按视口 cover 采样、八邻域追踪、原站随机排序，每帧三笔；保留炭笔笔触和局部补发。']
+['原站逻辑 · 炭笔补发（已接入）','当前阶段开屏的来源快照。原站描线逻辑、炭笔笔触、局部补发和眼部清理；07 保持原样。']
 ]
 let current=3
 versions.forEach(([title,note],i)=>{
 const button=document.createElement('button');button.textContent=(i+1)+'　'+title;button.onclick=()=>choose(i);document.querySelector('.tabs').append(button)
-const panel=document.createElement('section');panel.className='panel';panel.innerHTML='<div class="bar"><strong>'+(i+1)+'　'+title+'</strong><a target="_blank" rel="noopener" href="snapshots/v'+(i+1)+'.html">单独打开 ↗</a></div><div class="screen"><iframe title="'+title+'" src="snapshots/v'+(i+1)+'.html?rev=reference8"></iframe></div><p class="note">'+note+'</p>';document.querySelector('main').append(panel)
+const panel=document.createElement('section');panel.className='panel';panel.innerHTML='<div class="bar"><strong>'+(i+1)+'　'+title+'</strong><a target="_blank" rel="noopener" href="snapshots/v'+(i+1)+'.html">单独打开 ↗</a></div><div class="screen"><iframe title="'+title+'" src="snapshots/v'+(i+1)+'.html?rev=stage-v4-1"></iframe></div><p class="note">'+note+'</p>';document.querySelector('main').append(panel)
 })
 const frames=[...document.querySelectorAll('iframe')],panels=[...document.querySelectorAll('.panel')]
 function choose(i){current=i;panels.forEach((p,j)=>p.classList.toggle('active',i===j));[...document.querySelector('.tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
@@ -29,7 +29,7 @@ function layout(solo){document.body.classList.toggle('solo',solo);document.query
 let held=false,progress=versions.map(()=>0)
 function send(action,value){frames.forEach(f=>f.contentWindow.postMessage({type:'line-review',action,progress:value},location.origin))}
 function label(value){document.querySelector('#scrub').value=Math.round(value*1000);document.querySelector('#percent').textContent=(value*100).toFixed(1)+'%'}
-function replay(i){held=false;frames[i].src='snapshots/v'+(i+1)+'.html?rev=reference8&replay='+Date.now();progress[i]=0;label(0)}
+function replay(i){held=false;frames[i].src='snapshots/v'+(i+1)+'.html?rev=stage-v4-1&replay='+Date.now();progress[i]=0;label(0)}
 document.querySelector('#freeze').onclick=()=>{held=true;send('pause')}
 document.querySelector('#play').onclick=()=>{held=false;send('resume')}
 document.querySelector('#scrub').oninput=e=>{held=true;const value=e.target.value/1000;send('seek',value);label(value)}

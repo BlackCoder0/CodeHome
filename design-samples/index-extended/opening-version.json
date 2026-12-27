@@ -1,0 +1,11 @@
+{
+  "status": "current-stage-opening",
+  "source": "../opening-line-compare/snapshots/v4.html",
+  "source_sha256": "9aa10f9cbbeaea8660a4fbb31f9ea4d51f65345597643baae9f3e1437d611244",
+  "notes": [
+    "原站采样、排序、每帧三笔",
+    "炭笔笔触、局部补发、眼部两点清理",
+    "07 保持回退后的原样",
+    "整站接入只增加透明显示和受来源校验的宿主消息"
+  ]
+}

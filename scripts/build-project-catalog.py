@@ -10,12 +10,13 @@ HYBRID=SIBLINGS/'hybrid-4411-desktop-4401-books-4397-lamp-4411'
 ROOTS=[('main','主项目',MAIN),('copies','独立副本',SIBLINGS),('integration','旧集成工作区',MAIN.parent/'CodeHome-integration-dev-ocean')]
 SKIP={'.git','node_modules','.next','.local-tools','_next','__pycache__','.venv','.yarn','.agents','.claude','.spec-workflow','.codex-upstream-import-20261127','raw','_scratch'}
 EXPLAIN={
+'opening-history':'开屏与比较页历史归档。当前第四版已接入完整阶段成果，其余比较、视频、独立试验与备份按用途收纳，原 URL 保留。',
 'opening-line-compare':'四份描线固定快照的临时比较，包含并排、单版放大和同时重播。两种未保存中间状态仅说明，不重建。',
-'index-extended':'完整连续首页。包含电脑桌面、便签墙、书架阅读、追番、角色、联系与留言。旧站风格开屏仍为阶段基线。',
+'index-extended':'完整连续首页。包含电脑桌面、便签墙、书架阅读、追番、角色、联系与留言。当前已接入第四版四阶灰破风与穿镜。',
 'decision-sample':'电脑、书本与吊灯组件实验，也是当前完整阶段页的有效依赖。',
 'index-language':'早期黑白像素视觉语言与个人索引，不是当前完整阶段页。',
 'opening-pixel-crossing-dither':'黑白像素穿镜的网点版备份，人物带规则抖色颗粒。',
-'opening-pixel-crossing':'当前开屏独立实验。四阶灰实色人物、重新设计的黑白背景和穿镜转场，尚未接入完整网站。',
+'opening-pixel-crossing':'早期四阶灰去噪开屏副本。完整阶段页已采用描线比较第四版，本目录保留为历史。',
 'opening-crossing':'历史破风开屏与正文转场实验，含穿镜、冲线、入海。',
 'opening-lab':'蓝色赛车破风独立开屏与红蓝旧站对照。',
 'opening-lab-race-v1-archive':'红色破风早期版本归档。',
@@ -118,11 +119,16 @@ for key,label,root in ROOTS:
    if cat=='参考与许可':state='参考素材'
    if cat=='旧站构建输出':state='构建产物'
    if '/index-extended/index.html' in actual:state='完整阶段基线'
-   if '/opening-pixel-crossing/index.html' in actual:state='当前独立试验'
+   if '/opening-pixel-crossing/index.html' in actual:state='历史独立试验'
    if '/opening-pixel-crossing-dither/' in actual:state='先前备份'
    if 'opening-four-review' in actual:state='四版评审归档'
    if '/opening-research/' in actual and state=='历史 / 待确认':state='归档副本'
    if '/decision-sample/' in actual:state='阶段页依赖 / 组件'
+   if '/opening-line-compare/' in actual:state='历史描线对照'
+   if '/opening-line-compare/snapshots/v4.html' in actual:state='已接入来源快照';desc='当前阶段开屏的来源。原站描线逻辑、炭笔笔触、局部补发和眼部清理，07 保持原样。独立页正文属于演示。'
+   if '/index-extended/pixel-opening.html' in actual:state='当前阶段开屏';desc='已用于完整阶段成果的四阶灰破风与穿镜开屏，第四版来源。'
+   if '/opening-history/' in actual:state='历史归档入口'
+   if '/opening-history/backups/' in actual:state='接入前备份'
    rec={'id':len(records),'title':title,'path':actual,'relative':rel,'workspace':workspace,'root':key,'group':group,'category':cat,'state':state,'description':desc,'headings':headings,'hash':sha,'bytes':len(data),'modified':datetime.fromtimestamp(f.stat().st_mtime).strftime('%Y-%m-%d %H:%M'),'file':f.as_uri()}
    if ext=='.md':rec['excerpt']=txt[:16000]
    # HTTP links only target the file actually served from the active worktree.
@@ -152,7 +158,7 @@ encoded=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('</'
 (out/'inventory.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
 report=f"""# CodeRains 页面与副本盘点
 
-盘点时间为 {payload['generated']}。本次保存现有文件与路径，未选择新方案覆盖阶段成果。
+盘点时间为 {payload['generated']}。本次保存现有文件与路径，当前第四版已接入完整阶段成果。其余开屏按历史对照与备份整理。
 
 共收录 {stats['files']} 个实体文件，按 SHA-256 区分为 {stats['unique']} 组内容，另有 {stats['extraCopies']} 份字节相同副本。标题相同、内容不同的文件不合并。
 
@@ -161,8 +167,9 @@ report=f"""# CodeRains 页面与副本盘点
 | 用途 | 位置 | 内容与边界 |
 | --- | --- | --- |
 | 全部入口 | [总索引](index.html) | 搜索全部清单并查看相同内容的保存位置 |
-| 完整阶段成果 | [index-extended](../index-extended/index.html?view=continuous) | 当前完整网站改版，电脑、便签、书本、角色与联系等全页面，保留旧站风格开屏 |
-| 当前独立开屏 | [四阶灰穿镜](../opening-pixel-crossing/index.html) | 仅存在工作副本的未提交试验，尚未接入完整网站 |
+| 完整阶段成果 | [index-extended](../index-extended/index.html?view=continuous) | 当前完整网站改版，电脑、便签、书本、角色与联系等全页面，已接入第四版四阶灰破风与穿镜 |
+| 当前开屏来源 | [第四版来源快照](../opening-line-compare/snapshots/v4.html) | 已接入完整阶段页，独立页用于参照 |
+| 历史集中入口 | [开屏与比较页归档](../opening-history/index.html) | 其余实验、对照、视频与备份，原 URL 保留 |
 | 先前开屏 | [网点版备份](../opening-pixel-crossing-dither/index.html) | 先前像素化版本，人物带规则网点 |
 | 四版对比 | [四版评审](../opening-research/experiments/opening-four-review/index.html) | 金线显影、白纸厚裱、破风加穿镜、悬空长幅 |
 | 视频 | [三版交互视频](../opening-research/experiments/opening-four-review/video/index.html) | 前三版开场与操作视频 |
@@ -171,7 +178,7 @@ report=f"""# CodeRains 页面与副本盘点
 ## 仓库与独立副本的关系
 
 - D:/桌面/CodeHome 是主 Git 工作区，当前分支 dev/ocean-redesign。
-- CodeHome-independent-replicas/hybrid-4411-desktop-4401-books-4397-lamp-4411 是运行中的开发 worktree，4412 当前从此处提供网站页面。最近两轮四阶灰开屏修改位于这里。
+- CodeHome-independent-replicas/hybrid-4411-desktop-4401-books-4397-lamp-4411 是运行中的开发 worktree，4412 当前从此处提供网站页面。当前阶段页和开屏在主项目与此工作副本同步保存。
 - CodeHome-integration-dev-ocean 是更早的集成 worktree，内容保留作历史，不能据目录名判断为最新。
 - CodeHome-independent-replicas 下 opening-* 目录是独立文件副本。部分已复制进 opening-research/experiments，原路径继续保留。
 - full-redesign-preview、full-redesign-experiment、V1-project-preview-options 是更早的整站或项目区副本，采用状态待确认。
@@ -223,7 +230,7 @@ HTTP 页面只提供 4412 当前工作副本的既有可访问入口。其他目
 
 扫描跳过 node_modules、.next、_next、.git、.local-tools、临时下载、自动化配置模板、scratch、录屏原片等目录。包含 docs 中的 HTML，但跳过其中的 _next 运行资源。未纳入 MP4 参考影片，只纳入本轮评审最终视频。
 
-在主项目运行 python scripts/build-project-catalog.py 重新生成数据。本次仅建立索引和说明，没有删除、合并或移动原文件，也没有执行 Git 提交和推送。
+在主项目运行 python scripts/build-project-catalog.py 重新生成数据。本次接入当前第四版开屏，并按用途整理历史入口与说明。原实验文件和路径保留，本轮尚未提交 Git。
 """
 (out/'REPORT.md').write_text(report,encoding='utf8',newline='\n')
 # The preview service runs from the worktree, keep the same index available there.

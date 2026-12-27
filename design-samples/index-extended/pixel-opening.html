@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>晓雨 CodeRains · 像素破风</title>
+  <title>最初逻辑 · 炭笔补发试版</title>
 
 
 
@@ -307,7 +307,8 @@ html.in-intro {overflow:hidden;overscroll-behavior:none}
  .race-bar strong{font-size:11px;padding:6px}.race-tools{gap:7px}
  #top .race-tools #tones{padding:0 7px;font-size:11px}
 }
-@media(max-height:520px){.race-copy p{display:none}.race-copy h1{font-size:28px;margin-bottom:8px}.race-copy{bottom:4%}}</style><style>.race-hint{background:#141414;color:white}.race-copy{box-shadow:none}#top .race-enter{clip-path:none}.race-bar strong{padding:7px}.race-copy h1 span{display:none} @media(max-width:740px){.race-copy{box-shadow:4px 4px #141414;border:2px solid #141414}}</style><style>html,body{background:transparent!important}
+@media(max-height:520px){.race-copy p{display:none}.race-copy h1{font-size:28px;margin-bottom:8px}.race-copy{bottom:4%}}</style><style>.race-hint{background:#141414;color:white}.race-copy{box-shadow:none}#top .race-enter{clip-path:none}.race-bar strong{padding:7px}.race-copy h1 span{display:none} @media(max-width:740px){.race-copy{box-shadow:4px 4px #141414;border:2px solid #141414}}</style><style>.race-tools{display:none!important}</style><style>
+html,body{background:transparent!important}
 .masthead,#content,.skip-link{visibility:hidden!important}
 .race-tools{display:none!important}
 #top{background:transparent!important}
@@ -487,108 +488,143 @@ signature();
 // Distribution and tracing from src/components/LoadingCanvas.tsx (coderains.cn).
 // Keep its threshold, eight-neighbour DFS and minimum five-point strokes.
 function traceOriginal(source, width, height) {
-  const sampling = document.createElement('canvas');
-  const ratio = 1; // Match the legacy viewport-resolution stroke extraction.
-  sampling.width = Math.max(2, Math.round(width * ratio));
-  sampling.height = Math.max(2, Math.round(height * ratio));
-  const sw = sampling.width, sh = sampling.height;
-  const scale = sh / 1080, left = sw / 2 - 986 * scale;
-  const context = sampling.getContext('2d', { willReadFrequently: true });
-  context.drawImage(source, left, 0, 1920 * scale, sh);
-  const data = context.getImageData(0, 0, sw, sh).data;
-  const gray = new Float32Array(sw * sh);
-  for (let p = 0; p < gray.length; p++) {
-    const i = p * 4;
-    gray[p] = data[i] * .299 + data[i + 1] * .587 + data[i + 2] * .114;
-  }
-  const edges = new Uint8Array(gray.length);
-  for (let y = 1; y < sh - 1; y++) {
-    for (let x = 1; x < sw - 1; x++) {
-      const p = y * sw + x;
-      edges[p] = Math.hypot(gray[p + 1] - gray[p], gray[p + sw] - gray[p]) > 30;
-    }
-  }
-  const visited = new Uint8Array(gray.length), paths = [];
-  for (let y = 1; y < sh - 1; y++) {
-    for (let x = 1; x < sw - 1; x++) {
-      const first = y * sw + x;
-      if (!edges[first] || visited[first]) continue;
-      const stack = [first], points = [];
+  const sampling=document.createElement('canvas');
+  sampling.width=Math.max(2,Math.round(width));
+  sampling.height=Math.max(2,Math.round(height));
+  width=sampling.width;height=sampling.height;
+  const context=sampling.getContext('2d');
+  // Use the same centered cover crop as the reference component.
+  const imgAspect=source.width/source.height,canvasAspect=width/height;
+  let sx=0,sy=0,sWidth=source.width,sHeight=source.height;
+  if(imgAspect>canvasAspect){sWidth=source.height*canvasAspect;sx=(source.width-sWidth)/2;}
+  else{sHeight=source.width/canvasAspect;sy=(source.height-sHeight)/2;}
+  context.drawImage(source,sx,sy,sWidth,sHeight,0,0,width,height);
+  const data=context.getImageData(0,0,width,height).data;
+  function traceLine(x,y,visited,line,width,height,data,threshold) {
+      const stack = [[x, y]];
+
+      const getGray = (i) => data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+
       while (stack.length) {
-        const p = stack.pop();
-        if (visited[p]) continue;
-        visited[p] = 1;
-        const cx = p % sw, cy = Math.floor(p / sw);
-        points.push([(cx - left) / scale, cy / scale]);
+        const [cx, cy] = stack.pop();
+        const key = `${cx},${cy}`;
+        if (visited.has(key)) continue;
+
+        visited.add(key);
+        line.push([cx, cy]);
+
         for (let dx = -1; dx <= 1; dx++) {
           for (let dy = -1; dy <= 1; dy++) {
-            const nx = cx + dx, ny = cy + dy;
-            if (nx < 1 || nx >= sw - 1 || ny < 1 || ny >= sh - 1) continue;
-            const next = ny * sw + nx;
-            if (edges[next] && !visited[next]) stack.push(next);
+            const nx = cx + dx;
+            const ny = cy + dy;
+            if (nx < 1 || nx >= width - 1 || ny < 1 || ny >= height - 1) continue;
+            const ni = (ny * width + nx) * 4;
+            const g = getGray(ni);
+            const dX = getGray(ni + 4) - g;
+            const dY = getGray(ni + width * 4) - g;
+            const mag = Math.sqrt(dX * dX + dY * dY);
+            if (mag > threshold && !visited.has(`${nx},${ny}`)) {
+              stack.push([nx, ny]);
+            }
           }
         }
       }
-      if (points.length < 5) continue;
-      const path = new Path2D();
-      path.moveTo(...points[0]);
-      for (let i = 1; i < points.length; i++) {
-        const previous=points[i-1],point=points[i];
-        // DFS backtracking may jump to another branch; never draw across that gap.
-        if(Math.hypot(point[0]-previous[0],point[1]-previous[1])*scale>1.5)path.moveTo(...point);
-        else path.lineTo(...point);
-      }
-      paths.push(path);
-    }
+
   }
-  // Supplement only the missing hair beside the left side of the face.
-  // All other regions retain the original threshold and stroke renderer.
-  const hairArea = new Path2D('M758 386 L867 370 L900 429 L882 489 L874 548 L819 579 L779 540 L793 487 L747 466 Z');
-  const regionTest = document.createElement('canvas').getContext('2d');
-  const weak = new Uint8Array(gray.length);
-  for (let y=1;y<sh-1;y++) for(let x=1;x<sw-1;x++){
-    const p=y*sw+x;
-    const strength=Math.hypot(gray[p+1]-gray[p],gray[p+sw]-gray[p]);
-    const sx=(x-left)/scale,sy=y/scale;
-    weak[p]=strength>=11 && strength<=30 && regionTest.isPointInPath(hairArea,sx,sy) ? 1 : 0;
+      // 边缘提取为线段：基于灰度差
+      const threshold = 30;
+      const visited = new Set();
+      const lines = [];
+
+      const getGray = (i) => data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+
+      for (let y = 1; y < height - 1; y++) {
+        for (let x = 1; x < width - 1; x++) {
+          const i = (y * width + x) * 4;
+          const g = getGray(i);
+          const dx = getGray(i + 4) - g;
+          const dy = getGray(i + width * 4) - g;
+          const mag = Math.sqrt(dx * dx + dy * dy);
+          if (mag > threshold) {
+            const key = `${x},${y}`;
+            if (!visited.has(key)) {
+              const line = [];
+              traceLine(x, y, visited, line, width, height, data, threshold);
+              if (line.length >= 5) lines.push(line);
+            }
+          }
+        }
+      }
+
+
+  const scale=height/1080,left=width/2-960*scale;
+  const paths=lines.map(points=>{
+    const path=new Path2D();
+    path.moveTo((points[0][0]-left)/scale,points[0][1]/scale);
+    for(let i=1;i<points.length;i++)path.lineTo((points[i][0]-left)/scale,points[i][1]/scale);
+    path.scanOrder=points[0][1]*width+points[0][0];
+    return path;
+  });
+  const originalCount=paths.length;
+  // Only the missing hair receives low-contrast contours.
+  const sw=width,sh=height;
+  const gray=new Float64Array(width*height);
+  for(let i=0;i<gray.length;i++)gray[i]=getGray(i*4);
+  const hairArea=new Path2D('M758 386 L867 370 L900 429 L882 489 L874 548 L819 579 L779 540 L793 487 L747 466 Z');
+  const regionTest=document.createElement('canvas').getContext('2d');
+  const weak=new Uint8Array(gray.length);
+  for(let y=1;y<sh-1;y++)for(let x=1;x<sw-1;x++){
+    const p=y*sw+x,sx=(x-left)/scale,sy=y/scale;
+    if(!regionTest.isPointInPath(hairArea,sx,sy))continue;
+    const contrast=Math.hypot(gray[p+1]-gray[p],gray[p+sw]-gray[p]);
+    if(contrast>=11&&contrast<=30)weak[p]=1;
   }
   const seen=new Uint8Array(gray.length);
-  for(let y=1;y<sh-1;y++) for(let x=1;x<sw-1;x++){
+  const added=[];
+  for(let y=1;y<sh-1;y++)for(let x=1;x<sw-1;x++){
     const first=y*sw+x;
     if(!weak[first]||seen[first])continue;
-    const stack=[first],points=[];
-    let strongNeighbour=false;
+    const stack=[first];
+    let chain=[],last=-1;
+    const flush=()=>{
+      if(chain.length>=Math.max(7,Math.round(sh*.008))){
+        const path=new Path2D();
+        path.moveTo((chain[0]%sw-left)/scale,Math.floor(chain[0]/sw)/scale);
+        for(let i=1;i<chain.length;i++){
+          const p=chain[i];
+          path.lineTo((p%sw-left)/scale,Math.floor(p/sw)/scale);
+        }
+        path.scanOrder=chain[0];
+        added.push(path);
+      }
+      chain=[];
+    };
     while(stack.length){
       const p=stack.pop();
       if(seen[p])continue;
       seen[p]=1;
       const cx=p%sw,cy=Math.floor(p/sw);
-      points.push([(cx-left)/scale,cy/scale]);
+      if(last!==-1&&Math.hypot(cx-last%sw,cy-Math.floor(last/sw))>1.5)flush();
+      chain.push(p);last=p;
       for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
         const nx=cx+dx,ny=cy+dy;
         if(nx<1||nx>=sw-1||ny<1||ny>=sh-1)continue;
         const next=ny*sw+nx;
-        if(edges[next])strongNeighbour=true;
         if(weak[next]&&!seen[next])stack.push(next);
       }
     }
-    if(points.length<Math.max(9,Math.round(sh*.012)))continue;
-    // Keep fine structures attached to the main drawing, or substantial standalone strokes.
-    if(!strongNeighbour&&points.length<Math.max(20,sh*.035))continue;
-    const path=new Path2D();
-    path.moveTo(...points[0]);
-    for(let i=1;i<points.length;i++){
-      const a=points[i-1],b=points[i];
-      if(Math.hypot(b[0]-a[0],b[1]-a[1])*scale>1.5)path.moveTo(...b);
-      else path.lineTo(...b);
-    }
-    paths.push(path);
+    flush();
   }
-  return { paths, lineWidth: .65 / scale };
+  // Place supplementary paths at their scan position before the reference shuffle.
+  // This avoids forcing all hair additions to the tail of the unshuffled list.
+  paths.push(...added);
+  if(added.length)paths.sort((a,b)=>a.scanOrder-b.scanOrder);
+
+  return {paths,lineWidth:.65/scale,originalCount,supplementCount:added.length};
 }
 
 function shuffleOriginal(paths) {
-  // Preserve the deployed-source comparator, including its partially retained scan order.
+  // The exact comparator from LoadingCanvas.tsx, without radius or region priority.
   return paths.slice().sort(() => Math.random() - 0.5);
 }
 
@@ -600,8 +636,9 @@ const random = i => (Math.sin(i * 746.13) * 451.7 + 452) % 1;
 
 function lens(c, pic, t, aim) {
   const {width:w,height:h} = pic;
-  const scale = h / 1080;
-  const x = w/2 - 20*scale, y = 268*scale;
+  const scale = Math.max(h / 1080,w / 1920);
+  const coverScale=Math.max(w/1920,h/1080);
+  const x = w/2 + 6*coverScale, y = h/2+(268-540)*coverScale;
   const travel = ease(t/.86);
   const grow = Math.exp(Math.log(23+8*w/h)*Math.pow(travel,1.45));
   c.save();
@@ -755,6 +792,7 @@ addEventListener('message',e=>{
  if(e.data.action==='dismiss'){busy=false;setVisible(false)}
 })
 
+
 const replay = document.querySelector('#again');
 const pause = document.querySelector('#pause');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -763,7 +801,6 @@ const rand = n => Math.abs(Math.sin(n * 784.31 + 4) * 13943) % 1;
 let image, sketchSource, sketchData, strokes, drawn = 0;
 let w = 0, h = 0, scale = 1, artLeft = 0;
 let startedAt = 0, lastFrame = 0, raf = 0, sketchFinishedAt = null;
-let strokeBudget = 0;
 let finished = false, held = false, paused = reducedMotion.matches;
 let speed = 0, clock = 0, wind = 0.5, pointerX = 0.5;
 
@@ -827,7 +864,7 @@ function resize() {
   w = canvas.width = Math.round(innerWidth * ratio);
   h = canvas.height = Math.round(innerHeight * ratio);
   scale = h / 1080;
-  artLeft = w / 2 - 986 * scale;
+  artLeft = w / 2 - 960 * scale;
   if (sketchSource && !finished) {
     sketchData = traceOriginal(sketchSource, innerWidth, innerHeight);
     strokes = shuffleOriginal(sketchData.paths);
@@ -840,12 +877,8 @@ function resize() {
 }
 function wake() { if (image && !raf && !busy && root.classList.contains('in-intro')) raf = requestAnimationFrame(frame); }
 function drawSketch(elapsed, skip = false) {
-  // The legacy renderer adds three complete strokes per frame.
-  // An occasional fourth stroke gives the requested modest speed increase.
-  strokeBudget += 3.45;
-  const count = Math.floor(strokeBudget);
-  strokeBudget -= count;
-  const target = skip ? strokes.length : Math.min(drawn + count, strokes.length);
+  // The reference draws three complete strokes in each animation frame.
+  const target=skip?strokes.length:Math.min(drawn+3,strokes.length);
   pen.lineCap = pen.lineJoin = 'round';
   pen.lineWidth = sketchData.lineWidth*1.25;
   pen.strokeStyle = '#111111';
@@ -862,6 +895,19 @@ function drawSketch(elapsed, skip = false) {
   charcoal.fillStyle=charcoal.createPattern(charcoalGrain,'repeat')
   charcoal.fillRect(0,0,1920,1080)
   charcoal.globalCompositeOperation='source-over'
+
+  // Hide only the two isolated iris-highlight contours in the sketch display.
+  // Leave stroke data, ordering, timing and the finished portrait untouched.
+  charcoal.save();
+  charcoal.globalCompositeOperation='destination-out';
+  charcoal.fillStyle='#000';
+  const eyeCrop=Math.max(w/1920,h/1080)/(h/1080);
+  for(const [x,y,rx,ry] of [[924,400.5,6,6],[1047,377.5,6,6]]){
+    charcoal.beginPath();
+    charcoal.ellipse(960+(x-960)*eyeCrop,540+(y-540)*eyeCrop,rx*eyeCrop,ry*eyeCrop,0,0,Math.PI*2);
+    charcoal.fill();
+  }
+  charcoal.restore();
 
   fill(0, 0, w, h, '#ffffff');
   ctx.drawImage(charcoal.canvas, artLeft, 0, 1920 * scale, h);
@@ -918,7 +964,8 @@ function drawPoster(){
  if(raster.width!==W||raster.height!==H){raster.width=W;raster.height=H}
  const rect=(x,y,a,b,c='#111')=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))}
  rect(0,0,W,H,'white')
- const offset=Math.floor(W/2-986*.4)
+ const portraitScale=Math.max(1,W/768);
+ const offset=(W-768*portraitScale)/2,offsetY=(H-432*portraitScale)/2
  // A pale racing number on the open side, a dark bank behind the rider.
  const cx=W*.575+(wind-.5)*8
  for(let y=0;y<H;y++){
@@ -959,8 +1006,8 @@ function drawPoster(){
   g.fillText('OVERDRIVE',0,0,145);g.restore()
  }
  g.imageSmoothingEnabled=false
- g.drawImage(image,offset,0)
- g.save();g.translate(offset,0);g.scale(.4,.4);g.clip(visor)
+ g.drawImage(image,offset,offsetY,768*portraitScale,432*portraitScale)
+ g.save();g.translate(offset,offsetY);g.scale(.4*portraitScale,.4*portraitScale);g.clip(visor)
  const x=970+(pointerX-.5)*220+Math.sin(clock*.0016)*80
  for(let j=0;j<50;j++){
   rect(x-j*3,175+j*4,25,4,'white');rect(x-j*3+35,175+j*4,6,4,'white')
@@ -984,7 +1031,8 @@ function frame(now) {
       // Keep the character registered with the sketch as colour develops.
       ctx.save();
       ctx.globalAlpha = Math.min(1, transition*2.6);
-      ctx.imageSmoothingEnabled=false;ctx.drawImage(image, artLeft, 0, 1920*scale, h);
+      const coverScale=Math.max(w/1920,h/1080);
+      ctx.imageSmoothingEnabled=false;ctx.drawImage(image,(w-1920*coverScale)/2,(h-1080*coverScale)/2,1920*coverScale,1080*coverScale);
       ctx.restore();
       const t = clamp((transition-.12)/.88);
       const edge = (w+h*.32+w*.26)*t*t*(3-2*t) - w*.13;
@@ -1023,7 +1071,6 @@ function frame(now) {
 }
 function begin(animate = true) {
   startedAt = performance.now();
-  strokeBudget = 0;
   sketchFinishedAt = null;
   drawn = 0;
   strokes = shuffleOriginal(sketchData.paths);
@@ -1068,7 +1115,6 @@ function go(id='about',reverse=false,preview=null){
     if(reverse){
       window.scrollTo({top:0,behavior:'instant'});
       drawPoster();
-      replay.focus({preventScroll:true});
       wake();
     }else{
       window.scrollTo(0,0);
@@ -1167,4 +1213,5 @@ prepare().catch(error=>{
   notifyHost('error');
   setVisible(false);
 });
+
 </script></body></html>
