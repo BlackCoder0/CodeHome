@@ -1,4 +1,4 @@
-import './continuous-effects.mjs?v=group9';
+import './continuous-effects.mjs?v=pixel10';
 import { appendArticleContent, readArticle } from './article-source.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

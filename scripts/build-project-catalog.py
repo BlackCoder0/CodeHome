@@ -10,6 +10,7 @@ HYBRID=SIBLINGS/'hybrid-4411-desktop-4401-books-4397-lamp-4411'
 ROOTS=[('main','主项目',MAIN),('copies','独立副本',SIBLINGS),('integration','旧集成工作区',MAIN.parent/'CodeHome-integration-dev-ocean')]
 SKIP={'.git','node_modules','.next','.local-tools','_next','__pycache__','.venv','.yarn','.agents','.claude','.spec-workflow','.codex-upstream-import-20261127','raw','_scratch'}
 EXPLAIN={
+'opening-line-compare':'四份描线固定快照的临时比较，包含并排、单版放大和同时重播。两种未保存中间状态仅说明，不重建。',
 'index-extended':'完整连续首页。包含电脑桌面、便签墙、书架阅读、追番、角色、联系与留言。旧站风格开屏仍为阶段基线。',
 'decision-sample':'电脑、书本与吊灯组件实验，也是当前完整阶段页的有效依赖。',
 'index-language':'早期黑白像素视觉语言与个人索引，不是当前完整阶段页。',

@@ -7,11 +7,10 @@
   <title>晓雨 CodeRains · 个人网站</title>
   <link rel="icon" href="../../public/favicon/favicon.svg">
   <script>
-    if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('opening-pending');
-      setTimeout(() => document.documentElement.classList.remove('opening-pending'), 30000);
-    }
+    if (!location.hash || location.hash==='#top') document.documentElement.classList.add('pixel-intro');
   </script>
+  <link rel="stylesheet" href="pixel-opening.css">
+  <script src="pixel-opening-bridge.js" defer></script>
   <link rel="stylesheet" href="continuous.css?v=2">
   <link rel="stylesheet" href="stroll.css">
   <link rel="stylesheet" href="redesign-composite.css">
@@ -29,9 +28,10 @@
   <script src="../shared-motion.js?v=1" defer></script>
   <script src="scene-bridge.js?v=group9" defer></script>
   <script src="continuous.js?v=group9" defer></script>
-  <script src="stroll.js?v=9" type="module"></script>
+  <script src="stroll.js?v=pixel10" type="module"></script>
 </head>
 <body>
+  <iframe id="pixel-opening-frame" title="CodeRains 四阶灰破风开屏" src="pixel-opening.html?v=hair-clean5" allow="fullscreen"></iframe>
   <a class="skip-link" href="#content">跳到正文</a>
   <section class="cover" id="top" aria-labelledby="cover-title">
     <div class="cover-art">

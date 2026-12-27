@@ -1,5 +1,8 @@
 # 网站改版阶段成果
 
+当前完整阶段页已试接四阶灰“破风 + 穿镜”开屏，描线约提速 15%、笔宽提高 25%，加入炭笔颗粒并隐藏右上角工具。集成前备份提交为 b077abe，已推送 dev/ocean-redesign。此轮接入改动尚未提交。
+
+
 最新开屏探索已整理到 [开屏研究归档](opening-research/index.html)，包含 [四版评审](opening-research/experiments/opening-four-review/index.html) 与 [三版交互视频](opening-research/experiments/opening-four-review/video/index.html)。实验独立保存，尚未选定替换网站基线的最终方案。
 
 当前评审入口：[index-extended/index.html?view=continuous](index-extended/index.html?view=continuous)。

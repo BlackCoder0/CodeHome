@@ -447,7 +447,7 @@ function contacts() {
   }, { threshold: 0.2 }).observe(orbit);
 }
 
-opening();
+// The integrated pixel-opening frame now owns the opening sequence.
 signature();
 wardrobes();
 contacts();
