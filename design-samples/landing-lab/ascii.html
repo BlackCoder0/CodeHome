@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>晓雨 CodeRains · 个人网站</title>
+  <link rel="icon" href="../../public/favicon/favicon.svg">
+  <script>
+    if (!location.hash || location.hash==='#top') document.documentElement.classList.add('pixel-intro');
+  </script>
+  <link rel="stylesheet" href="../index-extended/pixel-opening.css">
+  <script src="pixel-opening-bridge.js" defer></script>
+  <link rel="stylesheet" href="../index-extended/continuous.css?v=2">
+  <link rel="stylesheet" href="../index-extended/stroll.css">
+  <link rel="stylesheet" href="../index-extended/redesign-composite.css">
+  <link rel="stylesheet" href="../index-extended/screen-layout.css?v=1">
+  <link rel="stylesheet" href="../index-extended/grouped-layout.css?v=10">
+  <script type="importmap">{"imports":{"three":"../pixel-assets/three/three.module.min.js"}}</script>
+  <script src="../pixel-assets/content.js" defer></script>
+  <script src="../index-extended/data.js" defer></script>
+  <script src="../index-extended/globe-land.js" defer></script>
+  <script src="../index-extended/globe.js" defer></script>
+  <script src="../index-extended/references/weather.js" defer></script>
+  <script src="../index-extended/references/wake-geometry.js" defer></script>
+  <script src="../index-extended/references/ocean-renderer.js" defer></script>
+  <script src="../index-extended/references/gsap.min.js" defer></script>
+  <script src="../shared-motion.js?v=1" defer></script>
+  <script src="scene-bridge.js?v=group9" defer></script>
+  <script src="../index-extended/continuous.js?v=group9" defer></script>
+  <script src="../index-extended/stroll.js?v=pixel10" type="module"></script>
+<link rel="stylesheet" href="lab.css">
+  <style>html:not(.pixel-intro) #pixel-opening-frame{display:block;visibility:hidden;pointer-events:none}
+#landing.ascii{display:block;padding:0;background:#050e1d;color:#eef8ff;min-height:450px;--ice:#a6d9fc}
+#landing.ascii.mono{filter:grayscale(1)}
+.ascii canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.ascii .readout,.ascii .bottom{display:flex;align-items:center;justify-content:space-between;position:absolute;left:4%;right:4%;font:13px/1.5 Consolas,monospace;letter-spacing:1px;color:var(--ice);pointer-events:none}
+.ascii .readout{top:4%}
+.ascii .bottom{bottom:4%;text-shadow:0 2px 6px #000}
+.ascii time{color:white;letter-spacing:2px}
+#landing.ascii button,#landing.ascii a{pointer-events:auto;font:14px/1.45 Consolas,monospace;color:#e3f5ff;border:0;text-decoration:none;padding:9px 5px}
+#landing.ascii button:hover,#landing.ascii a:hover{color:#ffde9a}
+.ascii .controls{display:flex;gap:12px}
+#landing.ascii article{position:absolute;top:30%;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 8px #030e19}
+#landing.ascii h2{margin:0;font:normal clamp(8px,1.26vw,2.1vh)/1 Consolas,monospace;letter-spacing:0;white-space:pre;width:max-content;position:relative;left:50%;transform:translateX(-50%) scaleX(var(--fit,1));color:#ecf9ff;text-shadow:0 0 15px #8cd8ff65}
+#landing.ascii p{margin:.9em auto .55em;font:400 clamp(18px,2vw,30px)/1.4 var(--serif);letter-spacing:.14em}
+#landing.ascii .readout a{font-size:13px;color:var(--ice)}
+@media(max-width:670px){
+ .ascii .readout,.ascii .bottom{font-size:11px;letter-spacing:0}
+ #landing.ascii .controls{gap:4px}
+ #landing.ascii button,#landing.ascii a{font-size:12px}
+ #landing.ascii h2{font-size:2.49vw}
+ #landing.ascii article{top:32%}
+ .ascii .readout{top:2%}
+}
+@media(max-height:530px){#landing.ascii{min-height:315px}#landing.ascii article{top:24%}#landing.ascii p{margin:.5em 0 0}}</style>
+</head>
+<body>
+  <iframe id="pixel-opening-frame" title="CodeRains 四阶灰破风开屏" src="../index-extended/pixel-opening.html?v=stage-v4-1" allow="fullscreen"></iframe>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <section class="cover" id="top" aria-labelledby="cover-title">
+    <div class="cover-art">
+      <img id="cover-image" src="../index-extended/references/cover-night.webp" alt="阵雨身穿赛车服的插画" width="2372" height="1334" fetchpriority="high">
+      <canvas id="cover-ink" aria-hidden="true"></canvas>
+    </div>
+    <div class="cover-shade" aria-hidden="true"></div>
+    <div class="wrap cover-content">
+      <div class="cover-caption"><a href="#oc" data-racing>阵雨 · 赛车服 ↘</a><div class="cover-actions"><button type="button" id="cover-action" hidden>重播线稿</button></div></div>
+      <div class="cover-title">
+        <div><h1 id="cover-title"><em>CodeRains</em><span>晓雨</span></h1><p>写代码，做网页，也记下一些喜欢的事。</p></div>
+        <a class="enter" href="#arrival"><span>向下浏览</span><span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="#top" aria-label="CodeRains，回到开屏"><span aria-hidden="true">▦</span> CODERAINS</a>
+      <nav class="site-nav" aria-label="站内导航">
+        <a href="#about">关于</a><a href="#projects">项目</a><a href="#articles">文章</a>
+        <a href="#anime">追番</a><a href="#oc">自设</a><a href="#contact">联系</a>
+      </nav>
+    </div>
+    <div class="read-progress" aria-hidden="true"></div>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="arrival" id="arrival">
+      <figure class="arrival-water" aria-hidden="true">
+        <img src="../pixel-assets/water.webp" alt="" width="620" height="349">
+      </figure>
+      <a class="arrival-link" href="#about">你好，我是晓雨 <span aria-hidden="true">↘</span></a>
+      <div class="boat-layer" aria-hidden="true" hidden>
+        <canvas></canvas><img src="../index-extended/boat-tug-a.png" alt="">
+      </div>
+      <button class="wake-control" type="button" hidden>跳过过场</button>
+    </div>
+    <section class="wrap chapter bio" id="about" aria-labelledby="about-title">
+      <div class="bio-sky" aria-hidden="true"><div data-weather></div></div>
+      <div id="landing"></div><div class="bio-body">
+        <div><header class="chapter-head"><h2 id="about-title">关于我</h2></header>
+        <p>我做过前端、Java 后端和 Android 应用。平时喜欢把作品里的界面和交互做成能用的小工具，也把这座个人站当成长期维护的项目。</p>
+        <dl class="skills"><div><dt>Web</dt><dd>Vue · Next.js · Canvas</dd></div><div><dt>后端</dt><dd>Java · Spring Boot · MyBatis</dd></div><div><dt>移动端</dt><dd>Android 原生开发</dd></div></dl>
+        <a class="text-link" href="https://github.com/BlackCoder0">在 GitHub 上找我 ↗</a></div>
+        <figure class="signature"><figcaption>CodeRains <span aria-hidden="true">▪</span></figcaption><div class="signature-pad"><img src="../../public/assets/logo/白画透明.png" alt="晓雨的手绘标记"><canvas id="signature-ink" aria-hidden="true"></canvas></div></figure>
+      </div>
+    </section>
+    <section class="redesign-composite" id="projects" aria-label="电脑桌面和文章书房">
+      <span class="redesign-article-anchor" id="articles" aria-hidden="true"></span>
+      <iframe class="redesign-frame" id="redesign-frame" title="改版实验页面的电脑与文章区" src="../decision-sample/index.html?embed=1&amp;v=group9" loading="eager"></iframe>
+    </section>
+    <div class="interests-screen">
+    <div class="notebook">
+      <section class="wrap chapter watching" id="anime" aria-labelledby="anime-title">
+        <header class="chapter-head"><h2 id="anime-title">追番记录</h2></header>
+        <div id="anime-list"></div>
+      </section>
+    </div>
+    <section class="wrap chapter wardrobe" id="oc" aria-labelledby="oc-title">
+      <header class="chapter-head"><h2 id="oc-title">阵雨</h2></header>
+      <p class="oc-intro">阵雨是我给自己画在纸上的另一种可能。白发、蓝瞳，名字沿用本名。不同的衣服也记下了她一点点成形的过程。立绘由 <a href="https://space.bilibili.com/24271342">墨间黑沢</a> 绘制。</p>
+      <div id="wardrobe-view"></div>
+    </section>
+    </div>
+    <div class="closing">
+      <section class="wrap chapter contact" id="contact" aria-labelledby="contact-title">
+        <header class="chapter-head"><h2 id="contact-title">联系我</h2></header>
+        <div class="contact-grid">
+          <div class="contact-text">
+            <p class="lead">聊聊你正在做的事。</p>
+            <p>项目交流、网站反馈或交换友链，都可以写信给我。</p>
+            <div class="mail-line"><a href="mailto:2943984952@qq.com">2943984952@qq.com</a><button type="button" data-copy-mail>复制</button></div>
+            <p class="copy-status" role="status"></p>
+            <nav id="contact-links" aria-label="社交账号"></nav>
+          </div>
+          <div id="orbit-view"></div>
+        </div>
+      </section>
+      <div class="wrap end-grid">
+        <section id="friends" aria-labelledby="friends-title"><h2 id="friends-title">友情链接</h2><ul id="friends-list"></ul></section>
+        <section id="guestbook" aria-labelledby="guestbook-title"><h2 id="guestbook-title">留言簿</h2><p>历史留言等待从 Livere 导出，新留言功能尚未开放。</p><a class="text-link" href="https://www.coderains.cn/#contact">去现站查看留言 ↗</a>
+          <figure class="guest-globe"><canvas aria-label="可拖动旋转的点阵地球" role="img"></canvas><figcaption>拖动看看地球的另一面</figcaption></figure></section>
+      </div>
+      <footer class="wrap footer"><span class="pixel">CodeRains</span><a href="#top">回到页首 ↑</a></footer>
+    </div>
+  </main>
+  <noscript><p class="wrap">请启用 JavaScript 查看项目、文章及立绘。<a href="https://www.coderains.cn/">访问现站</a></p></noscript>
+
+<script>(()=>{
+const host=document.getElementById('landing')
+host.className='ascii'
+document.title='雨落之前 · ASCII / CodeRains'
+host.innerHTML=`<canvas aria-label="字符画夜景，点击天空打闪，点击水面泛起涟漪"></canvas>
+<div class="readout"><span>+　<time></time>　/　<a href="https://github.com/BlackCoder0">GitHub ↗</a></span><div class="controls"><button id="weather"></button><button id="palette" aria-pressed="false">[ 黑白 ]</button></div></div>
+<article><h2 aria-label="CodeRains"></h2><p>你好，我是晓雨。</p></article>
+<div class="bottom"><span>点天空打闪　/　点水面起波纹</span><a href="#projects">电脑桌面 ↓</a></div>`
+const find=s=>host.querySelector(s)
+const glyphs={C:[15,16,16,16,16,16,15],O:[14,17,17,17,17,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],R:[30,17,17,30,20,18,17],A:[14,17,17,31,17,17,17],I:[31,4,4,4,4,4,31],N:[17,25,25,21,19,19,17],S:[15,16,16,14,1,1,30]}
+const title=Array.from({length:7},(_,y)=>Array.from('CODERAINS',ch=>Array.from({length:5},(_,x)=>glyphs[ch][y]&(16>>x)?['##','@@','##','%%','##','++','=='][y]:'  ').join('')).join('  ')).join('\n')
+find('h2').textContent=title
+const c=find('canvas'),g=c.getContext('2d'),sky=document.createElement('canvas'),s=sky.getContext('2d')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let paused=reduced,wind=0,target=0,clock=0,stamp=0,flash=-5,bolt=[],waves=[],visible=false
+let W,H,cols,rows,dx,dy,shore,moon,rain,lights,reflection
+const bg='#050e1d',ice='#a9ddff',gold='#ffdfa1'
+let seed
+function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function mark(ctx,x,y,str,color){
+ ctx.fillStyle=color
+ ctx.fillText(str,Math.round(x*dx),Math.round((y+.5)*dy))
+}
+function build(){
+ W=host.clientWidth;H=host.clientHeight
+ if(!W||!H)return
+ const ratio=Math.min(2,devicePixelRatio)
+ for(const ctx of [g,s]){
+  ctx.canvas.width=Math.round(W*ratio);ctx.canvas.height=Math.round(H*ratio)
+  ctx.scale(ratio,ratio)
+ }
+ const heading=find('h2')
+ heading.style.setProperty('--fit',Math.min(1,W*.89/heading.offsetWidth))
+ seed=35
+ const size=Math.max(9,Math.min(15,Math.round(W/102),Math.floor(H/45)))
+ dx=size*.61;dy=size*1.03
+ cols=Math.ceil(W/dx);rows=Math.ceil(H/dy);shore=Math.floor(rows*.73)
+ for(const ctx of [g,s]){ctx.font=size+'px Consolas, monospace';ctx.textBaseline='middle'}
+ s.fillStyle=bg;s.fillRect(0,0,W,H)
+ const m=(x,y,ch,col)=>mark(s,x,y,ch,col)
+ const field=s.createLinearGradient(0,0,0,shore*dy)
+ field.addColorStop(0,bg);field.addColorStop(.59,'#0e203a');field.addColorStop(1,'#305379')
+ s.fillStyle=field;s.fillRect(0,0,W,shore*dy)
+ for(let y=0;y<shore;y++)for(let x=0;x<cols;x++){
+  const n=rnd()
+  if(n<.05)m(x,y,n<.002?'+':n<.006?'*':'.',n<.009?'#87acca':'#385879')
+ }
+ moon=Math.round(cols*.77)
+ const my=Math.floor(rows*.178),r=Math.max(3,Math.floor(Math.min(W,H)*.079/dy))
+ for(let y=-r;y<=r;y++)for(let x=-2*r;x<=2*r;x++){
+  const d=Math.hypot(x*dx/dy,y)
+  if(d<r+.25)m(moon+x,my+y,d>r-.5?'+':rnd()<.6?'@':'#',d>r-.5?'#e4cb98':'#fff0c7')
+ }
+ for(let i=0;i<16;i++){
+  const y=Math.floor(rows*(.11+rnd()*.16)),x=Math.floor(cols*rnd())
+  m(x,y,'.'+'-'.repeat(3+Math.floor(rnd()*12))+'.','#4f7599')
+ }
+ // Layered ridges behind the skyline.
+ for(let x=0;x<cols;x++){
+  const peak=Math.round(shore-rows*(.08+.12*Math.abs(x/cols-.5)+.028*Math.cos(x*.17)+.02*Math.sin(x*.31)))
+  for(let y=peak;y<shore;y++)m(x,y,y===peak?'/':rnd()<.4?':':'%',y===peak?'#6785a6':'#426687')
+ }
+ lights=[];reflection=Array(cols).fill(0)
+ for(let layer=0;layer<2;layer++){
+  for(let x=-1;x<cols;){
+   const w=Math.floor(rnd()*6)+4
+   const h=Math.round(rows*(.045+rnd()*.13+Math.abs(x/cols-.5)*.084)*(layer?.68:1))
+   const roof=shore-h
+   const tint=layer?'#3b6286':'#7190ae'
+   s.fillStyle=layer?'#071426':'#132945';s.fillRect(x*dx,roof*dy,w*dx,h*dy)
+   if(rnd()<.42){
+    m(x+1,roof-1,'[_]',tint);m(x+2,roof-2,'|',tint)
+    if(rnd()<.6)m(x+2,roof-3,'+',gold)
+   }
+   m(x,roof,'+'+'-'.repeat(w-2)+'+',tint)
+   for(let j=roof+1;j<shore;j++){
+    m(x,j,'|',tint);m(x+w-1,j,'|',tint)
+    for(let i=1;i<w-1;i++){
+     const n=rnd()
+     const lit=n<.29
+     m(x+i,j,lit?(n<.09?'#':':'):'.',n<.13?gold:lit?ice:'#365577')
+     if(lit&&x+i>=0&&x+i<cols)reflection[x+i]+=n<.13?2:1
+     if(layer&&n<.045)lights.push([x+i,j])
+    }
+   }
+   x+=w
+  }
+ }
+ m(0,shore-1,'='.repeat(cols),'#7696b3')
+ // Telegraph wires sag towards the middle of the span.
+ const post=Math.round(cols*.102),high=Math.round(rows*.2)
+ for(let i=0;i<3;i++){
+  const y=high+i*2
+  for(let x=0;x<cols;x++){
+   const d=(x-post)/cols
+   const line=y+rows*(d<0?d*.66:d*(.13-d*(.93-i*.06)))
+   if(line<0)continue
+   const f=line-Math.floor(line)
+   m(x,Math.floor(line),f<.33?"'":f<.66?'-':'_', '#6687ab')
+  }
+  m(post-3,y-1,'i  i  i','#8eafc9')
+  m(post-4,y,'===[#]===','#91aec7')
+ }
+ for(let j=high-1;j<shore;j++)m(post,j,'H','#7192b1')
+ rain=Array.from({length:Math.floor(cols*1.05)},()=>[rnd()*cols,rnd()*shore,6+rnd()*14])
+ waves=[];bolt=[];flash=-5
+ render(performance.now()/1000)
+}
+function render(now){
+ if(!W)return
+ g.drawImage(sky,0,0,W,H)
+ const m=(x,y,str,col)=>mark(g,x,y,str,col)
+ for(const [x,y] of lights)m(x,y,Math.sin(clock*1.5+x+y)>.65?'#':'.',gold)
+ waves=waves.filter(w=>now-w.t<1.6)
+ for(let y=shore;y<rows;y++){
+  const z=y-shore
+  for(let x=0;x<cols;x++){
+   const ripple=Math.sin(x*.28+clock*2+z*2.7)+Math.cos(x*.15-clock*1.3+z*11)
+   let drift=ripple*(.7+z*.12),crest=0
+   for(const wave of waves){
+    const age=now-wave.t
+    const distance=Math.hypot((x-wave.x)*.5,(y-wave.y)*1.6)-age*15
+    if(Math.abs(distance)<2){crest=Math.max(crest,(1-age/1.6)*(1-Math.abs(distance)/2));drift+=crest*6}
+   }
+   const i=Math.round(x+drift)
+   const light=(reflection[i]||0)/(1+z*.45)
+   const shine=Math.abs(i-moon)<(2+z*.45)
+   const k=Math.sin(x*9.73+z*76.5+clock*1.3)
+   if(crest>.18)m(x,y,crest>.48?'=':'~',ice)
+   else if(shine&&k>-.28)m(x,y,k>.55?'=':'~',z<6?gold:'#b39f81')
+   else if(k>.25)m(x,y,light>2?'~':light>1?'-':'.',light>3.5?'#ac9a7b':light>1?'#5889af':'#234364')
+  }
+ }
+ for(const [x,y,v] of rain){
+  const row=(y+clock*v)%shore
+  const col=(cols+x+row*wind)%cols
+  m(Math.floor(col),Math.floor(row),wind<-.1?'/':wind>.1?'\\':'|',v>16?'#5c82a9':'#2a4868')
+ }
+ if(now-flash<.48){
+  g.globalAlpha=1-(now-flash)/.48
+  for(const [x,y,ch] of bolt)m(x,y,ch,'#fff')
+  if(!reduced){g.globalAlpha*=.13;g.fillStyle=ice;g.fillRect(0,0,W,H)}
+  g.globalAlpha=1
+ }
+}
+function strike(e){
+ const x=Math.floor(e.offsetX/dx),y=Math.floor(e.offsetY/dy),t=performance.now()/1000
+ if(y>=shore){waves.push({x,y,t});waves=waves.slice(-6)}
+ else{
+  bolt=[];flash=t
+  let a=x
+  for(let j=0;j<shore;j++){
+   const step=Math.round(Math.random()*4-2)
+   a+=step
+   bolt.push([a,j,step<0?'/':step>0?'\\':'|'])
+   if(j%7===2)for(let k=1;k<5;k++)bolt.push([a-k,j+k,'/'])
+  }
+ }
+}
+c.addEventListener('click',strike)
+c.onpointermove=e=>{target=(e.offsetX/W-.5)*.8}
+c.onpointerleave=()=>target=0
+const button=find('#weather')
+function label(){button.textContent=paused?'[ 继续 ]':'[ 暂停 ]'}
+button.onclick=()=>{paused=!paused;label()}
+find('#palette').onclick=e=>{
+ const mono=host.classList.toggle('mono')
+ e.currentTarget.textContent=mono?'[ 夜蓝 ]':'[ 黑白 ]'
+ e.currentTarget.setAttribute('aria-pressed',mono)
+}
+label()
+new ResizeObserver(build).observe(host)
+new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(host)
+function tick(ms){
+ if(visible&&!document.hidden&&ms-stamp>60){
+  const now=ms/1000
+  if(!paused){clock+=Math.min(.1,(ms-stamp)/1000);wind+=(target-wind)*.16}
+  stamp=ms
+  if(!paused||now-flash<.6||waves.length)render(now)
+  const time=new Date().toTimeString().slice(0,5)
+  if(find('time').textContent!==time)find('time').textContent=time
+ }
+ requestAnimationFrame(tick)
+}
+requestAnimationFrame(tick)
+})()</script></body>
+</html>

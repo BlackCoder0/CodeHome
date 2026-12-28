@@ -1,0 +1,72 @@
+/* Keep the hidden intro canvas sized when entering through a section link. */
+html:not(.pixel-intro) #pixel-opening-frame{display:block;visibility:hidden;pointer-events:none}
+#about.wrap.chapter.bio{display:block;width:100%;max-width:none;padding:0;margin:0;height:auto;min-height:0;border:0;overflow:hidden}
+#about .bio-body,#about .bio-sky,.arrival{display:none!important}
+#landing{--bg:white;--fg:black;height:var(--screen-available,calc(100svh - 60px));min-height:410px;isolation:isolate;overflow:hidden;position:relative;background:var(--bg);color:var(--fg);font:16px/1.7 var(--sans)}
+#landing canvas{display:block;width:100%;height:100%;image-rendering:pixelated;position:absolute;inset:0;pointer-events:none}
+#landing article{position:absolute;left:10%;top:47%;transform:translateY(-50%)}
+#landing b{font:clamp(12px,1.3vw,20px)/1.6 var(--pixel)}
+#landing h2{margin:.16em 0;letter-spacing:-.06em;font:900 clamp(60px,10vw,160px)/1.1 var(--sans)}
+#landing p{margin:1em 0 1.65em;font-size:clamp(15px,1.28vw,20px)}
+#landing a{font: bold 15px monospace;color:inherit;text-underline-offset:5px;text-decoration:underline}
+#landing button,#landing .map a{padding:7px 16px;background:var(--bg);color:inherit;border:2px solid;box-shadow:4px 4px var(--fg);font-size:14px}
+#landing button:hover,#landing .map a:hover,#landing .map a:focus-visible{color:var(--bg);background:var(--fg);border-color:var(--fg);box-shadow:none}
+#landing footer{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 5%;font:13px monospace;color:white}
+#landing.mono-ridge article{top:7%;transform:none}
+#landing.mono-ridge h2{font-size:min(5.2vw,8vh);margin:.24em 0}
+#landing.mono-ridge p{margin:.45em 0 1.1em}
+#landing.mono-ridge .car{position:absolute;transform:translateX(-50%);padding:0;border:none;box-shadow:none;background:none;width:clamp(40px,5.2vw,85px);color:var(--fg)}
+#landing.night,#landing.mono-orbit{--bg:black;--fg:white}
+.mono-ridge.night canvas,.reverse{filter:invert(1)}
+#landing.night footer,.night footer a{color:black}
+.paper{position:absolute;inset:0 0 0 40%;overflow:hidden;background:radial-gradient(black .8px,transparent 1px) 0 0/7px 7px,white;border-left:2px solid}
+.num{position:absolute;top:-.05em;left:2%;font:1000 48vw/.9 Arial;letter-spacing:-.1em;transform:skew(-9deg)}
+#landing.mono-print footer{background:black;padding-block:16px}
+#landing.mono-print article{left:7%}
+#landing.mono-print h2 span{font-size:.64em}
+#landing label{display:block;width:min(24vw,310px);font:14px monospace;padding-top:1em;border-top:2px solid;margin-bottom:24px}
+#landing output{float:right}
+#landing input{accent-color:black;cursor:ew-resize;display:block;width:100%;margin:12px 0}
+#landing .map{position:absolute;inset:6% 3% 12% 41%;touch-action:pan-y;cursor:grab}
+#landing .map:active{cursor:grabbing}
+#landing .map a{position:absolute;text-decoration:none;padding:7px 14px;box-shadow:3px 3px white}
+#landing .map a:nth-child(1){left:14%;top:9%}
+#landing .map a:nth-child(2){right:17%;top:5%}
+#landing .map a:nth-child(3){right:4%;bottom:28%}
+#landing .map a:nth-child(4){right:34%;bottom:3%}
+#landing .map a:nth-child(5){left:4%;bottom:14%}
+@media(max-width:760px) and (orientation:portrait){
+ #landing{min-height:540px}
+ #landing article,#landing.mono-print article{left:7%;top:6%;transform:none}
+ #landing footer{font-size:10px;padding:14px 5%}
+ #landing footer a{font-size:12px}
+ #landing.mono-ridge h2{font-size:9vw}
+ #landing.mono-ridge article{top:5%}
+ .paper{inset:39% 0 0;border:0;border-top:2px solid}
+ .num{font-size:90vw}
+ #landing.mono-print h2{font-size:14vw}
+ #landing.mono-print p{margin:.5em 0 1em;font-size:14px}
+ #landing.mono-print label{position:absolute;left:51vw;top:3em;width:31vw}
+ #landing.mono-print input{margin:6px 0}
+ #landing.mono-print button{padding:4px 12px}
+ #landing.mono-orbit article{top:5%;left:0;text-align:center;width:100%;background:black}
+ #landing.mono-orbit h2{font-size:15vw}
+ #landing.mono-orbit p{margin:.4em 0}
+ #landing .map{inset:33% 2% 9%}
+ #landing .map a{padding:6px 10px;font-size:13px}
+}
+@media(max-height:640px) and (orientation:portrait){
+ .paper{top:44%}
+ #landing.mono-print h2{font-size:42px}
+ #landing.mono-orbit h2{font-size:42px}
+}
+@media(max-height:650px) and (orientation:landscape){
+ #landing{min-height:310px}
+ #landing.mono-ridge article{top:2%;left:6%}
+ #landing.mono-ridge p{display:none}
+ #landing h2{font-size:10vh}
+ #landing.mono-print p,#landing.mono-orbit p{font-size:13px;margin:6px 0}
+ #landing label{margin-bottom:6px;padding-top:4px}
+ #landing footer,#landing.mono-print footer{padding-block:8px}
+ #landing .map a{font-size:12px;padding:4px 8px}
+}

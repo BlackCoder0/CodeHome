@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开屏与首页评审 · 晓雨 CodeRains</title>
+<style>
+*{box-sizing:border-box}body{max-width:1700px;margin:auto;padding:5vw;background:#f5f5f2;color:#111;font:16px/1.7 system-ui,sans-serif}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:2px solid;padding-bottom:16px;font:bold 13px monospace}
+h1{font-size:clamp(38px,6vw,88px);line-height:1;margin:.75em 0;letter-spacing:-.06em}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:28px}
+img{display:block;width:100%;border:1px solid;transition:box-shadow .2s}
+a{color:inherit;text-underline-offset:5px}
+a:hover img{box-shadow:5px 5px #2549ff}
+h2{font-size:23px;margin:18px 0 0}
+i{font:bold 16px monospace;color:#2549ff;margin-right:10px}
+p{font-size:15px;color:#494949;margin:6px 0 18px}
+nav a:first-child,button{background:#121212;color:white;text-decoration:none;padding:9px 14px;border:0;cursor:pointer;font:14px/1.6 system-ui}
+nav a:hover,button:hover{background:#2549ff;color:white}
+nav{justify-content:flex-start;gap:20px;font-size:14px}
+.phone img{max-width:227px;margin:auto}
+@media(max-width:950px){main{grid-template-columns:1fr;gap:48px}section{display:block}button{margin-top:10px}body{padding:7vw}}
+h3{grid-column:1/-1;border-bottom:1px solid;padding:8px 0;margin:20px 0 0;font:600 16px monospace}article{display:flex;flex-direction:column}nav{margin-top:auto}@media(min-width:951px){
+ main{grid-template-columns:repeat(6,minmax(0,1fr))}
+ article{grid-column:span 2}
+ article:has([data-cut]){grid-column:span 3}
+ article:has([data-cut="rail"]){grid-column:1/-1;display:grid;grid-template-columns:1.55fr 1fr;column-gap:4vw;grid-template-rows:1fr auto 1fr}
+ article:has([data-cut="rail"])>a{grid-row:1/4;align-self:center}
+ article:has([data-cut="rail"]) h2{align-self:end;font-size:clamp(24px,2.4vw,42px)}
+ article:has([data-cut="rail"]) nav{margin-top:0;align-self:start}
+}
+</style>
+<header>CODERAINS　 /　 LANDING STUDIES <a href="../index-extended/index.html?view=continuous#about">原版对照 ↗</a></header>
+<h1>开屏之后。</h1>
+<section>海报出现后，点击进入或按住向上拖动预览转场。<button>看手机截图</button></section>
+<main></main>
+<script>
+const main=document.querySelector('main')
+main.innerHTML='<h3 id="rain-cuts">雨落之前　 /　 转场实验　 <label>查看停帧　<input type="range" min="0" max="2" value="1" style="vertical-align:middle;accent-color:#2549ff"></label>　<a href="rain-cut-city.html?view=continuous&art=rain">旧实验 · 月亮落水 ↗</a></h3>'
+for(const [id,n,title,desc] of [
+ ['rail','A2','雨落之前 · 末班车','07 路列车从画面前驶过。车窗里的人影渐渐淡去，车尾驶离，窗外的雨城留了下来。'],
+ ['moon','C1','午夜开灯 · ASCII 夜蓝','金光扫过港湾，灯泡化作夜空里的字符月亮。'],
+ ['ink','C2','午夜开灯 · ASCII 黑白','光束扫出黑白港湾，吊灯留在原地。进站后点灯可以熄灯。'],
+ ['drizzle','B2','字符暴雨 · 风起','风掠过肖像，字符从画面各处脱落，斜斜落进港湾。'],
+ ['ascii','B1','字符暴雨 · 原版','人物变成一幅字符肖像，随后整幅画落成雨。'],
+]){
+ if(id==='moon')main.insertAdjacentHTML('beforeend','<h3>午夜开灯　 /　 两版对照</h3>')
+ if(id==='drizzle')main.insertAdjacentHTML('beforeend','<h3>字符暴雨　 /　 两版对照</h3>')
+ const url='rain-cut-'+id+'.html?view=continuous'+(id==='rail'?'&art=rain':'')
+ main.insertAdjacentHTML('beforeend',`<article><a href="${url}"><img data-cut="${id}" src="rain-cut-${id}13661.jpg" alt="${title}转场"></a>
+ <h2><i>${n}</i>${title}</h2><p>${desc}</p><nav><a href="${url}">完整体验 →</a><a href="${url}&quick">跳过描线</a></nav></article>`)
+}
+function previews(){
+ for(const img of document.querySelectorAll('[data-cut]'))img.src='rain-cut-'+img.dataset.cut+(main.classList.contains('phone')?'390':'1366')+main.querySelector('input').value+'.jpg'
+}
+main.querySelector('input').oninput=previews
+for(const [id,n,title,desc] of [
+ ['ridge','04','山间来信','沿着电脑壁纸里的山脊坐一趟缆车。点击车厢掉头，也能切换昼夜。'],
+ ['print','05','阵雨印刷所','把开屏立绘印在纸上。调整网点大小，试试黑底白墨的反印效果。'],
+ ['orbit','06','晓雨星图','拖动点阵星球，选择环绕它的五个目的地，直接进入对应章节。'],
+ ['race','01','疾驰余像 · 蓝白干扰','描线成图后，通过蓝白故障转场进入疾驰余像。移动鼠标看景深，点击角色切换正负片。'],
+ ['rain','02','雨落之前','在一座像素城市里打招呼。点天空唤起闪电，点水面泛起涟漪。'],
+ ['paint','03','像素工作台','从晓雨的标志画起。涂改、撤销，最后存下一张小小的 PNG。']
+]){
+ const href=id==='race'?'azure-signal.html?view=continuous&art=race&rev=6':(Number(n)>3?'mono':'play')+'.html?view=continuous&art='+id
+ if(n==='04'||n==='01')main.insertAdjacentHTML('beforeend','<h3>'+(n==='04'?'新试作　 /　 黑白像素':'第一组　 /　 首页与转场')+'</h3>')
+ main.insertAdjacentHTML('beforeend',`<article><a href="${href}#about"><img src="${Number(n)>3?'mono':''}${id}1366.jpg" alt="${title}首屏"></a>
+ <h2><i>${n}</i>${title}</h2><p>${desc}</p><nav><a href="${href}">从开屏体验 →</a><a href="${href}#about">直接看首屏</a></nav>${id==='rain'?'<div style="margin-top:14px;font-size:14px"><a style="color:#2549ff" href="ascii.html?view=continuous#about">ASCII 夜蓝 ↗</a>　<a href="ascii-ink.html?view=continuous#about">ASCII 黑白 · 灯下 ↗</a></div>':''}</article>`)
+}
+document.querySelector('button').onclick=function(){
+ const phone=main.classList.toggle('phone')
+ this.textContent=phone?'看桌面截图':'看手机截图'
+ previews()
+ for(const img of document.images)img.src=img.src.replace(/(1366|390).jpg$/,phone?'390.jpg':'1366.jpg')
+}
+</script>
+</html>
