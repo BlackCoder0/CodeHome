@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四条路线 · CodeRains</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#121719;margin:auto;max-width:1700px;padding:3vw 5vw 6vw;font:16px/1.6 system-ui,sans-serif}
+header,section,nav,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding:0 0 14px;font:bold 14px monospace}
+h1{font-size:clamp(38px,5vw,78px);letter-spacing:-.06em;line-height:1.2;margin:.7em 0}
+a{color:inherit;text-underline-offset:5px}
+nav{justify-content:start;gap:6px}
+button,.links a:first-child{font:inherit;padding:.45em .88em;border:1px solid #181b20;background:none;cursor:pointer;text-decoration:none}
+[aria-pressed=true],.links a:first-child{background:#10151c;color:white}
+button:hover,.links a:first-child:hover{color:white;background:#2549ff}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 3vw;margin:28px 0}
+h2{margin:16px 0 0;font-size:clamp(20px,2vw,30px)}
+i{font:bold 15px monospace;margin-right:12px;color:#244de5}
+p{color:#47505b;font-size:15px;margin:.4em 0 1.2em}
+img{display:block;width:100%;border:1px solid #161b20;aspect-ratio:1366/768;object-fit:contain;background:#fff}
+.phone img{width:min(100%,290px);margin:auto;aspect-ratio:390/844}
+.links{font-size:14px;justify-content:start;gap:18px}
+article{display:flex;flex-direction:column}.links{margin-top:auto}
+@media(max-width:760px){body{padding:6vw}main{grid-template-columns:1fr}nav,section{font-size:13px}header{font-size:12px}.links{gap:13px}}
+</style>
+<header>▦　CODERAINS　 /　 04 <a href="index.html">全部首页实验 ↗</a></header>
+<h1>同一座站，四种光。</h1>
+<section><nav aria-label="选择章节"></nav><button id="phone" aria-pressed="false">手机画面</button></section>
+<main></main>
+<script>
+const routes=[
+ ['ink','ASCII 黑白 · 月下港口','白月托住吊灯，黑色屋顶压住亮水面。点灯可以同时熄掉港口的窗光。','rain-cut-ink'],
+ ['mist','ASCII 灰蓝 · 雨后薄明','从灰蓝天际线走到浅色工作桌，穿过灯下书房，最后回到夜色。','rain-cut-moon'],
+ ['rail','末班车 · 窗内窗外','列车驶过后慢慢下滚，看雨城收进书桌后的窗框。','rain-cut-rail'],
+ ['blue','蓝白干扰 · 双线','沿着赛车海报上的蓝色双线，查看电脑墙面、书架、追番和页尾。','azure-signal']
+]
+let scene='about',mobile=false
+const main=document.querySelector('main')
+const labels={about:'首页',projects:'电脑',articles:'书架',anime:'追番与阵雨',contact:'联系'}
+for(const [key,title] of Object.entries(labels)){
+ const b=document.createElement('button')
+ b.textContent=title;b.dataset.key=key;b.onclick=()=>{scene=key;show()}
+ document.querySelector('nav').append(b)
+}
+const phone=document.querySelector('#phone')
+phone.onclick=()=>{mobile=!mobile;show()}
+function show(){
+ phone.setAttribute('aria-pressed',mobile)
+ main.classList.toggle('phone',mobile)
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===scene))
+ main.innerHTML=routes.map(([id,title,text,base],i)=>{
+  const q='.html?view=continuous'+(id==='rail'?'&art=rain':id==='blue'?'&art=race':'')
+  const url='studio-'+id+q
+  return `<article><a href="${url}#${scene}"><img src="studio-${id}-${mobile?'m':'d'}-${scene}.webp" alt="${title} · ${labels[scene]}"></a><h2><i>0${i+1}</i>${title}</h2><p>${text}</p><div class="links"><a href="${url}">完整体验 →</a><a href="${url}#${scene}">直达${labels[scene]}</a><a href="${base+q}#${scene}">原版对照</a></div></article>`
+ }).join('')
+}
+show()
+</script></html>
