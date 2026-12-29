@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花期不定 ✿ CodeRains</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131124;color:#fffbe8;font:700 14px Arial,"Microsoft YaHei",sans-serif}
+main{height:100dvh;display:grid;grid-template-rows:auto 1fr auto}header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:1.8em}
+header,footer{padding:0 3%;height:58px}header b{font:italic 1000 25px Arial;letter-spacing:-1px}header b i,button:hover,a:hover{color:#e5ff46}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}
+footer button:last-child{background:#e4ff4f;color:#121023;border-radius:30px;padding:9px 20px}
+section{position:relative}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}
+dialog{color:#141128;background:#fffceb;border:3px solid;width:min(740px,92vw);max-height:85dvh;padding:0;box-shadow:9px 9px #ff397d}
+dialog::backdrop{background:#180f3eac;backdrop-filter:blur(5px)}
+dialog header{position:sticky;top:0;background:#eaff36;border-bottom:2px solid;z-index:1}dialog button:hover,dialog a:hover{color:#ec135d}
+article{padding:5%;line-height:1.85;font-weight:500;overflow-wrap:anywhere}article img{max-width:100%;max-height:50vh;display:block;margin:auto}
+article button,article>a{display:flex;width:100%;gap:15px;align-items:center;text-align:left;padding:15px 0;border-bottom:1px solid;font-size:clamp(18px,3vw,28px);font-weight:900}
+article small{font:12px monospace}article a{font-weight:bold;text-decoration:underline}article h1{font-size:2em}article pre{overflow:auto}
+@media(max-width:680px){header b{font-size:18px}header,footer,nav{gap:10px;font-size:12px}footer{height:74px}footer span{max-width:115px;line-height:1.7}footer button:last-child{padding:9px}nav{white-space:nowrap}}
+</style>
+<main><header><b><i>✿</i> CodeRains</b><nav><button>作品</button><button>随笔</button><button>阵雨</button><button>联系 ↗</button></nav></header>
+<section><canvas aria-label="花期不定，拖动贴纸排版，划过纸面种花"></canvas></section>
+<footer><span>点贴纸打开 · 拖动排版 · 划过纸面种花</span><nav><button id="undo">撤销</button><button id="shake">换季 ✳</button><button id="save">收下海报 ↓</button></nav></footer></main>
+<dialog><header><button id="back">← 返回</button><b></b><button id="close">关闭 ×</button></header><article></article></dialog>
+<script src="library.js"></script><script src="garden.js"></script></html>

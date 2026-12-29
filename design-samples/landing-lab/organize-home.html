@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页与转场 · 整理索引 / CodeRains</title>
+<style>
+*{box-sizing:border-box}body{max-width:1350px;margin:auto;padding:4vw 5vw 70px;background:#f5f5f0;color:#111;font:15px/1.75 system-ui,sans-serif}header,nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}header{font:bold 13px monospace;border-bottom:2px solid;padding-bottom:15px}a{color:inherit;text-underline-offset:5px}h1{font-size:clamp(35px,5vw,70px);line-height:1.15;letter-spacing:-.05em}h2{margin-top:42px;font-size:25px}p{color:#4a4e54}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}article{background:white;border:1px solid #ccc;padding:20px;display:flex;flex-direction:column}article img{width:100%;display:block;border:1px solid #ddd;aspect-ratio:1366/768;object-fit:cover}article h3{margin:15px 0 0;font-size:22px}article small{color:#315be2}article p{margin:7px 0 18px}article nav{margin-top:auto;justify-content:start}.lead{border-left:4px solid #2549ff;padding:10px 18px;background:white}.primary{background:#111;color:white;padding:8px 14px;text-decoration:none}details{border:1px solid #bbb;padding:16px 20px;margin:16px 0}summary{cursor:pointer;font-weight:650}li{margin:9px 0}.note{font-size:13px}footer{margin-top:40px;border-top:1px solid #bbb;padding-top:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}body{padding:6vw}h2{margin-top:30px}}
+</style>
+<header>CODERAINS　 /　 首页与转场索引 <a href="../project-index/index.html">项目总索引 ↗</a></header>
+<h1>把方向留清楚。</h1>
+<div class="lead">上一轮四条路线继续保留。第二轮中，云海邮局与零点环线作为技术储备，其余试作归入历史实验。尚未选定最终主站方案。</div>
+<h2>完整网站基线</h2>
+<p>完整阶段成果仍是正式改版的基线，包含电脑、便签墙、台灯、书架阅读与其余章节。</p>
+<nav><a class="primary" href="../index-extended/index.html?view=continuous">完整新版阶段成果 ↗</a><a href="README.md">版本与文件说明</a></nav>
+<h2>上一轮四条路线 · 继续保留</h2>
+<p><a class="primary" href="studio-review.html">打开整站分章节对照 ↗</a>　可切换桌面、手机与五个章节。</p>
+<div class="grid" id="routes"></div>
+<h2>技术储备 · 第二轮</h2>
+<p>保留可复用的场景与交互，后续需要时再取用。</p>
+<div class="grid" id="reserve"></div>
+<h2>历史评审与实验</h2>
+<details><summary>第二轮未继续推进 · 盲印与 07 号维修区</summary><p>本轮反馈为一般，保留现有实现和原链接。</p><ul><li><a href="wild-ink.html?view=continuous">盲印</a> · 字符肖像、移动光圈与反印</li><li><a href="wild-blue.html?view=continuous">07 号维修区</a> · 速度表、长按加速与挡位导航</li></ul><a href="wild-review.html">查看第二轮完整历史评审 ↗</a></details>
+<details><summary>初始候选与早期转场</summary><p>最初四个候选均保留，可与上一轮整站副本逐项比较。</p><ul>
+<li><a href="rain-cut-ink.html?view=continuous">午夜开灯 · ASCII 黑白</a></li>
+<li><a href="rain-cut-moon.html?view=continuous">午夜开灯 · ASCII 夜蓝</a></li>
+<li><a href="rain-cut-rail.html?view=continuous&art=rain">雨落之前 · 末班车</a></li>
+<li><a href="azure-signal.html?view=continuous&art=race&rev=6">疾驰余像 · 蓝白干扰</a></li>
+</ul><a href="history-review.html">打开原始完整评审 ↗</a><p class="note">月亮落水、入水重做、字符暴雨与其他首页方向统一保留在此历史评审中。</p></details>
+<footer class="note">本次按入口与用途整理，文件保留原路径，旧链接继续有效。</footer>
+<script>
+const list=[
+ ['ink','ASCII 黑白 · 月下港口','黑色天空、白月与亮水面，重排黑白关系。'],
+ ['mist','ASCII 灰蓝 · 雨后薄明','灰蓝城市、书桌、书房与页尾的明暗衔接。'],
+ ['rail','末班车 · 窗内窗外','滚动时，雨城收进书桌后方的窗框。'],
+ ['blue','蓝白干扰 · 双线','将首页的蓝色双线延伸至站内各章节。']
+]
+function card(id,title,desc,prefix,status){
+ const q='?view=continuous'+(id==='rail'?'&art=rain':id==='blue'?'&art=race':'')
+ return '<article><small>'+status+'</small><a href="'+prefix+'-'+id+'.html'+q+'#about"><img loading="lazy" src="'+prefix+'-'+id+'-d-about.webp" alt="'+title+'"></a><h3>'+title+'</h3><p>'+desc+'</p><nav><a href="'+prefix+'-'+id+'.html'+q+'">完整体验 ↗</a><a href="'+prefix+'-'+id+'.html'+q+'#about">直达首页</a></nav></article>'
+}
+document.querySelector('#routes').innerHTML=list.map(([id,title,desc])=>card(id,title,desc,'studio','上一轮 · 保留')).join('')
+document.querySelector('#reserve').innerHTML=[
+ ['mist','云海邮局','五层山谷、字符地形、缆车、时间调节与窗外天气联动。'],
+ ['rail','零点环线','车厢、吊环、移动夜景、停靠站和章节导航。']
+].map(([id,title,desc])=>card(id,title,desc,'wild','技术储备')).join('')
+</script></html>

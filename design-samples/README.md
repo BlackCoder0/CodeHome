@@ -1,8 +1,10 @@
 # 网站改版阶段成果
 
+改版新进程请先阅读 [快速上手文档](../docs/CODERAINs-NEW-PROCESS.md)。`color` 参考及其网页尝试目前只作暂停归档。
+
 当前完整阶段页已接入描线比较第四版“原站逻辑 · 炭笔补发”。保留原站采样、随机排序与每帧三笔，使用四阶灰人物、炭笔笔触、局部头发补线与眼部两点清理，07 保持回退后的原样。右上角工具隐藏，穿镜直接进入整站正文。接入来源及哈希见 index-extended/opening-version.json。
 
-最新入口按以下顺序使用。
+最新入口按以下顺序使用。整站比较优先查看 `landing-lab/studio-review.html`，云海邮局和零点环线只作为辅助技术储备。
 
 - [完整阶段成果](index-extended/index.html?view=continuous)
 - [项目总索引](project-index/index.html)

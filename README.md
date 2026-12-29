@@ -1,5 +1,7 @@
 # 晓雨 - CodeRains
 
+下一轮改版请先阅读 [新进程快速上手](docs/CODERAINs-NEW-PROCESS.md)。其中说明当前阶段基线、项目索引、独立副本、HTML Canvas、预览端口和 Git 保存流程。
+
 所有页面与副本从 [项目总索引](design-samples/project-index/index.html) 查找。附 [盘点报告](design-samples/project-index/REPORT.md)，区分完整阶段成果、当前独立开屏、历史实验、参考和构建产物。
 
 改版阶段成果：[当前预览入口](design-samples/index-extended/index.html?view=continuous) · [实验工作台](design-samples/index.html) · [目录与维护约定](design-samples/README.md)

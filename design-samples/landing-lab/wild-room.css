@@ -1,0 +1,19 @@
+@import url("studio-room.css");
+html[data-route] #project-zone .room-backwall .vista{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+html[data-route=rail] #project-zone .room-backwall .vista{object-position:center 45%}
+html[data-route=ink]{--paper:#f6f4ef;--grid:#dfddd5;--mark:#161616;--night:#101012;--landscape:none}
+html[data-route=ink] body #project-zone .room-backwall{background:radial-gradient(circle at 20% 38%,#ffcd32 0 13%,transparent 13.1%),radial-gradient(#222 1px,transparent 1.1px) 0 0/8px 8px,#f6f4ef}
+html[data-route=ink] #article-zone .shelf-categories button[aria-pressed=true]{color:#ffcd32!important}
+html[data-route=mist] #project-zone .room-backwall:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 18%,#142433 18% 19%,transparent 19% 81%,#142433 81% 82%,transparent 82%)}
+html[data-route=rail] #project-zone .section-rail h2:before{background:#ffae65}
+html[data-route=blue] body #project-zone .room-backwall{background:repeating-linear-gradient(113deg,#f2f4fb 0 6%,#1744fa 6% 12%,#fff 12% 13%,#1744fa 13% 14%,#fff 14% 30%)}
+html[data-route=blue] body #project-zone .section-rail{background:#09122a!important;color:white;width:100%}
+html[data-route=blue] #project-zone .section-rail h2:before{background:#ebff53}
+html[data-route=blue] #project-zone{background:#09122a!important}
+html[data-route=blue] #article-zone .shelf-categories button[aria-pressed=true]{color:#ebff53!important}
+
+html[data-route=ink].proof body #project-zone .room-backwall{filter:invert(1)}
+html[data-route=mist] body #project-zone{background:linear-gradient(#1d3447,hsl(207 25% calc(22% + var(--daylight,.8)*45%)),#243d50)!important}
+html[data-route=mist] #article-zone{background:linear-gradient(#243d50,hsl(208 40% calc(7% + var(--daylight,.8)*19%)) 54%,#93aabe)!important}
+html[data-route=rail] #article-zone .section-rail h2:before{border-radius:0;transform:rotate(45deg)}
+html[data-route=rail] #article-zone .section-rail{border-bottom:2px solid #f3a85d}

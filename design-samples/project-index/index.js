@@ -27,9 +27,13 @@ function links(r){
 const active=records.filter(r=>r.path.includes('/'+(data.activeWorkspaceName||'hybrid-4411-desktop-4401-books-4397-lamp-4411')+'/'))
 const find=s=>active.find(r=>r.path.endsWith(s))||records.find(r=>r.path.endsWith(s))
 const pinData=[
-['完整新版阶段成果','已接入当前第四版四阶灰破风与穿镜，包含电脑、便签墙、书架阅读及其余整站内容。','/design-samples/index-extended/index.html','当前使用'],
-['当前开屏来源快照','原站逻辑、炭笔补发、眼部清理，07 保持原样。完整网站请从阶段成果进入。','/opening-line-compare/snapshots/v4.html','已接入阶段成果'],
-['开屏与比较页历史归档','旧比较页、视频、独立实验和接入备份按用途集中收纳，原地址继续有效。','/opening-history/index.html','历史入口']
+['完整新版阶段成果','正式改版基线，包含电脑、便签墙、台灯、书架阅读、追番、自设、联系与留言区域。','/design-samples/index-extended/index.html','完整网站基线'],
+['首页与转场整理索引','集中查看四条保留路线、两项技术储备与历次实验，尚未选定最终首页。','/landing-lab/index.html','当前实验入口'],
+['暂停归档 · color 网页尝试','参考 color 素材制作的网页实验，当前阶段暂不延续，仅保留用于回看。','/chroma/index.html','暂停归档'],
+['整站路线主评审 · studio review','当前最有价值的整站比较页，可切换章节、电脑和手机画面，优先用于判断整体方向。','/landing-lab/studio-review.html','主要评审入口'],
+['辅助技术储备 · 云海邮局','山谷、缆车和时间调节交互，仅在需要借用局部机制时参考。','/landing-lab/wild-mist.html','辅助储备'],
+['辅助技术储备 · 零点环线','夜行车厢、移动城市和站点导航，仅在需要借用局部机制时参考。','/landing-lab/wild-rail.html','辅助储备'],
+['开屏与比较页历史归档','旧比较页、视频、独立实验和接入备份集中查找。最新首页历史实验从整理索引进入。','/opening-history/index.html','历史入口']
 ]
 for(const [title,desc,suffix,state] of pinData){
  const r=find(suffix),url=r?target(r):null

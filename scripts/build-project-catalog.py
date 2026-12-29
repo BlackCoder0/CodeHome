@@ -129,6 +129,14 @@ for key,label,root in ROOTS:
    if '/index-extended/pixel-opening.html' in actual:state='当前阶段开屏';desc='已用于完整阶段成果的四阶灰破风与穿镜开屏，第四版来源。'
    if '/opening-history/' in actual:state='历史归档入口'
    if '/opening-history/backups/' in actual:state='接入前备份'
+   if '/landing-lab/' in actual:
+    name=f.name
+    if name=='index.html':state='首页实验整理入口';desc='上一轮四条路线继续保留。第二轮按技术储备与历史实验分类。'
+    elif name.startswith('studio-'):state='上一轮 / 保留';desc='四条整站优化路线，保留对照，尚未选定最终方案。'
+    elif name in ('wild-mist.html','wild-rail.html'):state='技术储备';desc='云海邮局或零点环线，保留场景和交互供后续复用。'
+    elif name.startswith('wild-'):state='第二轮 / 历史实验';desc='第二轮实验与完整历史评审。云海邮局和零点环线另列为技术储备。'
+    elif name in ('rain-cut-ink.html','rain-cut-moon.html','rain-cut-rail.html','azure-signal.html'):state='初始候选 / 保留'
+    else:state='首页历史实验'
    rec={'id':len(records),'title':title,'path':actual,'relative':rel,'workspace':workspace,'root':key,'group':group,'category':cat,'state':state,'description':desc,'headings':headings,'hash':sha,'bytes':len(data),'modified':datetime.fromtimestamp(f.stat().st_mtime).strftime('%Y-%m-%d %H:%M'),'file':f.as_uri()}
    if ext=='.md':rec['excerpt']=txt[:16000]
    # HTTP links only target the file actually served from the active worktree.
