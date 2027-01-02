@@ -1,0 +1,29 @@
+.arrival{display:none!important}
+#night{position:relative;height:var(--screen-available,calc(100svh - 60px));min-height:360px;background:#070707;color:white;overflow:hidden;font:14px/1.5 Consolas,monospace;isolation:isolate}
+#night canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair;touch-action:pan-y}
+#night .intro{position:absolute;left:7%;top:33%;width:37%;pointer-events:none}
+#night h2{margin:0;line-height:1}
+#night .intro img{width:100%;image-rendering:pixelated}
+#night .intro p{font:500 clamp(15px,1.42vw,28px)/1.6 "Microsoft YaHei",sans-serif;letter-spacing:.15em;margin:1.3em 0}
+#night .skybar,#night .shore{position:absolute;left:5%;right:5%;display:flex;align-items:center;gap:1.55em;pointer-events:none}
+#night .skybar{top:3%}
+#night .shore{bottom:3%;text-shadow:1px 2px 3px #000,-1px -2px 4px #000}
+#night .shore span{margin-right:auto;letter-spacing:.05em}
+#night .skybar time{margin-right:auto;letter-spacing:.1em}
+#night :is(button,a){font:inherit;text-decoration:none;padding:11px 2px;color:inherit;pointer-events:auto;background:none;border:0;cursor:pointer;text-shadow:0 1px 4px black}
+#night :is(button,a):hover{text-decoration:underline;text-underline-offset:6px}
+#night button::before{content:'[ ' }#night button::after{content:' ]'}
+#night canvas:focus-visible{outline:2px dashed white;outline-offset:-6px}
+#night .shore a{font-weight:bold;white-space:nowrap}
+@media(max-aspect-ratio: 11/10){
+ #night .intro{top:13%;width:65%;left:7%}
+ #night .intro p{font-size:15px;margin-top:.7em}
+ #night .shore{flex-wrap:wrap;gap:0 2em;bottom:2%}
+ #night .shore span{width:100%;font-size:12px}
+ #night .skybar{font-size:12px;gap:10px;top:1%}
+}
+@media(max-height:510px){#night .shore span{display:none}#night .intro p{margin:.5em 0}#night .intro{top:24%}}
+
+@media(max-width:425px){#night .skybar{gap:7px;letter-spacing:0}#night .skybar button{padding-inline:0}#night .skybar time{letter-spacing:0}}
+@media(max-width:350px){#night .skybar time{display:none}#night .skybar{justify-content:space-between}}
+

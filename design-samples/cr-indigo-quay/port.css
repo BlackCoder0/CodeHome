@@ -1,0 +1,41 @@
+#landing.quay{
+ background:#050918;color:#f5f8ff;min-height:475px;padding:0;
+ --ice:#b1caff;--indigo:#234cff;--star:#ffe663;font-family:Arial,"Microsoft YaHei",sans-serif;
+}
+#landing.quay canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.quay .log,.quay .time,.quay .dock,.quay .sign,.quay .mode{position:absolute;z-index:1}
+.quay .log,.quay .time,.quay .dock,.quay .mode{font:600 clamp(11px,.88vw,14px)/1.3 Consolas,monospace;letter-spacing:.08em}
+.quay .log{left:5%;top:6%;color:var(--ice)}
+.quay .log:before{content:'';display:inline-block;width:7px;aspect-ratio:1;border-radius:50%;background:var(--star);margin-right:11px;box-shadow:0 0 11px #ffdf51}
+.quay .time{right:5%;top:6%;text-align:right;color:white;text-shadow:1px 2px #081e63}
+#landing.quay .sign{left:7%;top:14%;pointer-events:none}
+#landing.quay h2{color:#f5f7ff;margin:0;font:italic 1000 min(11.9vw,18.3vh)/.805 Arial,sans-serif;letter-spacing:-.055em;-webkit-text-stroke:.03em;transform:skew(-2deg);width:max-content}
+#landing.quay h2 span{color:#3461ff;-webkit-text-stroke:.031em #3461ff}
+#landing.quay h2 i{font-style:inherit;color:#ffe663}
+#landing.quay .sign p{margin:2.3vh 0 0 .4vw;letter-spacing:.11em;font-weight:650;font-size:clamp(15px,1.3vw,23px)}
+#landing.quay .sign a{display:inline-block;margin:.5em 0 0 .4vw;color:var(--ice);pointer-events:auto;font:14px/2 Consolas;background:#060c2c88;padding:0 5px}
+#landing.quay .sign a:hover{color:white}
+#landing.quay .dock{left:5%;right:5%;bottom:4%;display:flex;justify-content:space-between;align-items:center}
+#landing.quay .dock a{display:flex;align-items:center;padding:11px 20px;gap:14px;color:#050918;text-decoration:none;background:#fff;box-shadow:5px 5px #2549ff;font:bold 14px/1.35 "Microsoft YaHei",sans-serif}
+#landing.quay .dock a:hover{background:var(--star)}
+#landing.quay .mode{display:flex;align-items:center;gap:1em;bottom:15%;right:5%;color:white;text-shadow:0 1px 3px #010519;background:#060c2cba;padding:0 10px}
+#landing.quay .mode input{accent-color:var(--star);width:clamp(122px,12vw,250px);height:30px;cursor:ew-resize}
+#landing.quay .dock button{color:white;border:1px solid #7998ef;background:#061039dc;cursor:pointer;font:inherit;line-height:1.75;padding:7px 14px}
+#landing.quay .dock button:hover{border-color:white;background:#2549ff}
+#landing.quay .dock .tip{color:var(--ice);font-weight:500;pointer-events:none}
+#landing.quay.entered .sign{animation:quay-arrive .72s cubic-bezier(.16,.76,.3,1)}
+@keyframes quay-arrive{0%{transform:translateX(-22%);opacity:0}100%{opacity:1;transform:none}}
+@media(max-aspect-ratio:1/1){
+ #landing.quay .sign{top:12%;left:5%}
+ #landing.quay h2{font-size:min(19vw,12vh)}
+ #landing.quay .sign p{margin-top:2.4vh;font-size:14px;letter-spacing:.02em}
+ #landing.quay .sign a{font-size:12px}
+ #landing.quay .mode{bottom:13.5%}
+ #landing.quay .time,#landing.quay .log{top:4%;font-size:10px}
+ #landing.quay .dock .tip{display:none}
+}
+@media(max-height:560px){
+ #landing.quay .sign p{margin-top:16px}
+ #landing.quay .mode{bottom:16%}
+}
+@media(prefers-reduced-motion:reduce){#landing.quay.entered .sign{animation:none}}

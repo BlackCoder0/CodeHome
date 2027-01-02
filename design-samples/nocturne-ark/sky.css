@@ -1,0 +1,23 @@
+#about.wrap.chapter{padding:0;display:block;width:100%;max-width:none;min-height:0;border:0}
+#about .bio-body,#about .bio-sky,.arrival{display:none!important}
+#portico{height:var(--screen-available,calc(100svh - 60px));min-height:425px;position:relative;background:#080808;color:#fbfbfb;overflow:hidden;isolation:isolate;text-align:left}
+#portico canvas{width:100%;height:100%;image-rendering:pixelated;display:block;touch-action:pan-y;cursor:crosshair}
+#portico .who{position:absolute;left:6.4%;top:20%;pointer-events:none}
+#portico h2{color:inherit;font:normal min(6.35vw,10.6vh)/1.08 var(--pixel,monospace);margin:.24em 0;letter-spacing:-.07em;width:max-content;text-shadow:3px 3px #214bff}
+#portico .who p{font:700 clamp(14px,1.4vw,25px)/1.6 var(--sans);margin:0;letter-spacing:.08em;color:inherit}
+#portico .who small{font:bold 12px Consolas,monospace;letter-spacing:2px;background:#214bff;color:white;padding:3px 8px}
+#portico .links{position:absolute;bottom:3.2%;left:5%;right:5%;display:flex;justify-content:space-between}
+#portico :is(button,a){font:700 14px/1.5 monospace;padding:7px 14px;border:1px solid currentColor;background:#080808;color:white;cursor:pointer;text-decoration:none}
+#portico :is(button,a):hover{background:#214bff}
+#portico .who a{display:inline-block;pointer-events:auto;font:14px monospace;margin-top:18px;border:0;padding:3px 4px}
+@media(max-aspect-ratio:1.04){
+#portico .who{top:6%;left:6%}
+#portico h2{font-size:min(10vw,6.8vh);line-height:1;margin:.29em 0}#portico h2 br{display:none}
+#portico .who a{display:none}
+#portico :is(button,a){font-size:12px;padding:6px 10px}
+}
+#portico.cat .who{color:#080808}
+#portico.cat h2{text-shadow:2px 2px white,4px 4px #214bff}
+#portico.cat .who a{background:#fff;color:#080808}
+#portico.ark canvas{cursor:grab}#portico.ark canvas:active{cursor:grabbing}
+html:not(.pixel-intro) #pixel-opening-frame{display:block;visibility:hidden;pointer-events:none}

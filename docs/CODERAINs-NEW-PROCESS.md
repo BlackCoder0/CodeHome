@@ -14,6 +14,8 @@
 
 ## 当前状态
 
+- **实景与 OC 技术储备**　本轮先暂停设计，保留 [借光系列说明](REAL-SCENE-OC-RESERVE.md)。最新副本为 landing-iris，包含实景镂空、实时借色、10 套随机形象与虹膜发光。按技术储备查阅，尚未选为正式首页。
+
 - **整站基线**　使用 `design-samples/index-extended/`。后续整站修改先复制副本，验收后再接入。
 - **开屏基线**　使用完整阶段成果里已经接入的当前开屏。历史描线版本在 [opening-line-compare](../design-samples/opening-line-compare/index.html) 和 [opening-history](../design-samples/opening-history/index.html) 查阅。
 - **主要评审入口**　[studio-review.html](../design-samples/landing-lab/studio-review.html) 是当前最有价值的整站比较页，用于判断整体方向、章节关系和双端表现。

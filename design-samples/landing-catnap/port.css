@@ -1,0 +1,18 @@
+@font-face{font-family:Arcade;src:url("../../public/fonts/PressStart2P-1.ttf")}
+#landing{padding:0;display:block;min-height:320px;overflow:hidden;background:#fff;isolation:isolate}
+#landing canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+#landing .stop{position:absolute;right:3%;top:3%;z-index:3;font:600 13px monospace;border:0;background:#ffffffdf;color:#141418;padding:10px 14px;cursor:pointer}
+#landing a{display:flex;justify-content:center;align-items:center;gap:.45em;text-decoration:none;position:absolute;z-index:2;min-height:44px;font:700 clamp(14px,1.3vw,23px) var(--sans);transition:transform .18s}
+#landing a:hover,#landing a:focus-visible{transform:translateY(-5px)}
+#landing canvas:focus-visible{outline:3px dashed #227eff;outline-offset:-4px}
+#landing .name{position:absolute;pointer-events:none}
+#landing .name h2,#landing .name p{margin:0}
+@media(prefers-reduced-motion:reduce){#landing a{transition:none}}
+#landing{--axis:47%;color:#111}
+#landing .name{width:100%;top:calc(var(--axis) + var(--u)*12);text-align:center}
+#landing .name h2{font:normal calc(var(--u)*8.6)/1 Arcade,monospace;letter-spacing:-.05em}
+#landing .name p{font:bold calc(var(--u)*2)/1.4 monospace;margin-top:calc(var(--u)*1.5)}
+#landing a{font:bold max(13px,calc(var(--u)*2))/1 monospace;top:calc(var(--axis) + var(--u)*27);color:white;background:#111;width:calc(var(--u)*33);height:calc(var(--u)*7);min-height:36px}
+#landing .work{right:52%}#landing .read{left:52%}
+#landing .stop{border:2px solid;background:white}
+@media(max-aspect-ratio:11/10){#landing{--axis:49%}#landing .name p{font-size:12px}#landing a{top:calc(var(--axis) + var(--u)*25.8);min-height:32px}}

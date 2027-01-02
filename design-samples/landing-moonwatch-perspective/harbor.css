@@ -1,0 +1,26 @@
+#landing.ink canvas{image-rendering:pixelated}
+#landing.ink .bottom{background:none;color:white;text-shadow:0 2px 3px #000;gap:12px}
+#landing.ink .bottom a{white-space:nowrap;color:white;text-shadow:0 2px 3px #000}
+#landing.ink .hint{font-weight:400}
+#landing.ink .readout{z-index:2}
+#landing.ink .controls button{white-space:nowrap}
+#landing.ink .controls [aria-pressed=true]{color:#ffdc8a}
+#landing.ink article{top:22%;text-shadow:0 1px 5px #000}
+#landing.ink h2{transform:scaleX(var(--fit,1))}
+#landing.ink p{font-size:clamp(16px,1.45vw,26px)}
+@media(max-width:700px){
+ #landing.ink article{top:12%}
+ #landing.ink .readout,#landing.ink .bottom{left:3%;right:3%}
+ #landing.ink .readout span{display:none}
+ #landing.ink .controls{width:100%;justify-content:space-between;gap:1px}
+ #landing.ink .bottom{font-size:11px;gap:2px;letter-spacing:0;padding:0}
+ #landing.ink .bottom a{font-size:11px;letter-spacing:0}
+ #landing.ink .controls button{letter-spacing:0;padding-inline:3px}
+ #landing.ink p{margin-top:.6em}
+}
+#landing.ink .bottom>*{background:#080808e8;color:white;padding:6px 8px;text-shadow:none}
+#landing.ink .readout a{color:white}
+#landing.ink button[hidden]{display:none}
+#landing.ink canvas{touch-action:pan-y}
+@media(max-width:700px){#landing.ink .bottom>*{padding:5px 3px}}
+

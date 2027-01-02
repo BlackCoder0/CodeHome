@@ -1,0 +1,12 @@
+@font-face{font-family:Arcade;src:url("../../public/fonts/PressStart2P-1.ttf")}
+#landing{padding:0;display:block;min-height:320px;overflow:hidden;background:#fff;isolation:isolate}
+#landing canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+#landing .foot{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:2vw;padding:0 4%;height:8%;min-height:44px;background:#090a0f;color:white;font:600 clamp(12px,1vw,17px) monospace}
+#landing .foot :is(a,button){position:static;color:inherit;background:none;padding:0;border:0;text-decoration:none;min-height:44px;font:inherit;display:flex;align-items:center;cursor:pointer}
+#landing .foot :is(a,button):hover{text-decoration:underline}
+#landing .foot button{margin-right:auto}
+#landing .foot span{color:#aabfff}
+#landing canvas:focus-visible{outline:2px solid #2147ff;outline-offset:-3px}
+#landing .foot.pale{background:white;color:#0c1123}
+#landing .foot.pale span{color:#1839de}
+@media(max-width:730px){#landing .foot{gap:4vw}#landing .foot span{display:none}}

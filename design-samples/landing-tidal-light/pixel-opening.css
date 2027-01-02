@@ -1,0 +1,5 @@
+#pixel-opening-frame{display:none;position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100000;background:transparent;color-scheme:light}
+html.pixel-intro{overflow:hidden;overscroll-behavior:none}
+html.pixel-intro #pixel-opening-frame{display:block}
+#top.cover{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

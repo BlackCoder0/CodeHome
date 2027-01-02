@@ -1,0 +1,23 @@
+#landing{background:#000;padding:0;display:block;color:white;min-height:320px;--edge:6%}
+#landing canvas{position:absolute;width:100%;height:100%;inset:0;image-rendering:pixelated;touch-action:pan-y;cursor:crosshair}
+#landing article{position:absolute;left:var(--edge);top:15%;pointer-events:none}
+#landing h2{width:min(41vw,81vh);margin:0}
+#landing h2 svg{display:block;width:100%;fill:white;shape-rendering:crispEdges}
+#landing p{font:500 clamp(18px,1.8vw,32px)/1.4 var(--sans);margin:.8em 0;letter-spacing:.085em}
+#landing .piertools{display:flex;gap:14px;pointer-events:auto}
+#landing button{color:white;background:black;font:14px/1.5 var(--sans);padding:.43em .93em;cursor:pointer;border:1px solid}
+#landing button:before{content:'◐';display:inline-block;margin-right:8px}
+#landing #ship:before{content:'◢'}
+#landing button:hover,#landing button[aria-pressed=true],#landing .tide a:hover{color:black;background:white;border-color:white}
+.tide{position:absolute;bottom:0;background:#000;left:0;right:0;padding:0 var(--edge);height:7%;min-height:35px;display:flex;justify-content:space-between;align-items:center;font:13px/1.5 var(--sans);letter-spacing:.13em}
+.tide time{font:14px/1 monospace}
+#landing a{font:14px/1.3 var(--sans);text-decoration:none;padding:6px}
+@media (max-aspect-ratio: 11/10) {
+ #landing article{top:5%}
+ #landing h2{width:75vw;max-width:48vh}
+ #landing button{font-size:12px;padding:5px 10px}
+ #landing p{font-size:17px;margin:.65em 0}
+ .tide{letter-spacing:0;font-size:12px}
+ .tide time{font-size:12px}
+}
+@media(max-height:540px){#landing article{top:6%}#landing h2{max-width:63vh}#landing p{font-size:16px;margin:.4em 0}#landing button{font-size:12px}}

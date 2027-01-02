@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮汐灯 · 三版衔接</title><style>
+body{background:#fafafa;color:#121212;font:16px/1.5 system-ui;margin:4vw}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}img{width:100%;display:block}main.phone img{height:56vh;object-fit:contain;background:#ededed}nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:32px}button,a{color:#183bed;font:inherit;cursor:pointer}button{background:none;border:1px solid;padding:7px 12px}button[aria-pressed=true]{color:white;background:#193fff}input{flex:1;min-width:100px}h2{font-size:20px}a{margin-right:1em;text-underline-offset:4px}@media(max-width:850px){main{grid-template-columns:1fr}nav{position:sticky;top:0;background:#fafafa;padding:12px 0}}</style>
+<h1>潮汐灯 × 三个首页</h1><p>拖动滑块，对照同一进度的实拍画面。点击图片体验完整转场。</p>
+<nav><button aria-pressed="true">电脑</button><button aria-pressed="false">手机</button><input type="range" min="0" max="6" value="3" aria-label="转场进度"><output>78%</output></nav><main><article><a href="../landing-tide-quay/index.html?view=continuous"><img data-id="quay" alt="ASCII 黑白 · 月下港口" src="quay0-78.webp"></a><h2>ASCII 黑白 · 月下港口</h2><a href="../landing-tide-quay/index.html?view=continuous">从开屏进入 ↗</a><a href="../landing-tide-quay/index.html?view=continuous#about">直达首页 ↗</a></article><article><a href="../landing-tide-race/index.html?view=continuous"><img data-id="race" alt="蓝白干扰 · 双线" src="race0-78.webp"></a><h2>蓝白干扰 · 双线</h2><a href="../landing-tide-race/index.html?view=continuous">从开屏进入 ↗</a><a href="../landing-tide-race/index.html?view=continuous#about">直达首页 ↗</a></article><article><a href="../landing-tide-cloud/index.html?view=continuous"><img data-id="cloud" alt="云海观星台" src="cloud0-78.webp"></a><h2>云海观星台</h2><a href="../landing-tide-cloud/index.html?view=continuous">从开屏进入 ↗</a><a href="../landing-tide-cloud/index.html?view=continuous#stargaze">直达首页 ↗</a></article></main><script>
+const range=document.querySelector('input'),tabs=document.querySelectorAll('button')
+let mode=0
+function show(){
+ const k=[24,50,68,78,88,96,100][range.value]
+ document.querySelector('output').value=k+'%'
+ document.querySelector('main').classList.toggle('phone',!!mode)
+ for(const img of document.images)img.src=img.dataset.id+mode+'-'+k+'.webp'
+}
+range.oninput=show
+tabs.forEach((b,i)=>b.onclick=()=>{mode=i;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));show()})
+</script></html>

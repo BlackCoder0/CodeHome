@@ -1,0 +1,17 @@
+@font-face{font-family:Arcade;src:url("../../public/fonts/PressStart2P-1.ttf")}
+#landing{padding:0;display:block;min-height:320px;overflow:hidden;background:#fff;isolation:isolate}
+#landing canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+#landing .stop{position:absolute;right:3%;top:3%;z-index:3;font:600 13px monospace;border:0;background:#ffffffdf;color:#141418;padding:10px 14px;cursor:pointer}
+#landing a{display:flex;justify-content:center;align-items:center;gap:.45em;text-decoration:none;position:absolute;z-index:2;min-height:44px;font:700 clamp(14px,1.3vw,23px) var(--sans);transition:transform .18s}
+#landing a:hover,#landing a:focus-visible{transform:translateY(-5px)}
+#landing canvas:focus-visible{outline:3px dashed #227eff;outline-offset:-4px}
+#landing .name{position:absolute;pointer-events:none}
+#landing .name h2,#landing .name p{margin:0}
+@media(prefers-reduced-motion:reduce){#landing a{transition:none}}
+#landing{background:#080719}
+#landing .name{top:17%;left:5%;color:#fffdf2;transform:rotate(-9deg) skewX(-11deg)}
+#landing .name h2{font:1000 min(9.6vw,17vh)/.87 Arial,sans-serif;letter-spacing:-.065em;-webkit-text-stroke:.012em;paint-order:stroke fill;text-shadow:.035em .05em #0b0b1c}
+#landing .name p{margin:1.55em 0 0 .4em;font:bold clamp(14px,1.4vw,25px)/1.5 sans-serif;display:inline-block;background:#fffdf2;color:#111126;padding:.3em .65em;box-shadow:5px 5px #09091b}
+#landing a{background:#fcff43;color:#0b0c1a;border:3px solid #09091b;font-weight:900;padding:.2em 1.15em;box-shadow:5px 5px #09091b;bottom:9%;rotate:-5deg}
+#landing .work{left:6%}#landing .read{left:21%}
+@media(max-aspect-ratio:11/10){#landing .name{top:39%;left:6%}#landing .name h2{font-size:17vw;text-shadow:.05em .07em #0b0b1c;-webkit-text-stroke:.045em #0b0b1c}#landing .name p{margin:.65em 0}#landing a{bottom:6%}#landing .read{left:auto;right:7%}}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双线穿过月港 · CodeRains</title>
+<style>
+*{box-sizing:border-box}body{--ink:#101216;--blue:#1246ed;background:#f8f8f5;color:var(--ink);font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif;margin:0 auto;width:min(93%,1800px)}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+a:hover{color:var(--blue)}header,.row,footer,nav,.links{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:65px;border-bottom:1px solid}header b,footer span,em{font:700 14px/1.3 Consolas,monospace;letter-spacing:.04em}
+header b:before{content:'▦';color:var(--blue);margin-right:10px;font-size:21px;vertical-align:-1px}
+.row{margin:clamp(28px,5vh,80px) 0 30px;align-items:flex-end}
+h1{font-size:clamp(32px,4.2vw,72px);line-height:1.2;letter-spacing:-.06em;margin:0;font-weight:900}h1 span,em{color:var(--blue)}
+nav{gap:0;border:1px solid}button{background:none;border:0;padding:7px 18px;font-weight:700}
+button+button{border-left:1px solid}button[aria-pressed=true]{background:var(--ink);color:white}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+article{display:flex;flex-direction:column;border-top:3px solid}
+.cover{display:block;position:relative;overflow:hidden;background:#e8e8e5;outline:1px solid #12121725;outline-offset:-1px}
+.cover img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;transition:transform .28s}
+.cover:hover img{transform:scale(1.035)}.cover:after{content:'↗';position:absolute;right:0;bottom:0;padding:2px 9px;background:var(--blue);color:white;font-size:18px;opacity:0}
+.cover:hover:after{opacity:1}h2{display:flex;align-items:center;gap:13px;font-size:clamp(20px,1.8vw,33px);margin:14px 0;letter-spacing:-.03em}
+p{margin:17px 0 20px;max-width:37em;color:#3b424d}strong{font-weight:700;color:var(--ink)}
+.links{margin-top:auto;justify-content:start;gap:22px;font-weight:700;font-size:14px}
+.links a:first-child{padding:9px 16px;background:var(--blue);color:white}.links a:first-child:hover{background:var(--ink)}
+footer{margin-top:5vh;padding:18px 0 32px;border-top:1px solid;justify-content:flex-start;flex-wrap:wrap}
+footer span{font-size:12px;color:#666}footer a{border-bottom:1px solid #96989c}
+.phone .cover{background:repeating-linear-gradient(-45deg,#eaeae7,#eaeae7 1px,transparent 1px,transparent 6px)}
+.phone img{width:auto;height:min(46vh,57vw);max-width:100%;aspect-ratio:390/844;margin:auto}
+@media(max-width:850px){body{width:90%}main{grid-template-columns:1fr;gap:35px}.row{align-items:flex-start;flex-direction:column;margin:28px 0 17px}.phone img{height:min(64vh,150vw)}header{font-size:12px}p{margin:12px 0}footer{font-size:12px}header b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cover img{transition:none}}
+</style>
+<header><b>CODERAINS / MOONPORT</b><a href="../index-extended/index.html?view=continuous">完整阶段成果 ↗</a></header>
+<div class="row"><h1>双线穿过<span>月港</span></h1>
+<nav aria-label="预览尺寸"><button aria-pressed="true">电脑</button><button aria-pressed="false">手机</button></nav>
+</div>
+<main></main>
+<footer><span>原版对照</span>
+<a href="../landing-lab/studio-ink.html?view=continuous#about">月下港口 ↗</a>
+<a href="../landing-lab/studio-blue.html?view=continuous&art=race#about">蓝白干扰 · 双线 ↗</a>
+<a href="../landing-lab/studio-review.html">四版整站评审 ↗</a></footer>
+<script>
+const routes=[
+ ['tide','潮汐分界','上下拖动蓝色浮标，白昼的赛车海报会没入夜色，港口在水线另一侧亮起。'],
+ ['beam','夜航探照','移动鼠标或轻触画面，让港口的探照灯扫过字符。点击锁住光束，留下一块清晰的原画。'],
+ ['drive','湾岸夜行','沿着蓝色双线驶入港口，左右移动改变方向。点击加速，留意后视镜里的阵雨。']
+]
+function show(mobile){
+ document.querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',mobile===i))
+ const main=document.querySelector('main')
+ main.classList.toggle('phone',!!mobile)
+ main.innerHTML=routes.map(([id,title,copy],i)=>{
+  const page='../fuse-'+id+'/index.html?view=continuous'
+  const start=page+'#about'
+  return '<article><h2><em>0'+(i+1)+'</em>'+title+'</h2><a class="cover" href="'+start+'"><img src="'+id+(mobile?'-m':'-d')+'.webp" alt="进入'+title+'首页"></a><p>'+copy+'</p><div class="links"><a href="'+start+'">直达首页 ↗</a><a href="'+page+'">从开屏开始 →</a></div></article>'
+ }).join('')
+}
+document.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>show(i))
+show(matchMedia('(max-width:620px)').matches?1:0)
+</script></html>

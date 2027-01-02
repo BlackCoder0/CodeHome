@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晓雨 · 夜游三景</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(92%,1700px);background:#fafafa;font:15px/1.65 system-ui;color:#111}
+header,section,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:64px;border-bottom:2px solid;font:bold 15px monospace}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+a:hover{color:#204bff}section{margin:5vh 0 3vh}h1{font-size:clamp(34px,4vw,70px);margin:0;letter-spacing:-.07em}
+i{font:bold 16px monospace;color:#204bff}nav{gap:0}button{background:white;border:1px solid;padding:7px 17px}button[aria-pressed=true]{color:white;background:#111}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}img{width:100%;display:block;outline:1px solid #1113}
+h2{font-size:clamp(21px,2vw,34px);margin:16px 0 4px}p{margin:0 0 1.6em;color:#3e4148}
+article{display:flex;flex-direction:column}article div{margin-top:auto;display:flex;gap:12px;align-items:center;font-weight:650}
+article div a:first-child{background:black;color:white;padding:8px 12px}article div a:first-child:hover{background:#204bff}
+footer{border-top:1px solid;margin:6vh 0 0;padding:16px 0;font:14px monospace}
+.phone img{height:min(49vh,57vw);width:auto;margin:auto}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:40px}.phone img{height:min(63vh,152vw)}section{margin-top:20px}button{padding:5px 10px}footer{flex-wrap:wrap}}
+.scrub{justify-content:center;flex-wrap:wrap}.scrub input{width:min(46vw,430px);accent-color:#204bff}.scrub button{padding:5px 12px}.scrub{margin:24px auto}nav{white-space:nowrap}article div{flex-wrap:wrap}@media(max-width:850px){.scrub{position:sticky;bottom:0;background:white;z-index:3;padding:10px 0;font-size:12px}.scrub input{width:34vw}}</style>
+<header><strong>▦　CODERAINS</strong><a href="../index-extended/index.html?view=continuous">整站原版 ↗</a></header>
+<section><h1>夜游三景<i> ✦</i></h1><nav><button>电脑</button><button>手机</button></nav></section>
+<main></main><section class="scrub"><strong>转场进度　<output>45%</output></strong><input type="range" min="0" max="2" value="1" aria-label="对照三个转场进度"><button id="still">查看首页</button></section><footer>晓雨　/　转场与首页 <span>01 — 03</span></footer>
+<script>
+const data=[
+ ['fish','云上游城','游鱼跃出海报，长尾带起一道蓝色水线，水下露出鱼背上的小镇。'],
+ ['cat','末班猫车','猫爪划破画纸，先从裂缝里偷看一眼，再把两边的纸扯开。'],
+ ['ark','字海方舟','画面向后倾斜，像素升起成楼，窗上的字符亮起，整座城市落入云海。']
+]
+let mobile=0,stills=false
+const slider=document.querySelector('input'),still=document.querySelector('#still')
+slider.oninput=()=>{stills=false;show(mobile)}
+still.onclick=()=>{stills=!stills;show(mobile)}
+function show(m){
+ mobile=m
+ const step=[20,45,68][slider.value]
+ document.querySelector('output').textContent=step+'%'
+ still.textContent=stills?'查看转场':'查看首页'
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
+ const grid=document.querySelector('main')
+ grid.classList.toggle('phone',!!m)
+ grid.innerHTML=data.map(([id,name,copy],i)=>{
+ const link='../nocturne-'+id+'/index.html?view=continuous'
+ return '<article><a href="'+link+'&watch=1"><img src="'+id+(m?'-m':'-d')+(stills?'':'-'+step)+'.webp" alt="'+name+'"></a><h2><i>0'+(i+1)+'</i>　'+name+'</h2><p>'+copy+'</p><div><a href="'+link+'&watch=1">只看转场 ↗</a><a href="'+link+'">完整开屏</a><a href="'+link+'#about">首页</a></div></article>'
+ }).join('')
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>show(i))
+show(innerWidth<640?1:0)
+</script></html>
